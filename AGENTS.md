@@ -24,7 +24,7 @@ of the README's rules for a better-looking result, for any engine.
 - Pin GitHub Actions to full commit SHAs and keep workflow permissions
   read-only.
 - Use the serial comma, American spelling, and Title Case headings in
-  everything written here, code comments and commit messages included.
+  everything written here, including code comments and commit messages.
 
 ## Public Repository
 

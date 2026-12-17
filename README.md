@@ -121,8 +121,8 @@ Markdown into a large amount of HTML shows up even when it is fast.
 - `engines/`: one harness for each language, and `setup.sh` to build them
   all.
 - `tools/fetch_sources.py`: fetches the pinned third-party sources named in
-  `tools/sources.json` (the C engines, pandoc, the spec and regression
-  files, and the prose), each from its own project.
+  `tools/sources.json` (the C engines, pandoc, the spec files, the
+  regression files, and the prose), each from its own project.
 - `tools/fetch_real.py` and `tools/fetch_heldout.py`: fetch the READMEs and
   the held-out documents at the versions pinned in
   `tools/real-manifest.json` and `tools/heldout-manifest.json`.
