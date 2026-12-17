@@ -16,9 +16,9 @@ ARG GO_VERSION=1.24.7
 ARG GO_SHA256=da18191ddb7db8a9339816f3e2b54bdded8047cdc2a5d67059478f8d1595c43f
 ARG NODE_VERSION=22.23.5
 ARG NODE_SHA256=cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8
-ARG UV_VERSION=0.11.32
-ARG UV_SHA256=aab924fd522efd06f1c5f3b93a243864fc453132c94b2dc49f1371b528a4b967
 ARG PYTHON_VERSION=3.13.18
+ARG PYTHON_BUILD=20261026
+ARG PYTHON_SHA256=df15fe60d3ff55bf9dcf25824b5572756bb8816ff93865a273d3301d7066a8b7
 ARG RUBY_VERSION=3.3.6
 ARG RUBY_SHA256=8dc48fffaf270f86f1019053f28e51e4da4cce32a36760a0603a9aee67d7fd8d
 ARG MAVEN_VERSION=3.9.11
@@ -26,7 +26,7 @@ ARG MAVEN_SHA512=bcfe4fe305c962ace56ac7b5fc7a08b87d5abd8b7e89027ab251069faebee51
 ARG COMPOSER_VERSION=2.8.12
 ARG COMPOSER_SHA256=f446ea719708bb85fcbf4ef18def5d0515f1f9b4d703f6d820c9c1656e10a2f2
 
-ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential ca-certificates curl git unzip xz-utils time valgrind shellcheck \
       openjdk-21-jdk-headless dotnet-sdk-8.0 php8.3-cli php8.3-opcache php8.3-mbstring php8.3-xml \
@@ -55,14 +55,11 @@ RUN curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-
     && mkdir /opt/node && tar -C /opt/node --strip-components 1 -xJf "node-v${NODE_VERSION}-linux-x64.tar.xz" \
     && rm "node-v${NODE_VERSION}-linux-x64.tar.xz"
 
-# Python (the python-build-standalone build, through uv)
-ENV UV_PYTHON_INSTALL_DIR=/opt/python
-RUN curl -fsSLO "https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/uv-x86_64-unknown-linux-gnu.tar.gz" \
-    && echo "${UV_SHA256}  uv-x86_64-unknown-linux-gnu.tar.gz" | sha256sum -c - \
-    && tar -xzf uv-x86_64-unknown-linux-gnu.tar.gz \
-    && ./uv-x86_64-unknown-linux-gnu/uv python install "${PYTHON_VERSION}" \
-    && ln -s "$(./uv-x86_64-unknown-linux-gnu/uv python find "${PYTHON_VERSION}")" /usr/local/bin/python3 \
-    && rm -r uv-x86_64-unknown-linux-gnu uv-x86_64-unknown-linux-gnu.tar.gz
+# Python (the python-build-standalone build, from its own release)
+RUN curl -fsSL -o python.tar.gz "https://github.com/astral-sh/python-build-standalone/releases/download/${PYTHON_BUILD}/cpython-${PYTHON_VERSION}%2B${PYTHON_BUILD}-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz" \
+    && echo "${PYTHON_SHA256}  python.tar.gz" | sha256sum -c - \
+    && mkdir /opt/python && tar -C /opt/python --strip-components 1 -xzf python.tar.gz \
+    && rm python.tar.gz
 
 # Ruby (from source, default flags, no YJIT)
 RUN curl -fsSLO "https://cache.ruby-lang.org/pub/ruby/${RUBY_VERSION%.*}/ruby-${RUBY_VERSION}.tar.gz" \
@@ -82,6 +79,6 @@ RUN curl -fsSLO "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/
     && echo "${COMPOSER_SHA256}  /usr/local/bin/composer" | sha256sum -c - \
     && chmod +x /usr/local/bin/composer
 
-ENV PATH=/opt/cargo/bin:/usr/local/go/bin:/opt/node/bin:/opt/ruby/bin:/opt/maven/bin:$PATH
+ENV PATH=/opt/cargo/bin:/usr/local/go/bin:/opt/node/bin:/opt/python/bin:/opt/ruby/bin:/opt/maven/bin:$PATH
 WORKDIR /bench
 CMD ["bash"]

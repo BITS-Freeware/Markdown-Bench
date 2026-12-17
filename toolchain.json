@@ -16,7 +16,7 @@
   "valgrind": "3.22.0"
  },
  "notes": {
-  "python": "CPython as built by python-build-standalone (profile-guided, link-time, and BOLT optimization), installed with uv. A distribution's own build of the same version can be slower.",
+  "python": "CPython as built by python-build-standalone (profile-guided, link-time, and BOLT optimization); the Dockerfile takes it from that project's release 20261026. A distribution's own build of the same version can be slower.",
   "ruby": "Built from source with the default flags (-O3), without YJIT.",
   "php": "With the opcache extension; the harness turns on the tracing JIT.",
   "java": "OpenJDK from the system packages."
