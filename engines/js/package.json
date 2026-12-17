@@ -1,0 +1,16 @@
+{
+  "name": "markdown-bench-js-engines",
+  "private": true,
+  "description": "JavaScript engines for Markdown-Bench, and esbuild for the bundle-size measure",
+  "type": "module",
+  "dependencies": {
+    "commonmark": "^0.31.2",
+    "markdown-it": "^15.1.0",
+    "marked": "^18.4.2",
+    "micromark": "^4.0.3",
+    "micromark-extension-gfm": "^3.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

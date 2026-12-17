@@ -1,0 +1,8 @@
+# Lint rules for the tools, the tests, and the Python harnesses.
+line-length = 140
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "B"]
+# Small named lambdas are used as local helpers throughout the tools.
+ignore = ["E731"]

@@ -1,0 +1,4 @@
+# The Rust harnesses are built with this release (see toolchain.json).
+[toolchain]
+channel = "1.97.0"
+profile = "minimal"

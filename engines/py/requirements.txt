@@ -1,0 +1,8 @@
+# The Python engines and what they need, pinned. setup.sh installs these
+# into engines/py/venv.
+markdown-it-py==4.4.0
+linkify-it-py==2.2.1
+mdit-py-plugins==0.7.0
+mdurl==0.1.2
+Markdown==3.11.4
+mistune==3.4.0

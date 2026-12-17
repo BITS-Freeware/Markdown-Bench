@@ -1,0 +1,6001 @@
+[
+{
+"file": "npm/_11ty_gray-matter.md",
+"registry": "npm",
+"package": "@11ty/gray-matter",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "2ccb0313590f1f766811e191be6cc01160753111273ea547eb639486d437bfe5"
+},
+{
+"file": "npm/_adobe_css-tools.md",
+"registry": "npm",
+"package": "@adobe/css-tools",
+"version": "5.0.0",
+"path": "README.md",
+"sha256": "b78adb7c8d5789f3764016c56bef0806a245b82da196e9796d05f4a12eb58b0a"
+},
+{
+"file": "npm/_ai-sdk_gateway.md",
+"registry": "npm",
+"package": "@ai-sdk/gateway",
+"version": "4.0.170",
+"path": "README.md",
+"sha256": "4d74e6e6a905ae07a7ce39e1b326b3f2b938011873e023c4357aa7846e810ecc"
+},
+{
+"file": "npm/_ai-sdk_openai.md",
+"registry": "npm",
+"package": "@ai-sdk/openai",
+"version": "4.0.137",
+"path": "README.md",
+"sha256": "3996ec7c6b1a9ea01a148c8d4c107a8e6ce6fa5c8c32217dacb9ef4aa22fe2b9"
+},
+{
+"file": "npm/_amcharts_amcharts5.md",
+"registry": "npm",
+"package": "@amcharts/amcharts5",
+"version": "5.25.2",
+"path": "README.md",
+"sha256": "a45d3841e7bcba145635cc79d959ff469b05656210a563d59e692447c317893d"
+},
+{
+"file": "npm/_appium_logger.md",
+"registry": "npm",
+"package": "@appium/logger",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "a5ad60061e43594087b262f65d1b7d542076a987ff339ce8428ebdabf02bf88e"
+},
+{
+"file": "npm/_appium_schema.md",
+"registry": "npm",
+"package": "@appium/schema",
+"version": "2.0.0",
+"path": "README.md",
+"sha256": "bd4645e3c20dde1b2c7c311d73f99713e42c7484e39bdfa8b050962e34f7aa61"
+},
+{
+"file": "npm/_appium_strongbox.md",
+"registry": "npm",
+"package": "@appium/strongbox",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "4a4978f99a318ad6704c8ae7a42e6144092bf49ef5b23d324f637e940e905e61"
+},
+{
+"file": "npm/_appium_support.md",
+"registry": "npm",
+"package": "@appium/support",
+"version": "8.0.3",
+"path": "README.md",
+"sha256": "e18440215abfe538d276eaaf65d1c8784bcdc23bc1be5086900d3b3b1884963d"
+},
+{
+"file": "npm/_appium_types.md",
+"registry": "npm",
+"package": "@appium/types",
+"version": "3.1.0",
+"path": "README.md",
+"sha256": "fb04ae17398119d7947c1f73230c9c9b54e35eb5e7ee0fa6235d91e1922b5af8"
+},
+{
+"file": "npm/_assistant-ui_react.md",
+"registry": "npm",
+"package": "@assistant-ui/react",
+"version": "0.15.40",
+"path": "README.md",
+"sha256": "91f519bdf12a72584e13dcca4bb42bb1d6aff47e3ea0692dcccd6ab1213a9b3c"
+},
+{
+"file": "npm/_azure_abort-controller.md",
+"registry": "npm",
+"package": "@azure/abort-controller",
+"version": "2.2.0",
+"path": "README.md",
+"sha256": "8f9d944e43d7f83cd3517b71fa115bc3869175d829f07451a2d6c7a02ba17047"
+},
+{
+"file": "npm/_azure_core-lro.md",
+"registry": "npm",
+"package": "@azure/core-lro",
+"version": "3.4.2",
+"path": "README.md",
+"sha256": "5e11669421210103bc5e4cd7a7f40f59c363241c99c97c285a11277288f90575"
+},
+{
+"file": "npm/_azure_logger.md",
+"registry": "npm",
+"package": "@azure/logger",
+"version": "1.4.0",
+"path": "README.md",
+"sha256": "a4812e1fca0e837ce25fbbc58f54d4325cc2e23ed9b3e28c767752ba117ebef1"
+},
+{
+"file": "npm/_azure_monitor-opentelemetry-exporter.md",
+"registry": "npm",
+"package": "@azure/monitor-opentelemetry-exporter",
+"version": "1.0.0-beta.32",
+"path": "README.md",
+"sha256": "bcd7c5265d59e7b72fc8774880da18528109ad6a55b5df75f1d8acb7d0ae593e"
+},
+{
+"file": "npm/_azure_monitor-opentelemetry.md",
+"registry": "npm",
+"package": "@azure/monitor-opentelemetry",
+"version": "1.21.0",
+"path": "README.md",
+"sha256": "e36ab96827abf378a91cecc847a9f8af756acb6af9c6746762995aa66941a6e8"
+},
+{
+"file": "npm/_azure_storage-blob.md",
+"registry": "npm",
+"package": "@azure/storage-blob",
+"version": "12.34.0",
+"path": "README.md",
+"sha256": "911b3691d5c894dcf0b63c184727bf5c90e93f73382aa01263ab5bea668fa34a"
+},
+{
+"file": "npm/_azure_storage-queue.md",
+"registry": "npm",
+"package": "@azure/storage-queue",
+"version": "12.32.0",
+"path": "README.md",
+"sha256": "753729c21171c630c950709457d4439052e628a482180d0285f095c8c22030c3"
+},
+{
+"file": "npm/_babylonjs_core.md",
+"registry": "npm",
+"package": "@babylonjs/core",
+"version": "9.40.0",
+"path": "readme.md",
+"sha256": "b6f094553bc17ea8df8bcd3cb860d87c92eb2f1e4cf0434282341021ac33efea"
+},
+{
+"file": "npm/_blocknote_core.md",
+"registry": "npm",
+"package": "@blocknote/core",
+"version": "0.58.0",
+"path": "README.md",
+"sha256": "bd1237b3f568a463fc23afab18583d63362b2e745ac049d17a37971111c08ce8"
+},
+{
+"file": "npm/_bufbuild_cel-spec.md",
+"registry": "npm",
+"package": "@bufbuild/cel-spec",
+"version": "0.6.2",
+"path": "README.md",
+"sha256": "3f8bfebdf0fb802e3f694780b46a6a14d5f3e9c57c3eaecac0f941c27090950e"
+},
+{
+"file": "npm/_bufbuild_cel.md",
+"registry": "npm",
+"package": "@bufbuild/cel",
+"version": "0.6.2",
+"path": "README.md",
+"sha256": "ca845aeb69e82629ea93c85e370d556786fdb7dfa90297931e9327a754272219"
+},
+{
+"file": "npm/_bufbuild_protobuf.md",
+"registry": "npm",
+"package": "@bufbuild/protobuf",
+"version": "2.17.0",
+"path": "README.md",
+"sha256": "2301406f485c80a9d3719dfec806ba1f3f9820a650d16627fc034d9ccff38151"
+},
+{
+"file": "npm/_bufbuild_protovalidate.md",
+"registry": "npm",
+"package": "@bufbuild/protovalidate",
+"version": "1.3.2",
+"path": "README.md",
+"sha256": "a281495729a3d860e40b2e42899a7c0555d7d13aa8d40ebbc6c9184f84c4674c"
+},
+{
+"file": "npm/_bufbuild_re2.md",
+"registry": "npm",
+"package": "@bufbuild/re2",
+"version": "0.6.2",
+"path": "README.md",
+"sha256": "0b65920072ea4134a7a79f519603006c73c27314874f033ed0a8d6721ce7208b"
+},
+{
+"file": "npm/_bugsnag_js.md",
+"registry": "npm",
+"package": "@bugsnag/js",
+"version": "9.1.0",
+"path": "README.md",
+"sha256": "2978a9cfec16eed7748db7b7c76fad767ebed17fa56cb80a66a67ae8f0253718"
+},
+{
+"file": "npm/_cantoo_pdf-lib.md",
+"registry": "npm",
+"package": "@cantoo/pdf-lib",
+"version": "2.11.1",
+"path": "README.md",
+"sha256": "5a165ef75ef2049938c2fcf9726ee60045de8bbbfcf97404025eb0c926538cc0"
+},
+{
+"file": "npm/_copilotkit_react-core.md",
+"registry": "npm",
+"package": "@copilotkit/react-core",
+"version": "1.93.0",
+"path": "README.md",
+"sha256": "815110da4ca4fa87a501ba616b8d80bb06a48ced3e67bfd3cd19bb91addf99fe"
+},
+{
+"file": "npm/_copilotkit_runtime-client-gql.md",
+"registry": "npm",
+"package": "@copilotkit/runtime-client-gql",
+"version": "1.93.0",
+"path": "README.md",
+"sha256": "3c9def81f8ca4fdacf07e28e623f2db39aa33184dafd88c626b58463fce92312"
+},
+{
+"file": "npm/_copilotkit_runtime.md",
+"registry": "npm",
+"package": "@copilotkit/runtime",
+"version": "1.93.0",
+"path": "README.md",
+"sha256": "12cd989cd968d9dbaae6aed0eb0639c23b1303307dbdad004d3a58a22e2f8c2f"
+},
+{
+"file": "npm/_copilotkit_shared.md",
+"registry": "npm",
+"package": "@copilotkit/shared",
+"version": "1.93.0",
+"path": "README.md",
+"sha256": "db850d3fb1ea8de48bab044262a43487a29dec97fe07756e0906d83df2bb1ee5"
+},
+{
+"file": "npm/_deepgram_captions.md",
+"registry": "npm",
+"package": "@deepgram/captions",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "12e2b6f27df229aa97213b90f851e46eb5329198bb3d70fbbb325c4ef3ed8eb2"
+},
+{
+"file": "npm/_eslint_js.md",
+"registry": "npm",
+"package": "@eslint/js",
+"version": "10.0.1",
+"path": "README.md",
+"sha256": "c50afc8fa27ef88f62c5d89a3c35a770d1fc1b62694618bd79bb1857e663f41c"
+},
+{
+"file": "npm/_fastify_aws-lambda.md",
+"registry": "npm",
+"package": "@fastify/aws-lambda",
+"version": "6.4.2",
+"path": "README.md",
+"sha256": "4b9d50e0f9000939df2f59388559c4913e5f892fd0487a7741206f209a3776ae"
+},
+{
+"file": "npm/_fortawesome_react-fontawesome.md",
+"registry": "npm",
+"package": "@fortawesome/react-fontawesome",
+"version": "3.5.0",
+"path": "README.md",
+"sha256": "a57144b10272fd09c642518507296128143f42bcd98f50c50a3624c79ade8602"
+},
+{
+"file": "npm/_gsap_react.md",
+"registry": "npm",
+"package": "@gsap/react",
+"version": "2.1.2",
+"path": "README.md",
+"sha256": "be63bbb78115d9667be832fc6768d6452307cbac2e4f9dfab294c6c5c0b14b8f"
+},
+{
+"file": "npm/_hey-api_codegen-core.md",
+"registry": "npm",
+"package": "@hey-api/codegen-core",
+"version": "0.9.1",
+"path": "README.md",
+"sha256": "f5214c29a1634ae12195ebc3d5d7ce1d4edb4b1f963e6329df68e94dccfd786b"
+},
+{
+"file": "npm/_hey-api_openapi-ts.md",
+"registry": "npm",
+"package": "@hey-api/openapi-ts",
+"version": "0.99.0",
+"path": "README.md",
+"sha256": "c6bc2cfe5ff436772f9ba5aab73dee249e9a3e4b83b3bfe89d7e55bac76e79fa"
+},
+{
+"file": "npm/_hookform_resolvers.md",
+"registry": "npm",
+"package": "@hookform/resolvers",
+"version": "7.0.21",
+"path": "README.md",
+"sha256": "aa1dfa594035c3f808144700bded31430ff9a06661a0a9587cbf0170bc85e430"
+},
+{
+"file": "npm/_ianvs_prettier-plugin-sort-imports.md",
+"registry": "npm",
+"package": "@ianvs/prettier-plugin-sort-imports",
+"version": "4.7.1",
+"path": "README.md",
+"sha256": "d1f039bf9899358bcabfb1515181747a09e7d1951f0214cd2e97b8f47eaa1f00"
+},
+{
+"file": "npm/_ibm_telemetry-js.md",
+"registry": "npm",
+"package": "@ibm/telemetry-js",
+"version": "1.12.0",
+"path": "README.md",
+"sha256": "e6fa51efd7a9f22128b3d9cc2f46b5ae9ffdf9226bb3382aaf600b32d114b43c"
+},
+{
+"file": "npm/_inquirer_ansi.md",
+"registry": "npm",
+"package": "@inquirer/ansi",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "acac7e39e8085c850d9d14b65ba2ff90ffaca5f487ce08e1eb922578994b20f5"
+},
+{
+"file": "npm/_inquirer_checkbox.md",
+"registry": "npm",
+"package": "@inquirer/checkbox",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "aab57c5e64f09939df78eebdfb78d638c73c4a9d544ad66b980f4d8dd6091827"
+},
+{
+"file": "npm/_inquirer_confirm.md",
+"registry": "npm",
+"package": "@inquirer/confirm",
+"version": "8.0.0",
+"path": "README.md",
+"sha256": "3bdb93380411e850ef67c30ff8eb6aa47324cd248dc238af8789cf98e789e090"
+},
+{
+"file": "npm/_inquirer_core.md",
+"registry": "npm",
+"package": "@inquirer/core",
+"version": "14.0.0",
+"path": "README.md",
+"sha256": "bf43a4514740547e61dd21da6dbaac87d0e99ee402b3f426a327d88aeb9a2b9f"
+},
+{
+"file": "npm/_inquirer_editor.md",
+"registry": "npm",
+"package": "@inquirer/editor",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "9f9b853d9802070b4d2427edfd598adc888f1eb9d4178828776b5f1151cf96f6"
+},
+{
+"file": "npm/_inquirer_expand.md",
+"registry": "npm",
+"package": "@inquirer/expand",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "98719b860506f6cc1038a8434aec6be62021ad6da45cc9b93b735e18dd295840"
+},
+{
+"file": "npm/_inquirer_external-editor.md",
+"registry": "npm",
+"package": "@inquirer/external-editor",
+"version": "4.0.1",
+"path": "README.md",
+"sha256": "308e5890676cfa636f046a9cd131dafb929c8a44b8c10dde02cab186b626ab4a"
+},
+{
+"file": "npm/_inquirer_input.md",
+"registry": "npm",
+"package": "@inquirer/input",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "c17651e620428dd8b98e8a22a346443eabd61075ad38eb51087df530854c1c04"
+},
+{
+"file": "npm/_inquirer_number.md",
+"registry": "npm",
+"package": "@inquirer/number",
+"version": "6.0.0",
+"path": "README.md",
+"sha256": "9b18107cb7c3c3bd4bf856d2552a3639a683475199168316bb08fa0c551c00ae"
+},
+{
+"file": "npm/_inquirer_password.md",
+"registry": "npm",
+"package": "@inquirer/password",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "056d1619259bd1d348fd9863b5a30e2867177bdd099e74007aa54b5d30afceed"
+},
+{
+"file": "npm/_inquirer_prompts.md",
+"registry": "npm",
+"package": "@inquirer/prompts",
+"version": "10.0.0",
+"path": "README.md",
+"sha256": "74c47bf7bea2c525d4132ff70a1ea52a39e31135f8bebf6c17655499a80a38ec"
+},
+{
+"file": "npm/_inquirer_rawlist.md",
+"registry": "npm",
+"package": "@inquirer/rawlist",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "44ac55f13213740478a70500eef8d07471a7c9619e677ab130883e2ab13ee796"
+},
+{
+"file": "npm/_inquirer_search.md",
+"registry": "npm",
+"package": "@inquirer/search",
+"version": "6.0.0",
+"path": "README.md",
+"sha256": "03eb980ad1d045a441ae59c5eb37534e712bcc44f86d9a0c30259e27a218e44a"
+},
+{
+"file": "npm/_inquirer_select.md",
+"registry": "npm",
+"package": "@inquirer/select",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "dc4fa94aa806d391235859262cf6fb2ea525e9107ff6ca559f4c9efa5855e607"
+},
+{
+"file": "npm/_jsonjoy.com_codegen.md",
+"registry": "npm",
+"package": "@jsonjoy.com/codegen",
+"version": "18.30.0",
+"path": "README.md",
+"sha256": "ef9caba665802fb095448a28096191254b9ea6a5fc05137bb271d9c52bed3a2d"
+},
+{
+"file": "npm/_juggle_resize-observer.md",
+"registry": "npm",
+"package": "@juggle/resize-observer",
+"version": "3.4.0",
+"path": "README.md",
+"sha256": "b82629676f37b8d238f286415f73cfc09050d498e95abd828188a45fa8d0114f"
+},
+{
+"file": "npm/_lingui_message-utils.md",
+"registry": "npm",
+"package": "@lingui/message-utils",
+"version": "6.13.0",
+"path": "README.md",
+"sha256": "005d6c31d3f8a80bd97d63f31e7d86d0fe23bc05d5ee27c0a5f58dea4960ef9d"
+},
+{
+"file": "npm/_lottiefiles_dotlottie-react.md",
+"registry": "npm",
+"package": "@lottiefiles/dotlottie-react",
+"version": "0.22.4",
+"path": "README.md",
+"sha256": "5b8263be74ae7e5bd91155c66eb688f82954a7e3d6c205cc4949b86bfc86235c"
+},
+{
+"file": "npm/_lottiefiles_dotlottie-web.md",
+"registry": "npm",
+"package": "@lottiefiles/dotlottie-web",
+"version": "0.84.0",
+"path": "README.md",
+"sha256": "497161918f8f19d307f7c8d299c36d6066c5f97b98dfed11318bf749ab35af76"
+},
+{
+"file": "npm/_maskito_core.md",
+"registry": "npm",
+"package": "@maskito/core",
+"version": "5.7.0",
+"path": "README.md",
+"sha256": "cc73eaf9430cf47aaf54db90b27db553776dd7b57f9f9aa2670e21e7019dbde2"
+},
+{
+"file": "npm/_maskito_kit.md",
+"registry": "npm",
+"package": "@maskito/kit",
+"version": "5.7.0",
+"path": "README.md",
+"sha256": "a761b23fe09b6ccf2fbfe432c85a8d562f4e58643dc794e5b203191a4d8337c4"
+},
+{
+"file": "npm/_math.gl_core.md",
+"registry": "npm",
+"package": "@math.gl/core",
+"version": "5.0.6",
+"path": "README.md",
+"sha256": "2ead60aa9edd1541af85f2b9d4425fcb7fdb13109f99b2bc5aa326302ad12406"
+},
+{
+"file": "npm/_math.gl_geospatial.md",
+"registry": "npm",
+"package": "@math.gl/geospatial",
+"version": "5.0.6",
+"path": "README.md",
+"sha256": "d928ba721142eee5dde8f0e1c829303978537045faddbe89202a8dcbe2c60774"
+},
+{
+"file": "npm/_microsoft_dynamicproto-js.md",
+"registry": "npm",
+"package": "@microsoft/dynamicproto-js",
+"version": "2.0.3",
+"path": "README.md",
+"sha256": "a270d3bcc18761d88498e3466a94aa4878616d8678969a0e1b60f038cb40952b"
+},
+{
+"file": "npm/_mikro-orm_knex.md",
+"registry": "npm",
+"package": "@mikro-orm/knex",
+"version": "6.6.14",
+"path": "README.md",
+"sha256": "3f01ad8ed6893bb43ec0797ead24201899ce3a7754b53974a02555f73ba69705"
+},
+{
+"file": "npm/_mikro-orm_postgresql.md",
+"registry": "npm",
+"package": "@mikro-orm/postgresql",
+"version": "7.2.15",
+"path": "README.md",
+"sha256": "0e3f19cd1b9bde627929843e839a3e947ee5780904936aa1edcc719556e67ba3"
+},
+{
+"file": "npm/_nats-io_nkeys.md",
+"registry": "npm",
+"package": "@nats-io/nkeys",
+"version": "2.1.0",
+"path": "README.md",
+"sha256": "1baf30108b8c1dd71190adfedb6a3c8e924049505e5a851f0393bac6805ff846"
+},
+{
+"file": "npm/_nestjs_core.md",
+"registry": "npm",
+"package": "@nestjs/core",
+"version": "12.7.2",
+"path": "Readme.md",
+"sha256": "a27e34d6342d31a1eaa94a1a686fedde6392bde5b57fe1482dddeb98ea0d3c4d"
+},
+{
+"file": "npm/_netlify_cache-utils.md",
+"registry": "npm",
+"package": "@netlify/cache-utils",
+"version": "7.1.3",
+"path": "README.md",
+"sha256": "fd08a5cc8528d38f2ce20b06aa3cfbcf1eebfd16ecaad0e5a549333d8a43ee97"
+},
+{
+"file": "npm/_netlify_config.md",
+"registry": "npm",
+"package": "@netlify/config",
+"version": "25.9.0",
+"path": "README.md",
+"sha256": "d4ef3086f028036e9d0de2568b86d35b26c8457e06470fa5c8407caecc818878"
+},
+{
+"file": "npm/_netlify_functions-utils.md",
+"registry": "npm",
+"package": "@netlify/functions-utils",
+"version": "7.1.24",
+"path": "README.md",
+"sha256": "9dcec5c4fc766ac0093011a751c1d8e4fcaa62cf802f16b88a71d406110a4c59"
+},
+{
+"file": "npm/_netlify_run-utils.md",
+"registry": "npm",
+"package": "@netlify/run-utils",
+"version": "7.1.0",
+"path": "README.md",
+"sha256": "a53015c829259e32aba03b91703f31056c98a0dec4edef19f57ce90508628a42"
+},
+{
+"file": "npm/_nevware21_ts-async.md",
+"registry": "npm",
+"package": "@nevware21/ts-async",
+"version": "0.7.0",
+"path": "README.md",
+"sha256": "51bd0e62f563ea8d951427790692a51213b509c60509276516d6ea960a7744a4"
+},
+{
+"file": "npm/_nevware21_ts-utils.md",
+"registry": "npm",
+"package": "@nevware21/ts-utils",
+"version": "0.20.1",
+"path": "README.md",
+"sha256": "c18eed4123305ab296d336b8a3ddd2ebc6662e2e0a5be2181deee2c3835648b0"
+},
+{
+"file": "npm/_octokit_types.md",
+"registry": "npm",
+"package": "@octokit/types",
+"version": "19.0.0",
+"path": "README.md",
+"sha256": "0182ba3a622f98f4be002960fd75c01cf4986f366efb8eb9582621c4eabec0cd"
+},
+{
+"file": "npm/_pact-foundation_pact.md",
+"registry": "npm",
+"package": "@pact-foundation/pact",
+"version": "17.1.4",
+"path": "README.md",
+"sha256": "74b1a75f819386affb7eefa57fbf2bfff5ea7d159300e548df32560b256899a2"
+},
+{
+"file": "npm/_pdfme_pdf-lib.md",
+"registry": "npm",
+"package": "@pdfme/pdf-lib",
+"version": "6.2.8",
+"path": "README.md",
+"sha256": "81627a129726d299ebae410f8fe8b2c0d90a0ebd7d54a2ee6e9e6df010722e08"
+},
+{
+"file": "npm/_peculiar_utils.md",
+"registry": "npm",
+"package": "@peculiar/utils",
+"version": "4.1.1",
+"path": "README.md",
+"sha256": "326d5944bddd4ea1e43d5a527a3a59faec6355c490504560680144ddf71a9608"
+},
+{
+"file": "npm/_phun-ky_typeof.md",
+"registry": "npm",
+"package": "@phun-ky/typeof",
+"version": "3.0.10",
+"path": "README.md",
+"sha256": "85b001cfd5f1d308ab90d29382441c6a2bdd051f215dff92a52bd817163a160b"
+},
+{
+"file": "npm/_pmmmwh_react-refresh-webpack-plugin.md",
+"registry": "npm",
+"package": "@pmmmwh/react-refresh-webpack-plugin",
+"version": "0.6.3",
+"path": "README.md",
+"sha256": "21213acb82b5dee398db68ef9b4d4e663ccb7460fdd6e340bf37153fd196f9ca"
+},
+{
+"file": "npm/_promptbook_utils.md",
+"registry": "npm",
+"package": "@promptbook/utils",
+"version": "0.114.0-50",
+"path": "README.md",
+"sha256": "2ea101591767530e32a276a510f06ad319a034a463f2e80034e9d0da1a957c99"
+},
+{
+"file": "npm/_puckeditor_core.md",
+"registry": "npm",
+"package": "@puckeditor/core",
+"version": "0.24.3",
+"path": "README.md",
+"sha256": "87c811efcf40605bb618e6d543e51f683b112976387b50a7d1422a8f1818c1de"
+},
+{
+"file": "npm/_sinclair_typebox.md",
+"registry": "npm",
+"package": "@sinclair/typebox",
+"version": "0.34.52",
+"path": "readme.md",
+"sha256": "dbc0b4b5190cefb09bb417e37d0c01f8ed1dd58b9bfe093c215050dbe8f4127e"
+},
+{
+"file": "npm/_sindresorhus_is.md",
+"registry": "npm",
+"package": "@sindresorhus/is",
+"version": "8.1.0",
+"path": "readme.md",
+"sha256": "eb5c868dc4995817b9c51e6bc0d1508d9aaa1936feef56cbd373609d6892aab3"
+},
+{
+"file": "npm/_speed-highlight_core.md",
+"registry": "npm",
+"package": "@speed-highlight/core",
+"version": "2.2.3",
+"path": "README.md",
+"sha256": "c964dc2112c95192bce594918218fe7dde36e648049fc0d0dd79a35f40ad2a02"
+},
+{
+"file": "npm/_splitsoftware_splitio-commons.md",
+"registry": "npm",
+"package": "@splitsoftware/splitio-commons",
+"version": "3.4.0",
+"path": "README.md",
+"sha256": "02d541c29f4d632f2a85d4972281f8c2e1516cfe3e1bfa85bf043ec071b8f770"
+},
+{
+"file": "npm/_splitsoftware_splitio.md",
+"registry": "npm",
+"package": "@splitsoftware/splitio",
+"version": "11.12.2",
+"path": "README.md",
+"sha256": "0a692e7d5f6a05be21fa813d3e79ba0a296b96dc32dfcd2674f61bc92a7fa044"
+},
+{
+"file": "npm/_standard-schema_spec.md",
+"registry": "npm",
+"package": "@standard-schema/spec",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "1abba96482ed100b7b4e61277e7700aa7d1b4e06e433626f39d89cd620e0efa7"
+},
+{
+"file": "npm/_stitches_core.md",
+"registry": "npm",
+"package": "@stitches/core",
+"version": "1.2.8",
+"path": "README.md",
+"sha256": "d4091c30f7377f22107abf134a6e1515c5386f04b0306f196160b0bdd04ed1f3"
+},
+{
+"file": "npm/_stitches_react.md",
+"registry": "npm",
+"package": "@stitches/react",
+"version": "1.2.8",
+"path": "README.md",
+"sha256": "3bdd0ec85642630f087ac9d27600250147bdab9b866b69dae666e842502ea9e9"
+},
+{
+"file": "npm/_supabase_realtime-js.md",
+"registry": "npm",
+"package": "@supabase/realtime-js",
+"version": "2.120.1",
+"path": "README.md",
+"sha256": "9c42af6b1d56e2b2697edca504d3af9ac1770bb4436570edf3dc544ac48fcfe2"
+},
+{
+"file": "npm/_supabase_storage-js.md",
+"registry": "npm",
+"package": "@supabase/storage-js",
+"version": "2.120.1",
+"path": "README.md",
+"sha256": "84921400b68594dff36b14f6b7da244edc6fd85763c36959d9da580d8d508fdd"
+},
+{
+"file": "npm/_supabase_supabase-js.md",
+"registry": "npm",
+"package": "@supabase/supabase-js",
+"version": "2.120.1",
+"path": "README.md",
+"sha256": "f0c8904948c4f770eecbd65a3af4c95066d3eb0890df71c97782071a097c1378"
+},
+{
+"file": "npm/_syncfusion_ej2-navigations.md",
+"registry": "npm",
+"package": "@syncfusion/ej2-navigations",
+"version": "35.2.15",
+"path": "README.md",
+"sha256": "0e558279a76e5dc22ab7527fa8567f1a647a3babcd1bc6ca6756847555d44753"
+},
+{
+"file": "npm/_tanem_svg-injector.md",
+"registry": "npm",
+"package": "@tanem/svg-injector",
+"version": "12.2.12",
+"path": "README.md",
+"sha256": "934d0061f45568be134917f36a36a24838daedc78272fd4a90114c35eb9d4771"
+},
+{
+"file": "npm/_thednp_shorty.md",
+"registry": "npm",
+"package": "@thednp/shorty",
+"version": "2.1.2",
+"path": "README.md",
+"sha256": "23252edaa53fdb80f24ff23ae7f69f2b882607f5f1ee44c7e22fa87cbd9776df"
+},
+{
+"file": "npm/_trivago_prettier-plugin-sort-imports.md",
+"registry": "npm",
+"package": "@trivago/prettier-plugin-sort-imports",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "3f518bea58cdfdd1d56e683784eb94746625512ca7b9c03859461d96cf6f747c"
+},
+{
+"file": "npm/_tslab_typescript-for-tslab.md",
+"registry": "npm",
+"package": "@tslab/typescript-for-tslab",
+"version": "5.1.3",
+"path": "README.md",
+"sha256": "82b0dcc37ed65c576aedfd3f6dbaed024d5a674ca669b9b7e06f5494440e869d"
+},
+{
+"file": "npm/_tsparticles_engine.md",
+"registry": "npm",
+"package": "@tsparticles/engine",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "a3d8da85742ec5d8d247a18682a5858acfd30480aa3f70a46af02ab3aac83cb1"
+},
+{
+"file": "npm/_tsparticles_plugin-rgb-color.md",
+"registry": "npm",
+"package": "@tsparticles/plugin-rgb-color",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "c6ef0183ea115b4d621cae7c6eaa1b907c57f1083f93c559be8851fcb1240e9a"
+},
+{
+"file": "npm/_tsparticles_shape-circle.md",
+"registry": "npm",
+"package": "@tsparticles/shape-circle",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "c606011965d3f3e6885f63774560d670376c39e941dc89f888a353030634e911"
+},
+{
+"file": "npm/_tsparticles_shape-image.md",
+"registry": "npm",
+"package": "@tsparticles/shape-image",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "dc0b606c2a6890b84d208592674e6231e7799afa762ab8b720bdd617873e854e"
+},
+{
+"file": "npm/_tsparticles_shape-polygon.md",
+"registry": "npm",
+"package": "@tsparticles/shape-polygon",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "9bde405ecdec0b29dec73eb2a5815617daf63229bbf98fd7ed154bd404dd175f"
+},
+{
+"file": "npm/_tsparticles_updater-life.md",
+"registry": "npm",
+"package": "@tsparticles/updater-life",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "93573acb785d022775f271ce9bb3074b94bb48cc7f383fedbb79b934ef64f86c"
+},
+{
+"file": "npm/_tsparticles_updater-opacity.md",
+"registry": "npm",
+"package": "@tsparticles/updater-opacity",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "bf8933b12647b36bcacafb410a58312d8abbf72b41769ea7c96a3fe23dfc7da8"
+},
+{
+"file": "npm/_tsparticles_updater-out-modes.md",
+"registry": "npm",
+"package": "@tsparticles/updater-out-modes",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "6263e0bea73a94d98774a0d03a8bad5cc55e31198851e86261aa0ccd237f3126"
+},
+{
+"file": "npm/_tsparticles_updater-rotate.md",
+"registry": "npm",
+"package": "@tsparticles/updater-rotate",
+"version": "4.6.0",
+"path": "README.md",
+"sha256": "f643cdcef5f137f773940360da696a94aa560dd81a81369ca79c3fda69d959b1"
+},
+{
+"file": "npm/_typescript-eslint_parser.md",
+"registry": "npm",
+"package": "@typescript-eslint/parser",
+"version": "8.76.0",
+"path": "README.md",
+"sha256": "a488d6adea5c85308487624e1abbfa1eb5fee0c317e956c6bc18d310cc047e85"
+},
+{
+"file": "npm/_typescript-eslint_tsconfig-utils.md",
+"registry": "npm",
+"package": "@typescript-eslint/tsconfig-utils",
+"version": "8.76.0",
+"path": "README.md",
+"sha256": "341a4a4c169759ce0822f1629fae4e408aa1b86b404177530aa1fada1e89d8ca"
+},
+{
+"file": "npm/_typescript_native-preview.md",
+"registry": "npm",
+"package": "@typescript/native-preview",
+"version": "7.0.0-dev.20260707.2",
+"path": "README.md",
+"sha256": "0e81448af3e743f39c8a3f99ee3dabf09d23fd5034b372cc0b80c0ed73489e6a"
+},
+{
+"file": "npm/_vimeo_player.md",
+"registry": "npm",
+"package": "@vimeo/player",
+"version": "2.30.4",
+"path": "README.md",
+"sha256": "f19cdc617c1ade022f0ed374757553731906218f16208b8c09d46e1770c17e5d"
+},
+{
+"file": "npm/_webassemblyjs_ast.md",
+"registry": "npm",
+"package": "@webassemblyjs/ast",
+"version": "1.14.1",
+"path": "README.md",
+"sha256": "f4d41f461de86dd29a6f31c5a6ea06a16e5b676f0834d9dd890aaa09990e1a86"
+},
+{
+"file": "npm/_xmldom_xmldom.md",
+"registry": "npm",
+"package": "@xmldom/xmldom",
+"version": "0.9.12",
+"path": "readme.md",
+"sha256": "5ee9af83f442f300bf14d6ba8a79a6708f4f721a68ce79ce6fb701bc9ccd2de7"
+},
+{
+"file": "npm/acorn-node.md",
+"registry": "npm",
+"package": "acorn-node",
+"version": "2.0.1",
+"path": "README.md",
+"sha256": "8e984cdff13e3f78819de8f9993b457b290fc477f14928018c280bd28ba880bf"
+},
+{
+"file": "npm/apollo-client.md",
+"registry": "npm",
+"package": "apollo-client",
+"version": "2.6.10",
+"path": "README.md",
+"sha256": "74800712e1f5ab23bbde180cde5e7e68e704c314922d43a4bbde8722db4fcc1f"
+},
+{
+"file": "npm/appium.md",
+"registry": "npm",
+"package": "appium",
+"version": "4.1.0",
+"path": "README.md",
+"sha256": "447863334d1469f85d67918af12c6960e0e73fd0c73dc764574f8c582aad166d"
+},
+{
+"file": "npm/array-initial.md",
+"registry": "npm",
+"package": "array-initial",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "b81bb185a2570619328b90034cf48b112e5ad376e121db40345f00a8c818f100"
+},
+{
+"file": "npm/array-last.md",
+"registry": "npm",
+"package": "array-last",
+"version": "1.3.0",
+"path": "README.md",
+"sha256": "2f7db4900f30b339ed05e3bf6a762607e7887839a6e7f23313e36e7c6b5125d9"
+},
+{
+"file": "npm/array-slice.md",
+"registry": "npm",
+"package": "array-slice",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "9bd987136f202a7d2fcd3b3018acf4f1adc55515ad9313eb32cfd1aeb3d7f2ed"
+},
+{
+"file": "npm/array.prototype.toreversed.md",
+"registry": "npm",
+"package": "array.prototype.toreversed",
+"version": "1.1.2",
+"path": "README.md",
+"sha256": "60ca04b8c123e0619d872361311c23478c33f4d0eb2cdb80ba0164753357793f"
+},
+{
+"file": "npm/array.prototype.tosorted.md",
+"registry": "npm",
+"package": "array.prototype.tosorted",
+"version": "1.1.4",
+"path": "README.md",
+"sha256": "9169bc32df6a91701f279db28ed33f97e2b33a050f169a743320886a834b7c7b"
+},
+{
+"file": "npm/arraybuffer.prototype.slice.md",
+"registry": "npm",
+"package": "arraybuffer.prototype.slice",
+"version": "1.0.4",
+"path": "README.md",
+"sha256": "e485cce7c2be4d603145984ff640b0c40679b1c50d298062f360e2591b769952"
+},
+{
+"file": "npm/ast-types-flow.md",
+"registry": "npm",
+"package": "ast-types-flow",
+"version": "0.0.8",
+"path": "README.md",
+"sha256": "6cd76ce76a17bbb28f44599f6936350e28a7438ddb86d17499552b07e5db84b1"
+},
+{
+"file": "npm/asynciterator.prototype.md",
+"registry": "npm",
+"package": "asynciterator.prototype",
+"version": "1.0.0",
+"path": "README.md",
+"sha256": "8fe90f31ba5eef17a861fecba6f5e71cf8da8fbc360ae26e16d23b6789ce52e4"
+},
+{
+"file": "npm/babel-extract-comments.md",
+"registry": "npm",
+"package": "babel-extract-comments",
+"version": "1.0.0",
+"path": "README.md",
+"sha256": "433712f92dc3cfbf8acda9dcf0ffa531674ee37cb3b8c0b3f176f5a9624db4bc"
+},
+{
+"file": "npm/babylon.md",
+"registry": "npm",
+"package": "babylon",
+"version": "6.18.0",
+"path": "README.md",
+"sha256": "e9d201f4fe9b0aad1ec5f1165fe51b33f0037ae4976227440701973951d4dd58"
+},
+{
+"file": "npm/bitcoinjs-lib.md",
+"registry": "npm",
+"package": "bitcoinjs-lib",
+"version": "7.0.5",
+"path": "README.md",
+"sha256": "a7a1050cb170ec0e5311e0edea4b6f6b8fc25b615d492301a152c29b3acc9baf"
+},
+{
+"file": "npm/blueimp-canvas-to-blob.md",
+"registry": "npm",
+"package": "blueimp-canvas-to-blob",
+"version": "3.29.0",
+"path": "README.md",
+"sha256": "324e634a0e77e4ae2e7a3aca796341e39a09925c97b9b553a1ddb6fccae9d154"
+},
+{
+"file": "npm/blueimp-md5.md",
+"registry": "npm",
+"package": "blueimp-md5",
+"version": "2.19.0",
+"path": "README.md",
+"sha256": "cb805d668dcb301cb7166a2cf2548c0144dbfcbd45b6ecbc3758a1e333e5c570"
+},
+{
+"file": "npm/bmp-js.md",
+"registry": "npm",
+"package": "bmp-js",
+"version": "0.1.0",
+"path": "README.md",
+"sha256": "a00f9076ed7ec0a0cd535b5f978894e8c24a3147a684cff461b1981289c5174e"
+},
+{
+"file": "npm/bmp-ts.md",
+"registry": "npm",
+"package": "bmp-ts",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "a612a199f9feecf83b41ccc264295f84c580a471511803c58b1a8314f4255d3e"
+},
+{
+"file": "npm/broccoli-babel-transpiler.md",
+"registry": "npm",
+"package": "broccoli-babel-transpiler",
+"version": "8.1.0",
+"path": "README.md",
+"sha256": "a1837f27d197938cc677a58ad586199afd609febc35d1c866e1f01d18c6de4aa"
+},
+{
+"file": "npm/broccoli-caching-writer.md",
+"registry": "npm",
+"package": "broccoli-caching-writer",
+"version": "3.1.0",
+"path": "README.md",
+"sha256": "c01f550d3e73f01652e5a37bab77a2228d2c6cbe30d2d5c33cd2a06c89888727"
+},
+{
+"file": "npm/broccoli-funnel.md",
+"registry": "npm",
+"package": "broccoli-funnel",
+"version": "4.0.0",
+"path": "README.md",
+"sha256": "9848137cda19fbc8d940a956472b18c11f989db8f1dc0bbcfb923be2024d462b"
+},
+{
+"file": "npm/browserify.md",
+"registry": "npm",
+"package": "browserify",
+"version": null,
+"sha256": "c362036bb58d691402e04ccdefb3db120e9ad609a65dafbeb023ef0e0c1b9969"
+},
+{
+"file": "npm/buildkite-test-collector.md",
+"registry": "npm",
+"package": "buildkite-test-collector",
+"version": "1.16.2",
+"path": "README.md",
+"sha256": "552bdea0f178a6b5cb87888eb19447eaa0b31c4bf3c69ab8a0a6a63f66d24103"
+},
+{
+"file": "npm/bwip-js.md",
+"registry": "npm",
+"package": "bwip-js",
+"version": "4.11.4",
+"path": "README.md",
+"sha256": "66bdf7b42cc5dd54ba3c98898f334828e2af39c7a3922d2cf7c8dd1bf0f85c05"
+},
+{
+"file": "npm/call-bind.md",
+"registry": "npm",
+"package": "call-bind",
+"version": "1.0.9",
+"path": "README.md",
+"sha256": "9fb37f60ca3cbcfb6563ccd122ecf8f585af10cdb935f44b74f07151ffd30ae8"
+},
+{
+"file": "npm/call-bound.md",
+"registry": "npm",
+"package": "call-bound",
+"version": "1.0.4",
+"path": "README.md",
+"sha256": "8c1e445125b0119718896686b7c7015d1078fcc727327b6d1c4955df0b7b2d10"
+},
+{
+"file": "npm/canvg.md",
+"registry": "npm",
+"package": "canvg",
+"version": "4.0.3",
+"path": "README.md",
+"sha256": "d29438f7243b34328f0c4e1b1c1c4d63c01b4783d6f98374fe9675d2a1b12403"
+},
+{
+"file": "npm/cardinal.md",
+"registry": "npm",
+"package": "cardinal",
+"version": "2.1.1",
+"path": "README.md",
+"sha256": "986954f5acfdcff836e7670bdeaf1a383f73193f1283188363b1997b1028f0de"
+},
+{
+"file": "npm/cleave.js.md",
+"registry": "npm",
+"package": "cleave.js",
+"version": "1.6.0",
+"path": "README.md",
+"sha256": "3e7a8506364b442800869e9caa330f861883304e1b5bcf2ed488363d8a42e96a"
+},
+{
+"file": "npm/cloudevents.md",
+"registry": "npm",
+"package": "cloudevents",
+"version": "10.0.0",
+"path": "README.md",
+"sha256": "51e84443f8b60898824e565ecfd8d0dd2ad8f9bd448ec6896f52f33852832fff"
+},
+{
+"file": "npm/cluster-key-slot.md",
+"registry": "npm",
+"package": "cluster-key-slot",
+"version": "1.1.2",
+"path": "README.md",
+"sha256": "b31d5f011939b6ff7eccd5c1a8e6aa8fc9b301ac71b431707ce56c3bec25b6b8"
+},
+{
+"file": "npm/code-block-writer.md",
+"registry": "npm",
+"package": "code-block-writer",
+"version": "13.0.3",
+"path": "README.md",
+"sha256": "86211e7a0c3ef9689dcd91e2304870d397f458f9c5f66b981dd34c31b4bcaa70"
+},
+{
+"file": "npm/coffeescript.md",
+"registry": "npm",
+"package": "coffeescript",
+"version": "2.7.1",
+"path": "README.md",
+"sha256": "e86d1e3f877bd1d0fddddeb7ebe2235b6a533ed5620779edfc9c1212c3507bd1"
+},
+{
+"file": "npm/colord.md",
+"registry": "npm",
+"package": "colord",
+"version": "2.14.1",
+"path": "README.md",
+"sha256": "a91204c8dd894a7f9f47ebb3ea862aebfb2048f26dcf7edff3592e7af1974603"
+},
+{
+"file": "npm/compressorjs.md",
+"registry": "npm",
+"package": "compressorjs",
+"version": "1.4.0",
+"path": "README.md",
+"sha256": "4e5486d8f04b3e75227d82f920b21df6c4ff77857621a99f860a87f041a113df"
+},
+{
+"file": "npm/connectic.md",
+"registry": "npm",
+"package": "connectic",
+"version": "4.0.0",
+"path": "README.md",
+"sha256": "d0b10da29fc1ad8b53524c4d38d69a6f2bdc534cb34733ba7b05a485dd03154e"
+},
+{
+"file": "npm/cron-schedule.md",
+"registry": "npm",
+"package": "cron-schedule",
+"version": "8.0.1",
+"path": "README.md",
+"sha256": "28317f9a0a8e3e4c4f86657a9a1bc0b26c5e77f27b76d766e9d68851cf095133"
+},
+{
+"file": "npm/cropperjs.md",
+"registry": "npm",
+"package": "cropperjs",
+"version": "2.3.1",
+"path": "README.md",
+"sha256": "0c354e28418f93970146c6cfd4f7d479d161c40593c77513362044cc7b16dbb5"
+},
+{
+"file": "npm/css-blank-pseudo.md",
+"registry": "npm",
+"package": "css-blank-pseudo",
+"version": "8.0.2",
+"path": "README.md",
+"sha256": "5c68704eba439b6cc536ac2965e3ea2630286bf82ef9e0946770deddd1a11390"
+},
+{
+"file": "npm/css-has-pseudo.md",
+"registry": "npm",
+"package": "css-has-pseudo",
+"version": "8.0.2",
+"path": "README.md",
+"sha256": "6705392aaef780dd807b15860696c798933838f02729018bbeecf0fdea70151f"
+},
+{
+"file": "npm/csstype.md",
+"registry": "npm",
+"package": "csstype",
+"version": "3.2.4",
+"path": "README.md",
+"sha256": "923c05dafd4e6c6fccdcdbee1756bde173d19c6777364b40343a0cb8721e2139"
+},
+{
+"file": "npm/dash-ast.md",
+"registry": "npm",
+"package": "dash-ast",
+"version": "2.0.1",
+"path": "README.md",
+"sha256": "a9eb5a38c3e2009aa3c7dd1e37fb6515cc65f4836e9db7bed14a406cbbe242d0"
+},
+{
+"file": "npm/data-view-buffer.md",
+"registry": "npm",
+"package": "data-view-buffer",
+"version": "1.0.2",
+"path": "README.md",
+"sha256": "a6a1e2b7ea6ac75e660ba4ab3f29d7010e2b075b907fdfb0fd04a2a4f57c6d89"
+},
+{
+"file": "npm/data-view-byte-length.md",
+"registry": "npm",
+"package": "data-view-byte-length",
+"version": "1.0.2",
+"path": "README.md",
+"sha256": "3d36e5150172d567faf71205b6a856d7fae02d9f7dc9b4914feeb06584b040ef"
+},
+{
+"file": "npm/data-view-byte-offset.md",
+"registry": "npm",
+"package": "data-view-byte-offset",
+"version": "1.0.1",
+"path": "README.md",
+"sha256": "b08a2ddfa91e1bd21500acc5888226e13632ef7c7c9835bd92a2381b36ea95cb"
+},
+{
+"file": "npm/deepmerge-ts.md",
+"registry": "npm",
+"package": "deepmerge-ts",
+"version": "8.0.2",
+"path": "README.md",
+"sha256": "6f990e0b1abea814aba479524b89d2bf6d5e3b007871ee8c912507c3d553ed7f"
+},
+{
+"file": "npm/define-data-property.md",
+"registry": "npm",
+"package": "define-data-property",
+"version": "1.1.4",
+"path": "README.md",
+"sha256": "72ddfa32f732f61479cfb34852cb0f57162bc3037a97bf812c4e42679b3ff0b9"
+},
+{
+"file": "npm/dependency-cruiser.md",
+"registry": "npm",
+"package": "dependency-cruiser",
+"version": "18.9.1",
+"path": "README.md",
+"sha256": "3ceacce4b09b5a2cecc28551cf54501a3abd3d411ebd20e4a2b15db94a1d0997"
+},
+{
+"file": "npm/deslop-js.md",
+"registry": "npm",
+"package": "deslop-js",
+"version": "0.9.12",
+"path": "README.md",
+"sha256": "e54f9f0d9ba30ffa3056a438333fad84f8a837471f2341dd2327d7213b3929e4"
+},
+{
+"file": "npm/detect-gpu.md",
+"registry": "npm",
+"package": "detect-gpu",
+"version": "5.0.70",
+"path": "README.md",
+"sha256": "1a99dd7b3088a5de831f9c87475d63cd385f95bece313228ca566cd03c2cd62d"
+},
+{
+"file": "npm/diff.md",
+"registry": "npm",
+"package": "diff",
+"version": "9.0.0",
+"path": "README.md",
+"sha256": "79d02cee5a2ae6d2634f9a513f08360050ec5b8cefdb6f0079ac82c88a15f044"
+},
+{
+"file": "npm/drizzle-kit.md",
+"registry": "npm",
+"package": "drizzle-kit",
+"version": "0.31.11",
+"path": "README.md",
+"sha256": "83ea946cfad8e0715068b391fc875d895e0945ed074b785410f8a975df541111"
+},
+{
+"file": "npm/drizzle-orm.md",
+"registry": "npm",
+"package": "drizzle-orm",
+"version": "0.45.4",
+"path": "README.md",
+"sha256": "95713908300b712f1016419a73fa63cd908b2226fc9635e484736e2a6b6d227c"
+},
+{
+"file": "npm/e2b.md",
+"registry": "npm",
+"package": "e2b",
+"version": "2.68.0",
+"path": "README.md",
+"sha256": "91823d7d98328b6a595408e0b0b110450bd42aa7a6d490ca00f573cdab1e848f"
+},
+{
+"file": "npm/easy-stack.md",
+"registry": "npm",
+"package": "easy-stack",
+"version": "2.1.1",
+"path": "README.md",
+"sha256": "49c6af84f4645526618b271ac2b4c33a55f9f2b361b9b19ea99b83c839be15ce"
+},
+{
+"file": "npm/ecpair.md",
+"registry": "npm",
+"package": "ecpair",
+"version": "3.0.2",
+"path": "README.md",
+"sha256": "5f0905cc9778187026196f8bf6a81072d40217f47e7f1615c50daad6e76dae1b"
+},
+{
+"file": "npm/editions.md",
+"registry": "npm",
+"package": "editions",
+"version": "6.22.0",
+"path": "README.md",
+"sha256": "49817b2e6b23a9b5ccefee4bb97fd59bd98d5f8b4c763a88845c78a4b1ecd04b"
+},
+{
+"file": "npm/embla-carousel-auto-height.md",
+"registry": "npm",
+"package": "embla-carousel-auto-height",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "0a6cfb8cb812f702541722496d476d304c5aff7a4741c58277b5c95ac5d83ee1"
+},
+{
+"file": "npm/embla-carousel-auto-scroll.md",
+"registry": "npm",
+"package": "embla-carousel-auto-scroll",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "50121133b8fd8e453720471b91ae219c7dd958ed102a6f9888ab832b5fbcbde5"
+},
+{
+"file": "npm/embla-carousel-autoplay.md",
+"registry": "npm",
+"package": "embla-carousel-autoplay",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "e20cb59515c2daa0946df79e9496fa0dd3ec3a6bc936c0d6f69f25299ac423ee"
+},
+{
+"file": "npm/embla-carousel-class-names.md",
+"registry": "npm",
+"package": "embla-carousel-class-names",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "200c76bd6870a3f50a0d9a63ff9699ed8ed2270f6cc145942b6f3286064f0cc9"
+},
+{
+"file": "npm/embla-carousel-fade.md",
+"registry": "npm",
+"package": "embla-carousel-fade",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "d11f33625326eeef787313c9cf0f89421ef3207325e5a5eb990465d8a6fb3892"
+},
+{
+"file": "npm/embla-carousel-react.md",
+"registry": "npm",
+"package": "embla-carousel-react",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "d7b2b1227204396e7900e4f951df7a59c2266b565040927de74d86184f9998d0"
+},
+{
+"file": "npm/embla-carousel-reactive-utils.md",
+"registry": "npm",
+"package": "embla-carousel-reactive-utils",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "8f6f7d60d2f9ae557ea403f05d1b990175dbd2697ef927f245fc16c25519b988"
+},
+{
+"file": "npm/embla-carousel-vue.md",
+"registry": "npm",
+"package": "embla-carousel-vue",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "55b86c4030ca10e959c4ca1dd282c2ca9f3416422a29a5fb6ee11560f1952847"
+},
+{
+"file": "npm/embla-carousel.md",
+"registry": "npm",
+"package": "embla-carousel",
+"version": "8.6.0",
+"path": "README.md",
+"sha256": "ba40e5120be1613fffeae42bf4c4baa32a067a26bacf8ea32fecc1ea981dc68e"
+},
+{
+"file": "npm/enquirer.md",
+"registry": "npm",
+"package": "enquirer",
+"version": "2.4.1",
+"path": "README.md",
+"sha256": "62d2fe8ced2d4677fe9bd7a03153d0ee4c25ba974bd3da0ab5ddb02e2259833c"
+},
+{
+"file": "npm/environment.md",
+"registry": "npm",
+"package": "environment",
+"version": "0.0.2",
+"path": "README.md",
+"sha256": "ba0eb941f8fb118a0ee537ca4628264da8be5380b58d1a7f99fc2607b7a6547c"
+},
+{
+"file": "npm/enzyme-adapter-utils.md",
+"registry": "npm",
+"package": "enzyme-adapter-utils",
+"version": "1.14.2",
+"path": "README.md",
+"sha256": "18ff45b948c0bcf0905fd9ee38c5f3654d1c2c004fa2a2d7f6e58df41b470c51"
+},
+{
+"file": "npm/enzyme.md",
+"registry": "npm",
+"package": "enzyme",
+"version": "3.11.0",
+"path": "README.md",
+"sha256": "24611d3041189ff2a5ce0117a7f04e96ab0e62b63074be58e3ee563bdc19dcdd"
+},
+{
+"file": "npm/eol.md",
+"registry": "npm",
+"package": "eol",
+"version": "0.10.0",
+"path": "README.md",
+"sha256": "fa0132e1b265e89cbfc12144da74025a8e204677c3243c62a07beb96e6c19e0e"
+},
+{
+"file": "npm/es-define-property.md",
+"registry": "npm",
+"package": "es-define-property",
+"version": "1.0.1",
+"path": "README.md",
+"sha256": "5ce564bb53fafd87b543f144e04955d128199205cf07bff442f3b875ca90d422"
+},
+{
+"file": "npm/es-errors.md",
+"registry": "npm",
+"package": "es-errors",
+"version": "1.3.0",
+"path": "README.md",
+"sha256": "176ec91db928c929508abf9917ebc35dd66e5ea1a989ac3e7ab290496d32c0d6"
+},
+{
+"file": "npm/es-iterator-helpers.md",
+"registry": "npm",
+"package": "es-iterator-helpers",
+"version": "1.4.0",
+"path": "README.md",
+"sha256": "7465c56936b3b5bf6664a8c58060f0f75af7d066e53fcf2c8680e6c95a5493ca"
+},
+{
+"file": "npm/es-object-atoms.md",
+"registry": "npm",
+"package": "es-object-atoms",
+"version": "1.1.2",
+"path": "README.md",
+"sha256": "7ed12f453b83efdb7ace289312b40ff3eaf810d548347636b8274f56b4af9244"
+},
+{
+"file": "npm/es-vary.md",
+"registry": "npm",
+"package": "es-vary",
+"version": "0.1.2",
+"path": "README.md",
+"sha256": "0c60c820ccdf039e229c3b9024620534f89a76206258ce88dfe87884bbf6f6ce"
+},
+{
+"file": "npm/es5-ext.md",
+"registry": "npm",
+"package": "es5-ext",
+"version": "0.10.64",
+"path": "README.md",
+"sha256": "1c3b11d341e5e3ad3b5d56874c61a7672b8f9c6343df5cf01046de269b78780a"
+},
+{
+"file": "npm/es5-shim.md",
+"registry": "npm",
+"package": "es5-shim",
+"version": "4.6.7",
+"path": "README.md",
+"sha256": "74d243f7e2c2500c6e5e0a0dae88c8764bb84a1879e7c4f50850e77dea0e3e49"
+},
+{
+"file": "npm/esast-util-from-estree.md",
+"registry": "npm",
+"package": "esast-util-from-estree",
+"version": "2.0.0",
+"path": "readme.md",
+"sha256": "df4e8c6b858bc51901690142764940eb1c4797e7bf2aac2d7b6fadb93055a776"
+},
+{
+"file": "npm/eslint-config-airbnb-base.md",
+"registry": "npm",
+"package": "eslint-config-airbnb-base",
+"version": "15.0.0",
+"path": "README.md",
+"sha256": "bcda5a8b280f8e04f64fec9d50eed6838e413186ee0841031fd3a95d2f9a3a21"
+},
+{
+"file": "npm/eslint-config-airbnb-typescript.md",
+"registry": "npm",
+"package": "eslint-config-airbnb-typescript",
+"version": "18.0.0",
+"path": "README.md",
+"sha256": "eef1f563b1d9a971b2d1f09ca97e0d2e9a96235471a7f2a9cbff5b99dcfd549c"
+},
+{
+"file": "npm/eslint-config-airbnb.md",
+"registry": "npm",
+"package": "eslint-config-airbnb",
+"version": "19.0.4",
+"path": "README.md",
+"sha256": "d5534535bfba1a3e67d4a403f8a8a3e3492b631467c37b4a6730dd4e83f176d1"
+},
+{
+"file": "npm/eslint-import-resolver-typescript.md",
+"registry": "npm",
+"package": "eslint-import-resolver-typescript",
+"version": "4.4.6",
+"path": "README.md",
+"sha256": "78fcc2704fac2ee271ad3700f17aa169a883cf3b62dc41bf9ed0335851617e41"
+},
+{
+"file": "npm/eslint.md",
+"registry": "npm",
+"package": "eslint",
+"version": "10.17.0",
+"path": "README.md",
+"sha256": "2512e393ec6610427a3534d757a6730febaf5a13e8794c862f5f047c40c21554"
+},
+{
+"file": "npm/espree.md",
+"registry": "npm",
+"package": "espree",
+"version": "11.2.0",
+"path": "README.md",
+"sha256": "dacdd0fce5f0e420517b024d409d2243119f3ad570618b60a45e37c0fecb824b"
+},
+{
+"file": "npm/esprima-next.md",
+"registry": "npm",
+"package": "esprima-next",
+"version": "6.0.3",
+"path": "README.md",
+"sha256": "0819e0018739a2efaa58ae7850741dbfbde08360503c56f8f477bd792513ded3"
+},
+{
+"file": "npm/esprima.md",
+"registry": "npm",
+"package": "esprima",
+"version": "4.0.1",
+"path": "README.md",
+"sha256": "f92bbfb27828e8adc2f76453999427ff5343672444ed742a2dc032a7a8dd5b6f"
+},
+{
+"file": "npm/esquery.md",
+"registry": "npm",
+"package": "esquery",
+"version": "1.7.0",
+"path": "README.md",
+"sha256": "6b0983cd4a59559a3903aef3bf4bce41e32f6290f119d1d3cf51728a1c156e4b"
+},
+{
+"file": "npm/estree-util-attach-comments.md",
+"registry": "npm",
+"package": "estree-util-attach-comments",
+"version": "3.0.0",
+"path": "readme.md",
+"sha256": "05ab02675b8dc38e80e4247407c03e07699ad7d3a33c20aba15db6d4b1e5d090"
+},
+{
+"file": "npm/estree-util-build-jsx.md",
+"registry": "npm",
+"package": "estree-util-build-jsx",
+"version": "3.0.1",
+"path": "readme.md",
+"sha256": "ad314fa09cc036c36bd2190b867001740c0f2662bc90c0abd35a9e934eda7513"
+},
+{
+"file": "npm/estree-util-is-identifier-name.md",
+"registry": "npm",
+"package": "estree-util-is-identifier-name",
+"version": "3.0.0",
+"path": "readme.md",
+"sha256": "a860e7ead41ab3a55695e0d5f0c1c97b48d33063f34b001bf4ec3503849ca0ea"
+},
+{
+"file": "npm/estree-util-scope.md",
+"registry": "npm",
+"package": "estree-util-scope",
+"version": "1.0.1",
+"path": "readme.md",
+"sha256": "3f0eca1613408d3b2b06bddfacc75ec9e3216c26956e9408631cd5fa55397324"
+},
+{
+"file": "npm/estree-util-visit.md",
+"registry": "npm",
+"package": "estree-util-visit",
+"version": "2.0.0",
+"path": "readme.md",
+"sha256": "9ac96c36ee81d87422ab1cb05aa76f026ff1ecf10896cef249e73689e481299e"
+},
+{
+"file": "npm/expect-type.md",
+"registry": "npm",
+"package": "expect-type",
+"version": "1.4.0",
+"path": "README.md",
+"sha256": "6add033c8506d4247d89570cd9f6157d1f9461723127219a5b235b234d6e738c"
+},
+{
+"file": "npm/ext.md",
+"registry": "npm",
+"package": "ext",
+"version": "1.7.0",
+"path": "README.md",
+"sha256": "7e7fd102863fc43b2dc3c2482fdd601432f1398f748e5bb6667a2316aa33c0a7"
+},
+{
+"file": "npm/facebook-nodejs-business-sdk.md",
+"registry": "npm",
+"package": "facebook-nodejs-business-sdk",
+"version": "27.0.0",
+"path": "README.md",
+"sha256": "0c82c25ee769b41f8267965a6fb5fa7975b26fcef2a7089e788b94d10965fad4"
+},
+{
+"file": "npm/fallow.md",
+"registry": "npm",
+"package": "fallow",
+"version": "3.58.0",
+"path": "README.md",
+"sha256": "77af56f13deda156e051128ace5657d5abf619199318e59e2a4b980b5379e8c1"
+},
+{
+"file": "npm/fastestsmallesttextencoderdecoder.md",
+"registry": "npm",
+"package": "fastestsmallesttextencoderdecoder",
+"version": "1.0.22",
+"path": "README.md",
+"sha256": "05bed7976d8d8b15bdce27cc4c17d82874ad4b14db32b03e5d340aaef100528d"
+},
+{
+"file": "npm/fdir.md",
+"registry": "npm",
+"package": "fdir",
+"version": "6.5.0",
+"path": "README.md",
+"sha256": "99ba9a269bf78c24621c0eaaee2978fd2deea1680c147ede89eb2f900ea1d562"
+},
+{
+"file": "npm/flatpickr.md",
+"registry": "npm",
+"package": "flatpickr",
+"version": "4.6.13",
+"path": "README.md",
+"sha256": "91ee8f4132343a8121c523f36ad28fae8bdd7e4c78eb85fb6468786f0ce63975"
+},
+{
+"file": "npm/flowbite-datepicker.md",
+"registry": "npm",
+"package": "flowbite-datepicker",
+"version": "2.0.0",
+"path": "README.md",
+"sha256": "1c79c00b7b18f3b1082c8da66f540aa33ae6ef24af37429ea2b0494dec5780c4"
+},
+{
+"file": "npm/flowbite.md",
+"registry": "npm",
+"package": "flowbite",
+"version": "5.0.0",
+"path": "README.md",
+"sha256": "4d37a7dad0a1161131c73d000b25cc02f9240e50b4dc814c3bed4b3758709e23"
+},
+{
+"file": "npm/fontless.md",
+"registry": "npm",
+"package": "fontless",
+"version": "1.4.1",
+"path": "README.md",
+"sha256": "d67bea21aa571a87e0bfa520d41f9ee5dce46f20f47471b3fd75a221bd5e9c1a"
+},
+{
+"file": "npm/fuzzysort.md",
+"registry": "npm",
+"package": "fuzzysort",
+"version": "4.0.2",
+"path": "README.md",
+"sha256": "7d63ae50a1f02d93ef4aeb638669f055e24f1f8fdfee704436fbe86a8c83279f"
+},
+{
+"file": "npm/get-assigned-identifiers.md",
+"registry": "npm",
+"package": "get-assigned-identifiers",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "b19331ac6d5cace7c7e0f6edac614dd26b2bcf1a0a5822f6f05da0519e3fac45"
+},
+{
+"file": "npm/get-intrinsic.md",
+"registry": "npm",
+"package": "get-intrinsic",
+"version": "1.3.0",
+"path": "README.md",
+"sha256": "15f5365e3e1d4182780423363296e53408ff4254dc958a6e52a05a7dcee324b4"
+},
+{
+"file": "npm/get-object.md",
+"registry": "npm",
+"package": "get-object",
+"version": "0.2.0",
+"path": "README.md",
+"sha256": "5b6cfeee463c1e77a17900c6b9d3f70bfdb6aa4c6ecc126dd16855155fc44f50"
+},
+{
+"file": "npm/get-symbol-description.md",
+"registry": "npm",
+"package": "get-symbol-description",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "81e4181b64da82f1ddbc3912a40ccf5bb55da212f1223b8bf06728964fab3ed2"
+},
+{
+"file": "npm/get-tsconfig.md",
+"registry": "npm",
+"package": "get-tsconfig",
+"version": "4.14.7",
+"path": "README.md",
+"sha256": "0735cbc7ad6193a7c3c2737819be4f4b96107fa28c63aecb5e8372040858a000"
+},
+{
+"file": "npm/gifuct-js.md",
+"registry": "npm",
+"package": "gifuct-js",
+"version": "2.1.2",
+"path": "README.md",
+"sha256": "f856ad941d96a239f6bd21e8bd11474e7166b33a8408c8faa6c0f3a768681a60"
+},
+{
+"file": "npm/gifwrap.md",
+"registry": "npm",
+"package": "gifwrap",
+"version": "0.10.1",
+"path": "README.md",
+"sha256": "b10de1674be1d23e26fe1dc5993eca22cb3ce2140c3140add519f876c7f08f47"
+},
+{
+"file": "npm/goober.md",
+"registry": "npm",
+"package": "goober",
+"version": "2.2.0",
+"path": "README.md",
+"sha256": "35ff09819debad3b83c1747a9294a137a5d2fb9c6c10f01b5bb020f17005aec1"
+},
+{
+"file": "npm/gopd.md",
+"registry": "npm",
+"package": "gopd",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "a5adda11eb1b5c4a225289ccc2e1f01bdc27e1635b85039ad327ec37082ad3d4"
+},
+{
+"file": "npm/gradle-to-js.md",
+"registry": "npm",
+"package": "gradle-to-js",
+"version": "3.0.3",
+"path": "README.md",
+"sha256": "ddeec06249102c73fa2a38c7d0cd27f93dae8ee2205dc65143cd4785c92d96bf"
+},
+{
+"file": "npm/gray-matter.md",
+"registry": "npm",
+"package": "gray-matter",
+"version": "4.0.3",
+"path": "README.md",
+"sha256": "c946bdc4d80bf1f48797d36e08417e924f5e1a20e70a628ef63e86367a69863a"
+},
+{
+"file": "npm/guess-json-indent.md",
+"registry": "npm",
+"package": "guess-json-indent",
+"version": "3.0.1",
+"path": "README.md",
+"sha256": "4aa521da580df475f7a5fcee100b1b985bc0dcbc46ed8100368a79f4bfa46d28"
+},
+{
+"file": "npm/has-symbol-support-x.md",
+"registry": "npm",
+"package": "has-symbol-support-x",
+"version": "2.1.2",
+"path": "README.md",
+"sha256": "a2660db266fdea128a31228afd0e399f2953f62fbd272ae4bd928388d2c46fcf"
+},
+{
+"file": "npm/has-to-string-tag-x.md",
+"registry": "npm",
+"package": "has-to-string-tag-x",
+"version": "2.1.2",
+"path": "README.md",
+"sha256": "a66e83bcff5abbec7b1e653940b323de62e303f7de0bd4efdcb8a772b4070dd0"
+},
+{
+"file": "npm/has-tostringtag.md",
+"registry": "npm",
+"package": "has-tostringtag",
+"version": "1.0.2",
+"path": "README.md",
+"sha256": "bcf8eec2c348d4509573a3b85c98705b5bdf1b59e903a9f621fb5a33be0532cb"
+},
+{
+"file": "npm/has-values.md",
+"registry": "npm",
+"package": "has-values",
+"version": "2.0.1",
+"path": "README.md",
+"sha256": "88f4d6695e36258b71d06dead913d47566a5560af59609e10462d3c9638c69a6"
+},
+{
+"file": "npm/hasown.md",
+"registry": "npm",
+"package": "hasown",
+"version": "2.0.4",
+"path": "README.md",
+"sha256": "a922ab2a0abcdcbd99c1484c7bd83d69a04b5e11ab53064d2c9aa557df1c52b4"
+},
+{
+"file": "npm/hast-util-to-estree.md",
+"registry": "npm",
+"package": "hast-util-to-estree",
+"version": "3.1.4",
+"path": "readme.md",
+"sha256": "22cd6d7998303789ae98349732101d262de8c183931b478d2f00919b11265ce0"
+},
+{
+"file": "npm/heap-js.md",
+"registry": "npm",
+"package": "heap-js",
+"version": "4.0.1",
+"path": "README.md",
+"sha256": "56e5a7ca199d959754e548d1ccd47f893d8823d99e7efe65279eaaeef406b1b0"
+},
+{
+"file": "npm/heimdalljs-logger.md",
+"registry": "npm",
+"package": "heimdalljs-logger",
+"version": "0.1.10",
+"path": "README.md",
+"sha256": "270ffba7a462d0db2b6c0bac82d74c92abccb08302e1ca4112e2d5e954fae989"
+},
+{
+"file": "npm/heimdalljs.md",
+"registry": "npm",
+"package": "heimdalljs",
+"version": "0.2.6",
+"path": "README.md",
+"sha256": "35d10cda8dbfd9314aa982e87f279eb3be8d72c926316f9688aab29d37b04011"
+},
+{
+"file": "npm/html-minifier-terser.md",
+"registry": "npm",
+"package": "html-minifier-terser",
+"version": "7.2.0",
+"path": "README.md",
+"sha256": "96a3234baf5021a980bf2adfc4050ae8076fe3f2f6b3120d4ac7835ed7757b34"
+},
+{
+"file": "npm/html-minifier.md",
+"registry": "npm",
+"package": "html-minifier",
+"version": "5.5.3",
+"path": "README.md",
+"sha256": "18cadbf5fb24d9ffb1c34c0cdf87feb60dbd45fc01188baeda89b2f6a1f9f7c1"
+},
+{
+"file": "npm/html2pdf.js.md",
+"registry": "npm",
+"package": "html2pdf.js",
+"version": "0.14.0",
+"path": "README.md",
+"sha256": "d77561c89afa837eb0806e6f1c0f5f365a13767cdac79fbc7b86965a9af8f2f3"
+},
+{
+"file": "npm/human-signals.md",
+"registry": "npm",
+"package": "human-signals",
+"version": "8.0.1",
+"path": "README.md",
+"sha256": "de613ca7ee955da6faa5a7e5c0d7cea897ae62718f3f9819c9101c01c1e3fe7f"
+},
+{
+"file": "npm/identifier-regex.md",
+"registry": "npm",
+"package": "identifier-regex",
+"version": "1.1.0",
+"path": "readme.md",
+"sha256": "22a83237ecaaf2de5ad6350cebcf86a8cef85df489390c7e62ec30583e0fbe27"
+},
+{
+"file": "npm/imask.md",
+"registry": "npm",
+"package": "imask",
+"version": "7.6.1",
+"path": "README.md",
+"sha256": "c3bd23f1220ce2d6ea8c82c8e16748d0afc2d3a7f4b2c34218ffc49022d931ae"
+},
+{
+"file": "npm/inquirer-autocomplete-prompt.md",
+"registry": "npm",
+"package": "inquirer-autocomplete-prompt",
+"version": "3.0.1",
+"path": "README.md",
+"sha256": "a13172425a574994009a9d3c43d4964f363aed128f0838f075262f5901ad9b5c"
+},
+{
+"file": "npm/inquirer-autocomplete-standalone.md",
+"registry": "npm",
+"package": "inquirer-autocomplete-standalone",
+"version": "0.8.1",
+"path": "README.md",
+"sha256": "f1731e9e5dc8e478fa7dd0b5b742bf2600c9c2c2db741552145375f9d2a8c43e"
+},
+{
+"file": "npm/inquirer.md",
+"registry": "npm",
+"package": "inquirer",
+"version": "16.0.0",
+"path": "README.md",
+"sha256": "9d81278cdaf8874f631c91d5200374c7c5af7d34272c6e4121dc0cec5af7dc16"
+},
+{
+"file": "npm/intl-tel-input.md",
+"registry": "npm",
+"package": "intl-tel-input",
+"version": "29.5.13",
+"path": "README.md",
+"sha256": "8fe3fd6d51872f48c80c87339017ff7a8fd7fb971e8eb5bedb10178b24a3c137"
+},
+{
+"file": "npm/inversify.md",
+"registry": "npm",
+"package": "inversify",
+"version": "8.3.1",
+"path": "README.md",
+"sha256": "4b4929b1919a971b92b09ce03669961f74c69f2106e43697efc137cb4acb3b93"
+},
+{
+"file": "npm/is-arguments.md",
+"registry": "npm",
+"package": "is-arguments",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "a1a5ea98aea6d080a97efaba148dc55d51cfec17b4f98d2c2cfbccf37a2df615"
+},
+{
+"file": "npm/is-array-buffer.md",
+"registry": "npm",
+"package": "is-array-buffer",
+"version": "3.0.5",
+"path": "README.md",
+"sha256": "d3c66890a5985c40c0d5c189e0e06f241991adbf4cdcc34d5bb8fb3198b58880"
+},
+{
+"file": "npm/is-data-view.md",
+"registry": "npm",
+"package": "is-data-view",
+"version": "1.0.3",
+"path": "README.md",
+"sha256": "04bb342e7d7d43a26f9641d808214c7f709320e3cd220f0ac92e74b718674459"
+},
+{
+"file": "npm/is-expression.md",
+"registry": "npm",
+"package": "is-expression",
+"version": "4.0.0",
+"path": "README.md",
+"sha256": "971d507393d1624a50046678628e3312747d036828f6566c7932e74a3213cb10"
+},
+{
+"file": "npm/is-identifier.md",
+"registry": "npm",
+"package": "is-identifier",
+"version": "1.1.0",
+"path": "readme.md",
+"sha256": "7ba8cac539f08214f49ce2ca21467915097c9409a3cce591602086c6f9446929"
+},
+{
+"file": "npm/is-plain-object.md",
+"registry": "npm",
+"package": "is-plain-object",
+"version": "5.1.0",
+"path": "README.md",
+"sha256": "3a208d33ee1f573845153ac82c1aff1e36d76100e9f3580bcd5b73eea6c331fd"
+},
+{
+"file": "npm/is-reference.md",
+"registry": "npm",
+"package": "is-reference",
+"version": "3.0.3",
+"path": "README.md",
+"sha256": "2acc01c7ca4596ec1751045eca54e1f27bd785deaadc09d287d76f0d26cbbf87"
+},
+{
+"file": "npm/is-shared-array-buffer.md",
+"registry": "npm",
+"package": "is-shared-array-buffer",
+"version": "1.0.4",
+"path": "README.md",
+"sha256": "8f41c80420d693fef79864e3b00130af60f952d7723bb9ec7056645ad0ecc525"
+},
+{
+"file": "npm/is-what.md",
+"registry": "npm",
+"package": "is-what",
+"version": "5.5.7",
+"path": "README.md",
+"sha256": "8f23990a6371de03ee8a7254a94f1376a40708fea8851498ac512885dc233bb2"
+},
+{
+"file": "npm/iterator.prototype.md",
+"registry": "npm",
+"package": "iterator.prototype",
+"version": "1.1.5",
+"path": "README.md",
+"sha256": "43d977e5e9ef457f580a91d3f18066ea32aa096d2dfca76b527d6b29a527a0f3"
+},
+{
+"file": "npm/javascript-natural-sort.md",
+"registry": "npm",
+"package": "javascript-natural-sort",
+"version": "0.7.1",
+"path": "README.md",
+"sha256": "3a4acf4069cf112bad15cd072e31ff09259372ff5e5f0d803b2a7a927d2a4786"
+},
+{
+"file": "npm/javascript-stringify.md",
+"registry": "npm",
+"package": "javascript-stringify",
+"version": "2.1.0",
+"path": "README.md",
+"sha256": "a0b8632b0602585e9893eacb68e00504fbb7f8c863aec614b708c57fc4de12b9"
+},
+{
+"file": "npm/jira.js.md",
+"registry": "npm",
+"package": "jira.js",
+"version": "6.4.0",
+"path": "README.md",
+"sha256": "0aec0a184904a4f0558a77518d1938dafd7c667921b5a5926291682f53952ccc"
+},
+{
+"file": "npm/jks-js.md",
+"registry": "npm",
+"package": "jks-js",
+"version": "1.1.7",
+"path": "README.md",
+"sha256": "840ed02e9804f135b88c9cf948c5d54dcc0046983387214f841fcc8793f673a3"
+},
+{
+"file": "npm/jpeg-js.md",
+"registry": "npm",
+"package": "jpeg-js",
+"version": "0.4.4",
+"path": "README.md",
+"sha256": "2f0703c7c6abe7ccc7ef9982299b2f7a946082ec72e016be835c95a1e6ee64f0"
+},
+{
+"file": "npm/jquery.md",
+"registry": "npm",
+"package": "jquery",
+"version": "4.1.0",
+"path": "README.md",
+"sha256": "0dfb20c73e0094058438958437854217501baaf357d8757352eba5321b5a3c0e"
+},
+{
+"file": "npm/js-binary-schema-parser.md",
+"registry": "npm",
+"package": "js-binary-schema-parser",
+"version": "2.0.3",
+"path": "README.md",
+"sha256": "c32597b0397d6b72b04355257277c0514702597a16c5419013812ed33a48446f"
+},
+{
+"file": "npm/js-library-detector.md",
+"registry": "npm",
+"package": "js-library-detector",
+"version": "6.7.0",
+"path": "README.md",
+"sha256": "4e0285715d21a1a6a3e489ef579ce7a72d6e33e6157b866b8662f32a436ceb4c"
+},
+{
+"file": "npm/js-string-escape.md",
+"registry": "npm",
+"package": "js-string-escape",
+"version": "1.0.1",
+"path": "README.md",
+"sha256": "b7a4a0dfea80d0d043748d6ac51075cec27ce7f3b0c22ff74fd29ed47a83a39f"
+},
+{
+"file": "npm/js-xxhash.md",
+"registry": "npm",
+"package": "js-xxhash",
+"version": "5.0.1",
+"path": "README.md",
+"sha256": "505b29f39b6564cd6aa579b649bb8a36dbce1d1e21d6289f3632a7b57a4fbece"
+},
+{
+"file": "npm/js2xmlparser.md",
+"registry": "npm",
+"package": "js2xmlparser",
+"version": "5.0.0",
+"path": "README.md",
+"sha256": "b0a60739a8f89a63ad69507fa124d46fb49d32e29afffedbe800bea9057e9617"
+},
+{
+"file": "npm/jsdoc-api.md",
+"registry": "npm",
+"package": "jsdoc-api",
+"version": "9.3.6",
+"path": "README.md",
+"sha256": "b299151026bc0d9d025dd472f35d5b0ea7401e01c1d2cbdabadb640f571bee08"
+},
+{
+"file": "npm/jsdoc.md",
+"registry": "npm",
+"package": "jsdoc",
+"version": "4.0.5",
+"path": "README.md",
+"sha256": "3dfc40c5fbcf615fb2273641397eed13f16bee0020c5c38be0ec194da4b07bdd"
+},
+{
+"file": "npm/jsesc.md",
+"registry": "npm",
+"package": "jsesc",
+"version": "3.1.0",
+"path": "README.md",
+"sha256": "e0411816f6d5f1fd3b8c5522e7929dcbb218407525d1e5ff89f87476e77329c4"
+},
+{
+"file": "npm/json-diff-ts.md",
+"registry": "npm",
+"package": "json-diff-ts",
+"version": "5.1.2",
+"path": "README.md",
+"sha256": "6063068dbc6ab77a3080f8df950e2038d98a64a2c5c7db2f139a4bf63372a5c9"
+},
+{
+"file": "npm/json-schema-typed.md",
+"registry": "npm",
+"package": "json-schema-typed",
+"version": "9.0.0",
+"path": "README.md",
+"sha256": "4d1fdb0b4f1a05380842459db6318c79c01caef42aa0cfaf431968e9d3bb12f3"
+},
+{
+"file": "npm/karma-sourcemap-loader.md",
+"registry": "npm",
+"package": "karma-sourcemap-loader",
+"version": "0.4.0",
+"path": "README.md",
+"sha256": "aa532b5f6f53b7e96b72b8c95fd08a6c1d35e8e466dcce213d3fa2c726be6f91"
+},
+{
+"file": "npm/karma.md",
+"registry": "npm",
+"package": "karma",
+"version": "6.4.4",
+"path": "README.md",
+"sha256": "c1b7606e0d3ade22460a27fecc424f2dd0cbb7f56a659eb44937e05cb8f3bcda"
+},
+{
+"file": "npm/knip.md",
+"registry": "npm",
+"package": "knip",
+"version": "6.56.2",
+"path": "README.md",
+"sha256": "18872df5c8259c370b67b53601a4354505ece2dbe8db5255fac00460e99443bd"
+},
+{
+"file": "npm/log-process-errors.md",
+"registry": "npm",
+"package": "log-process-errors",
+"version": "12.0.1",
+"path": "README.md",
+"sha256": "8ed7bab587980dce92a54f4869508afc8492552ac343da4b881c38d385ef583c"
+},
+{
+"file": "npm/lokijs.md",
+"registry": "npm",
+"package": "lokijs",
+"version": "1.5.12",
+"path": "README.md",
+"sha256": "75632e6fe7d801e314b52ac16590b6c53136b8641d48ee9f0ed3efdb235f39a6"
+},
+{
+"file": "npm/magic-bytes.js.md",
+"registry": "npm",
+"package": "magic-bytes.js",
+"version": "1.13.1",
+"path": "README.md",
+"sha256": "2e42f427139b681a232467de37aaa66f72b73709af2457fee1ed35afd44ad8c2"
+},
+{
+"file": "npm/map-or-similar.md",
+"registry": "npm",
+"package": "map-or-similar",
+"version": "1.5.0",
+"path": "README.md",
+"sha256": "fb7b639aa962db7e500e2953303a6ca70f00887fd0dbf1b03123059949b55e77"
+},
+{
+"file": "npm/mark.js.md",
+"registry": "npm",
+"package": "mark.js",
+"version": "8.11.1",
+"path": "README.md",
+"sha256": "45f4d074f5ec73658ecf88f9ae85620928b453c4950b71410f9445a5da3502d0"
+},
+{
+"file": "npm/markerjs2.md",
+"registry": "npm",
+"package": "markerjs2",
+"version": "2.32.7",
+"path": "README.md",
+"sha256": "aadc6a6cfe4cf3ce0b47491b303de34de74c8e73890a2819c2d1a831a0e1ef54"
+},
+{
+"file": "npm/material-colors.md",
+"registry": "npm",
+"package": "material-colors",
+"version": "1.2.6",
+"path": "README.md",
+"sha256": "154bdcbcc6138f4924bb72d88d456c8e69d6d0153e1b578bbe52575d8b5cbfdf"
+},
+{
+"file": "npm/mathlive.md",
+"registry": "npm",
+"package": "mathlive",
+"version": "0.111.4",
+"path": "README.md",
+"sha256": "5961fa0568c55271cc704301f824e08f4c5e4dd7d638a4fa2aa8c857bc646615"
+},
+{
+"file": "npm/medium-zoom.md",
+"registry": "npm",
+"package": "medium-zoom",
+"version": "1.1.2",
+"path": "README.md",
+"sha256": "ef4c72a16ad8a42c4b9e80dc00e19234aefa8865c358ed35119a3c7f38c54df7"
+},
+{
+"file": "npm/memlab.md",
+"registry": "npm",
+"package": "memlab",
+"version": "2.0.7",
+"path": "README.md",
+"sha256": "5a6966302b8de5a336d310fc21c676c5356ef4e4c058b7763c3494e401608326"
+},
+{
+"file": "npm/memoizerific.md",
+"registry": "npm",
+"package": "memoizerific",
+"version": "1.11.3",
+"path": "README.md",
+"sha256": "0969d3a3a829f5e1726926ffaa55775fc1eccfa82b12c2d04d3fce66b4894ff1"
+},
+{
+"file": "npm/merge-anything.md",
+"registry": "npm",
+"package": "merge-anything",
+"version": "6.0.9",
+"path": "README.md",
+"sha256": "3165f3b05b2a364e0ade7544be7ee34bf5c85fcd44069e29f4551e20c70b9e45"
+},
+{
+"file": "npm/meriyah.md",
+"registry": "npm",
+"package": "meriyah",
+"version": "7.4.6",
+"path": "README.md",
+"sha256": "0a9e0fa4b14c504b8b5b75c597f16f26d3d6b017b4500c16becd6744f89d7f5b"
+},
+{
+"file": "npm/micromark-extension-mdx-expression.md",
+"registry": "npm",
+"package": "micromark-extension-mdx-expression",
+"version": "3.0.1",
+"path": "readme.md",
+"sha256": "7025fd61874aa50859f542879cec466333fc677b3c00b77d2747616d7cd38507"
+},
+{
+"file": "npm/micromark-extension-mdx-jsx.md",
+"registry": "npm",
+"package": "micromark-extension-mdx-jsx",
+"version": "3.0.2",
+"path": "readme.md",
+"sha256": "2fba455ad7a8379a24b51ed5c1aff7f7a1cedf6c0f1487fd05ccde8799df7d93"
+},
+{
+"file": "npm/micromark-extension-mdxjs-esm.md",
+"registry": "npm",
+"package": "micromark-extension-mdxjs-esm",
+"version": "3.0.0",
+"path": "readme.md",
+"sha256": "7201ca45834c0495c3184654a49535669af4074820286260e99e0b8b5844dd35"
+},
+{
+"file": "npm/micromark-util-types.md",
+"registry": "npm",
+"package": "micromark-util-types",
+"version": "2.0.3",
+"path": "readme.md",
+"sha256": "42b7dadd8e8a5cc368fccf04647a657b9f195d7928f68c4e5a00ef10c03f5673"
+},
+{
+"file": "npm/microsoft-cognitiveservices-speech-sdk.md",
+"registry": "npm",
+"package": "microsoft-cognitiveservices-speech-sdk",
+"version": "1.53.0",
+"path": "README.md",
+"sha256": "68d776031e2c0dabc40905f735c1f568533fa769ac8d688a1c18ff2b4fd0c19f"
+},
+{
+"file": "npm/natural-orderby.md",
+"registry": "npm",
+"package": "natural-orderby",
+"version": "5.0.0",
+"path": "README.md",
+"sha256": "09b36ade02ba61a0eafe0b4e4eb4dbf9f496cdcae1c536c5160f8bb989c7d001"
+},
+{
+"file": "npm/node-diff3.md",
+"registry": "npm",
+"package": "node-diff3",
+"version": "4.0.0",
+"path": "README.md",
+"sha256": "ccce3cd5891d00576e52d265dfbd147aae5db6ad4701eaddb0507fb948518399"
+},
+{
+"file": "npm/normalize-exception.md",
+"registry": "npm",
+"package": "normalize-exception",
+"version": "4.0.1",
+"path": "README.md",
+"sha256": "762c212c3e1d35d1a010a03f400d2daf9ce9043a3e65156e54ce37a1d903b63d"
+},
+{
+"file": "npm/notistack.md",
+"registry": "npm",
+"package": "notistack",
+"version": "3.0.2",
+"path": "README.md",
+"sha256": "5ed05ed8bcb2a8f976a4c85d196e2ee2e23609cc4827229b3393602d90e2585a"
+},
+{
+"file": "npm/oauth4webapi.md",
+"registry": "npm",
+"package": "oauth4webapi",
+"version": "3.8.9",
+"path": "README.md",
+"sha256": "fe23a9cf4da06216b3bc82e04abadab4c4f57cc8d18ec17de2cfd8fd899408f0"
+},
+{
+"file": "npm/object-to-formdata.md",
+"registry": "npm",
+"package": "object-to-formdata",
+"version": "5.0.0",
+"path": "README.md",
+"sha256": "82914f07964c3c12a7539b750c78479d1ea0c5f4dc28d2275dfdee5787a3ea19"
+},
+{
+"file": "npm/object.defaults.md",
+"registry": "npm",
+"package": "object.defaults",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "48bed9f709c207e1ea04acc9b8f7bca354a494749d0cfd24dc514c9cbc0b0dd3"
+},
+{
+"file": "npm/object.groupby.md",
+"registry": "npm",
+"package": "object.groupby",
+"version": "1.0.3",
+"path": "README.md",
+"sha256": "52df4eed643d06c7f19d46a5165dd89af33430c1e5f145199d867a15d6bc7b2e"
+},
+{
+"file": "npm/objectorarray.md",
+"registry": "npm",
+"package": "objectorarray",
+"version": "1.0.5",
+"path": "README.md",
+"sha256": "9e63cccd7d0f140d81af29b630cb6918c22c460ffffe9c539a0c0b3a67e1a88d"
+},
+{
+"file": "npm/openid-client.md",
+"registry": "npm",
+"package": "openid-client",
+"version": "6.9.1",
+"path": "README.md",
+"sha256": "c1844383a6b916670d7b997ab9d1b380c0abf910e37467f5b9e6b7e2c7fee2cf"
+},
+{
+"file": "npm/oxc-minify.md",
+"registry": "npm",
+"package": "oxc-minify",
+"version": "0.163.0",
+"path": "README.md",
+"sha256": "980e3f5f47c720fa0c05c87e5047ba3b684db4b7f989ae8e39c8667d3bd4ed46"
+},
+{
+"file": "npm/oxc-parser.md",
+"registry": "npm",
+"package": "oxc-parser",
+"version": "0.163.0",
+"path": "README.md",
+"sha256": "5121e13e51aa9044637019eccda11a2bd5c07dd463c768b4f2fecacc783760b7"
+},
+{
+"file": "npm/oxc-transform-react.md",
+"registry": "npm",
+"package": "oxc-transform-react",
+"version": "0.163.0",
+"path": "README.md",
+"sha256": "eba7839dcea024f35664f1953e7cf4c5881b1c2e62fedaf48b60e2fadf118505"
+},
+{
+"file": "npm/oxc-transform.md",
+"registry": "npm",
+"package": "oxc-transform",
+"version": "0.163.0",
+"path": "README.md",
+"sha256": "005a1e8af07adb371f08f0f51fd2a8748848cdae762f4980c657f007c6cd8cf1"
+},
+{
+"file": "npm/oxfmt.md",
+"registry": "npm",
+"package": "oxfmt",
+"version": "0.83.0",
+"path": "README.md",
+"sha256": "8a952ca3245773520931417233c7dfeb21059ac9017f1942e97e2ee9c3185267"
+},
+{
+"file": "npm/oxlint.md",
+"registry": "npm",
+"package": "oxlint",
+"version": "1.98.0",
+"path": "README.md",
+"sha256": "84177d521261ff89fd7afbf7733b321f8fd4fb475196b49708251c00b6550256"
+},
+{
+"file": "npm/payload.md",
+"registry": "npm",
+"package": "payload",
+"version": "3.97.0",
+"path": "README.md",
+"sha256": "979f2ab42e1a0b145eb231726a90d6cc40c4a38d259e7832592728a885d55d8a"
+},
+{
+"file": "npm/pdf-lib.md",
+"registry": "npm",
+"package": "pdf-lib",
+"version": "1.17.1",
+"path": "README.md",
+"sha256": "79c7bc975fdb63897ce8f7f42305a38d06695f2d68e5a86a75916cc249fd01e4"
+},
+{
+"file": "npm/pdf2json.md",
+"registry": "npm",
+"package": "pdf2json",
+"version": "4.1.1",
+"path": "readme.md",
+"sha256": "98612210cb2c0682eaea7b10ff2159434a50bb115d2e123d1a9ec9ea215c4532"
+},
+{
+"file": "npm/pdfmake.md",
+"registry": "npm",
+"package": "pdfmake",
+"version": "0.3.16",
+"path": "README.md",
+"sha256": "efb1579f970f334607b87b6cfb17bc93d8052e9ae623194eb1105751c8ab3149"
+},
+{
+"file": "npm/pe-library.md",
+"registry": "npm",
+"package": "pe-library",
+"version": "2.0.3",
+"path": "README.md",
+"sha256": "afd62c8a38a954cb630cc7d0472c58c60fa8f64142da5907cf8de21c14d8d6b5"
+},
+{
+"file": "npm/phaser.md",
+"registry": "npm",
+"package": "phaser",
+"version": "4.3.0",
+"path": "README.md",
+"sha256": "7922a69e9b767af21d0eb057c08a2f7be28bcec1f90111a46081ef4c1b669afa"
+},
+{
+"file": "npm/postcss-focus-visible.md",
+"registry": "npm",
+"package": "postcss-focus-visible",
+"version": "11.0.0",
+"path": "README.md",
+"sha256": "2a6086cadf977f28b7aed35b85115c556b3863931f27fa64b67dee59c52f3ba8"
+},
+{
+"file": "npm/protobufjs.md",
+"registry": "npm",
+"package": "protobufjs",
+"version": "8.8.1",
+"path": "README.md",
+"sha256": "26e83fc3018a9044eec76b9365ae272a8fce2d4140ef657660a8b6ea691728a5"
+},
+{
+"file": "npm/qr-scanner.md",
+"registry": "npm",
+"package": "qr-scanner",
+"version": "1.4.2",
+"path": "README.md",
+"sha256": "bead4231e3ced1cb8879569625784098c52873a4bc04417644179246bb022c77"
+},
+{
+"file": "npm/quote-js-string.md",
+"registry": "npm",
+"package": "quote-js-string",
+"version": "0.1.0",
+"path": "readme.md",
+"sha256": "c1d860d664429a61e1b1b767ceb8eb5947c5abce585e85d41ce9bba3af6b5160"
+},
+{
+"file": "npm/react-hook-form.md",
+"registry": "npm",
+"package": "react-hook-form",
+"version": "7.93.0",
+"path": "README.md",
+"sha256": "4c331f78949a97edaee6e913883694920caf75cdb84146df1e0200f02651d94d"
+},
+{
+"file": "npm/react-hot-loader.md",
+"registry": "npm",
+"package": "react-hot-loader",
+"version": "4.13.1",
+"path": "README.md",
+"sha256": "4e9591b8b812884cfd8dd45d86172d8f6880e055573ad2e0fcbcdb80d8b60a30"
+},
+{
+"file": "npm/react-phone-input-2.md",
+"registry": "npm",
+"package": "react-phone-input-2",
+"version": "2.15.1",
+"path": "README.md",
+"sha256": "3256bc88ffe7b132fe8c01fbd01225df72ed0f611dd8485aa9fcdd1a320f03f5"
+},
+{
+"file": "npm/react-select-event.md",
+"registry": "npm",
+"package": "react-select-event",
+"version": "5.5.1",
+"path": "README.md",
+"sha256": "047ed212499cb22eb4bfd4d5dc6c8d338a570448dffcd0f82198b28320188b39"
+},
+{
+"file": "npm/react-svg.md",
+"registry": "npm",
+"package": "react-svg",
+"version": "19.2.11",
+"path": "README.md",
+"sha256": "87e4e374765ce2b920cfa69636fb1b6c28435bdc3a8e4ff10a2d1ac6ba51d0f6"
+},
+{
+"file": "npm/recma-build-jsx.md",
+"registry": "npm",
+"package": "recma-build-jsx",
+"version": "1.0.0",
+"path": "readme.md",
+"sha256": "cbff724ac2ed6ecf615ea975624c5a55616e295a541c881454b975b377394add"
+},
+{
+"file": "npm/recma-jsx.md",
+"registry": "npm",
+"package": "recma-jsx",
+"version": "1.0.1",
+"path": "readme.md",
+"sha256": "897d77d73bf72509c8b1a03c53ba819a2b2b41f8de24c25480f1c5134af78018"
+},
+{
+"file": "npm/recma-parse.md",
+"registry": "npm",
+"package": "recma-parse",
+"version": "1.0.0",
+"path": "readme.md",
+"sha256": "225992a7eb8fc7827cb7463a9daf77dcb79dab6d268f2552f7b60fc340e74241"
+},
+{
+"file": "npm/recma-stringify.md",
+"registry": "npm",
+"package": "recma-stringify",
+"version": "1.0.0",
+"path": "readme.md",
+"sha256": "37665649d2f72a16b6a6728183d14fd72d96c1a774e41c6e30bc772f0b34efde"
+},
+{
+"file": "npm/redis-errors.md",
+"registry": "npm",
+"package": "redis-errors",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "717cbcb9b5b706024168aaff40985abff3df7ae1c74638aed0ad2dcdf8d36864"
+},
+{
+"file": "npm/redis-parser.md",
+"registry": "npm",
+"package": "redis-parser",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "66a85d5400535f029d45e5c2dfc5b1ce4794c2d581c07de12977a46725879912"
+},
+{
+"file": "npm/reflect-metadata.md",
+"registry": "npm",
+"package": "reflect-metadata",
+"version": "0.2.2",
+"path": "README.md",
+"sha256": "9e01c1145fa4fff737435e012ee5a15944ebc77b79b8b62701ae08ef32799330"
+},
+{
+"file": "npm/regenerate.md",
+"registry": "npm",
+"package": "regenerate",
+"version": "1.5.0",
+"path": "README.md",
+"sha256": "1a82ebe17d70e0fccb8e941dd37b795087299eff8a409c960d1b7ab579fbce0b"
+},
+{
+"file": "npm/regexpu-core.md",
+"registry": "npm",
+"package": "regexpu-core",
+"version": "6.6.0",
+"path": "README.md",
+"sha256": "4c8299a3c55b2cb3319e46e98a533ca65fb779122bcf57c05ba9e1e214d0fd85"
+},
+{
+"file": "npm/rehype-attr.md",
+"registry": "npm",
+"package": "rehype-attr",
+"version": "4.1.4",
+"path": "README.md",
+"sha256": "0dc585b9587f5c8b823be719c7c8ecb4a9ad7dffbf020ea9f8383656f4336ab8"
+},
+{
+"file": "npm/rehype-ignore.md",
+"registry": "npm",
+"package": "rehype-ignore",
+"version": "2.0.3",
+"path": "README.md",
+"sha256": "30f99c2e5bff4ab338d4ba35e5a028b5e8897901671998b933ce7a0dcd8420d3"
+},
+{
+"file": "npm/rehype-recma.md",
+"registry": "npm",
+"package": "rehype-recma",
+"version": "1.0.0",
+"path": "readme.md",
+"sha256": "99805978c204c7ec9cfc8b6ceffa25e0b18747e0fd1d764425841689f809651a"
+},
+{
+"file": "npm/rehype-rewrite.md",
+"registry": "npm",
+"package": "rehype-rewrite",
+"version": "4.0.4",
+"path": "README.md",
+"sha256": "047b8652f94f53adb8e176e6a7bb2d68bfc4df2d70e0ce05b7a1e736b7163ac5"
+},
+{
+"file": "npm/remark-github-blockquote-alert.md",
+"registry": "npm",
+"package": "remark-github-blockquote-alert",
+"version": "2.1.1",
+"path": "README.md",
+"sha256": "1478520b5bc23e8b86f31c1577556bdcc13e7f7adae07afa1f6ca7eed65a7ade"
+},
+{
+"file": "npm/remark-mdx.md",
+"registry": "npm",
+"package": "remark-mdx",
+"version": "3.1.1",
+"path": "readme.md",
+"sha256": "98dc4d1e17f3cca51dc616f2a63f3fe0b06d118913d132475f53a4a44bfad37e"
+},
+{
+"file": "npm/resedit.md",
+"registry": "npm",
+"package": "resedit",
+"version": "3.1.1",
+"path": "README.md",
+"sha256": "58f98d7a8ee9e827c5e5eeb96de76b36f474694c8aaa39e73a9618bc6aa85fd3"
+},
+{
+"file": "npm/reserved-identifiers.md",
+"registry": "npm",
+"package": "reserved-identifiers",
+"version": "1.2.0",
+"path": "readme.md",
+"sha256": "55ea386d0a928df66bea016e6da466c40d6e338b7a07291d8e4cc9069a1849db"
+},
+{
+"file": "npm/reserved.md",
+"registry": "npm",
+"package": "reserved",
+"version": "0.1.2",
+"path": "README.md",
+"sha256": "36c3894516e177b368654dfc7c0500b9c70531cabe2a0d24403868180a92acc3"
+},
+{
+"file": "npm/rollbar.md",
+"registry": "npm",
+"package": "rollbar",
+"version": "4.2.1",
+"path": "README.md",
+"sha256": "ff330af9a7a3d2abe78890c6ca06dbdf702bc5bd16a380f27034781cba12f36c"
+},
+{
+"file": "npm/run-jxa.md",
+"registry": "npm",
+"package": "run-jxa",
+"version": "4.0.0",
+"path": "readme.md",
+"sha256": "8c12abe79e5bb5bb7ea91e3a20c6466ebbdbad0b1ba5a64727f13ab1f4a59a4d"
+},
+{
+"file": "npm/run.md",
+"registry": "npm",
+"package": "run",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "5da6f1efec798b4bab0039c299e5d9dfc8279baaf884cd0818c6d21d537a618e"
+},
+{
+"file": "npm/s-js.md",
+"registry": "npm",
+"package": "s-js",
+"version": "0.4.9",
+"path": "README.md",
+"sha256": "f7ddd65b1194bd420fe01efbf86e819691001ce8135741681e7940344a5536f4"
+},
+{
+"file": "npm/serialize-javascript.md",
+"registry": "npm",
+"package": "serialize-javascript",
+"version": "7.1.5",
+"path": "README.md",
+"sha256": "b5de2aec0e529a2045bc7e33acfd9576f3d9200c92e1d14304d1220e0177419c"
+},
+{
+"file": "npm/serialize-to-js.md",
+"registry": "npm",
+"package": "serialize-to-js",
+"version": "4.0.1",
+"path": "README.md",
+"sha256": "82f3b5a9dec99ac288d4ee065bb8a685691a6f2771fb42d39171f61bf795db91"
+},
+{
+"file": "npm/set-function-length.md",
+"registry": "npm",
+"package": "set-function-length",
+"version": "1.2.2",
+"path": "README.md",
+"sha256": "54212493dcec62fec941c5a8231d65f57770db3a3f68897ce838d7e8243f4d37"
+},
+{
+"file": "npm/sherif.md",
+"registry": "npm",
+"package": "sherif",
+"version": "1.13.0",
+"path": "README.md",
+"sha256": "9bd99992b5bf8b290b21f41290e9e2b11cf2f8ebb4f150523e113add88a3014c"
+},
+{
+"file": "npm/storyblok-js-client.md",
+"registry": "npm",
+"package": "storyblok-js-client",
+"version": "7.9.1",
+"path": "README.md",
+"sha256": "8f81339f58ec43a007ee8c8eb9135bb10965c7f28e9c4523def277291925a6bc"
+},
+{
+"file": "npm/storybook-solidjs-vite.md",
+"registry": "npm",
+"package": "storybook-solidjs-vite",
+"version": "11.0.1",
+"path": "README.md",
+"sha256": "6d856ea271aa9665fbe741b75f5ce68f2e0e0a653e72da82dd39df730f9482e4"
+},
+{
+"file": "npm/string-byte-length.md",
+"registry": "npm",
+"package": "string-byte-length",
+"version": "3.0.1",
+"path": "README.md",
+"sha256": "a3cb47c082a6f4bce27438b88e371a80cecccb9667201e8d3a7f70b7c43933cd"
+},
+{
+"file": "npm/string-byte-slice.md",
+"registry": "npm",
+"package": "string-byte-slice",
+"version": "3.0.1",
+"path": "README.md",
+"sha256": "642b2beada6ef265942a073b850224d84612aa50fafc4666679f4d6bbe5cd462"
+},
+{
+"file": "npm/string.prototype.trimend.md",
+"registry": "npm",
+"package": "string.prototype.trimend",
+"version": "1.0.10",
+"path": "README.md",
+"sha256": "9281397415dbe0c62461846bd3f504e0bb30d9fa303e2b79cbe57541041a4ea4"
+},
+{
+"file": "npm/string.prototype.trimstart.md",
+"registry": "npm",
+"package": "string.prototype.trimstart",
+"version": "1.0.8",
+"path": "README.md",
+"sha256": "4ac7fa0ada02ef61a3551a7c253f706d0978683c6495bb50e81ba4e3de393d1b"
+},
+{
+"file": "npm/strip-comments.md",
+"registry": "npm",
+"package": "strip-comments",
+"version": "2.0.1",
+"path": "README.md",
+"sha256": "22201cb32c4e4cc481476618ac9306839495d09843c50dd072e48be53327b8f7"
+},
+{
+"file": "npm/style-to-js.md",
+"registry": "npm",
+"package": "style-to-js",
+"version": "2.0.2",
+"path": "README.md",
+"sha256": "b7716ea840e5e9ba27ddc51276e4fe791c42e9631537e91305aaa910d03cebf2"
+},
+{
+"file": "npm/subtag.md",
+"registry": "npm",
+"package": "subtag",
+"version": "0.5.0",
+"path": "README.md",
+"sha256": "94bdbf7a1c8eade5305485af1c683eed068e6ee36b106bda389a43a852bd4b99"
+},
+{
+"file": "npm/svg2pdf.js.md",
+"registry": "npm",
+"package": "svg2pdf.js",
+"version": "2.9.0",
+"path": "README.md",
+"sha256": "0badd3b4accc7e8b8db704e66634292db452b0d2883931190c15a74e8e520abb"
+},
+{
+"file": "npm/systeminformation.md",
+"registry": "npm",
+"package": "systeminformation",
+"version": "6.0.2",
+"path": "README.md",
+"sha256": "e5bc9174c1448922ab96aab517940aeab976457fa0c35558b0fa49bde6e10f3a"
+},
+{
+"file": "npm/terser.md",
+"registry": "npm",
+"package": "terser",
+"version": "5.51.4",
+"path": "README.md",
+"sha256": "8e9e0a7f8d8d57de42e36b003d1628aaa22559330c15fe96e2e926db691c9523"
+},
+{
+"file": "npm/tesseract.js-core.md",
+"registry": "npm",
+"package": "tesseract.js-core",
+"version": "6.1.2",
+"path": "README.md",
+"sha256": "eeded06fd8119d0a7ef2372486908aa4d9ee020a013c590d4c562d5c22fd0cc7"
+},
+{
+"file": "npm/three.md",
+"registry": "npm",
+"package": "three",
+"version": "0.187.0",
+"path": "README.md",
+"sha256": "d553d824625a07d7690de93af6f8daf13d6aaed42700929d7ce4e725fa5ef10d"
+},
+{
+"file": "npm/tinymce.md",
+"registry": "npm",
+"package": "tinymce",
+"version": "8.12.0",
+"path": "README.md",
+"sha256": "499b7c48ea1c022fc9fd8e350d94fd6a60c5b7c582afa3c5234f7c6fb047a2c3"
+},
+{
+"file": "npm/tldts.md",
+"registry": "npm",
+"package": "tldts",
+"version": "7.6.9",
+"path": "README.md",
+"sha256": "53dd7fbcaa073c85619f1099f2b287e342ac605b16939f39a6e92c96df839e0d"
+},
+{
+"file": "npm/to-valid-identifier.md",
+"registry": "npm",
+"package": "to-valid-identifier",
+"version": "1.0.0",
+"path": "readme.md",
+"sha256": "381ce4e35345b02bd6f6bcd557909429ce087aebf4d400c2fe0218f8ea7ab8ea"
+},
+{
+"file": "npm/tocbot.md",
+"registry": "npm",
+"package": "tocbot",
+"version": "4.36.8",
+"path": "README.md",
+"sha256": "29a49ab3f89fc37587ecd551f3a1969d288f450b3f30d86d8b3e4ee2dd3f6349"
+},
+{
+"file": "npm/tree-sitter-javascript.md",
+"registry": "npm",
+"package": "tree-sitter-javascript",
+"version": "0.25.0",
+"path": "README.md",
+"sha256": "1cd898586f38dccb86b53cb38806dbde2cace16b3131dd5a162d63babe420c84"
+},
+{
+"file": "npm/truncate-json.md",
+"registry": "npm",
+"package": "truncate-json",
+"version": "3.0.1",
+"path": "README.md",
+"sha256": "852729d61edbfd4b6343c569f7ab4e1d61ac63e73b9fcca1c1157aad354f8edf"
+},
+{
+"file": "npm/ts-algebra.md",
+"registry": "npm",
+"package": "ts-algebra",
+"version": "2.0.0",
+"path": "README.md",
+"sha256": "9f0a0d1da113fe1f63c4ee43b9d200dd78c217622f69a64e9196ff731fc2b5f6"
+},
+{
+"file": "npm/ts-dedent.md",
+"registry": "npm",
+"package": "ts-dedent",
+"version": "2.3.0",
+"path": "README.md",
+"sha256": "665693ac23a37aa508a68085489d7e0430c4d23684122e4ecbc10ecfa41424fa"
+},
+{
+"file": "npm/ts-interface-checker.md",
+"registry": "npm",
+"package": "ts-interface-checker",
+"version": "1.0.2",
+"path": "README.md",
+"sha256": "37da626b0d811bc02d86bcf48750f342f30afaa09b36dfc2c178092d5317a7d8"
+},
+{
+"file": "npm/tslib.md",
+"registry": "npm",
+"package": "tslib",
+"version": "2.9.1",
+"path": "README.md",
+"sha256": "02c17a12403fe504e67304c8c39fa0e833392b580935ad468423f1d003ae07ca"
+},
+{
+"file": "npm/tsx.md",
+"registry": "npm",
+"package": "tsx",
+"version": "4.23.16",
+"path": "README.md",
+"sha256": "44e63909767a6f7b21d4103df9417e3ab88bae17a3bc77b93fdcfb94176e3211"
+},
+{
+"file": "npm/tsyringe.md",
+"registry": "npm",
+"package": "tsyringe",
+"version": "4.10.0",
+"path": "README.md",
+"sha256": "7bae3d3d796295b288ef5537252adc3bfc5a277efd2b129a76702401f5d8ba0c"
+},
+{
+"file": "npm/type-fest.md",
+"registry": "npm",
+"package": "type-fest",
+"version": "6.0.3",
+"path": "readme.md",
+"sha256": "51c3d7565c720defcb1768021a656c0cb205fcf8f03b6233d9bf4d36602532df"
+},
+{
+"file": "npm/typedarray.prototype.slice.md",
+"registry": "npm",
+"package": "typedarray.prototype.slice",
+"version": "1.0.6",
+"path": "README.md",
+"sha256": "e941770a044f1dc70f76fd6fbeede48d61b3991abf092e955f1a903b4e070f05"
+},
+{
+"file": "npm/typescript.md",
+"registry": "npm",
+"package": "typescript",
+"version": "7.0.2",
+"path": "README.md",
+"sha256": "2b0c6b9a289d72ce11bce498cc7b21c9dad32e8f7d3a28211225d433f2686d89"
+},
+{
+"file": "npm/uglify-js.md",
+"registry": "npm",
+"package": "uglify-js",
+"version": "3.19.3",
+"path": "README.md",
+"sha256": "895c3a17c847cddc6da2e0611293b512957aff892dbd577973617833265a14eb"
+},
+{
+"file": "npm/unbox-primitive.md",
+"registry": "npm",
+"package": "unbox-primitive",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "57d0219e82642f494b50607cd4fc95b8192aa73ebc11ded28f94a3ad0246b54c"
+},
+{
+"file": "npm/undeclared-identifiers.md",
+"registry": "npm",
+"package": "undeclared-identifiers",
+"version": "1.1.3",
+"path": "README.md",
+"sha256": "8c95e11b6be6b60bc5567a08400448d9576e834d5f5cd25bfbe07ed745aac8bd"
+},
+{
+"file": "npm/unist-util-position-from-estree.md",
+"registry": "npm",
+"package": "unist-util-position-from-estree",
+"version": "2.0.0",
+"path": "readme.md",
+"sha256": "9226e3dd7a9cf0771f5eb40643b0f0a03c7dcfd0bc0451a7521f38a556757e10"
+},
+{
+"file": "npm/v8n.md",
+"registry": "npm",
+"package": "v8n",
+"version": "1.5.1",
+"path": "README.md",
+"sha256": "5398530ad9c9871760433bcbf1e275dce1d8107dea60564619a8804ce7eafb4e"
+},
+{
+"file": "npm/valibot.md",
+"registry": "npm",
+"package": "valibot",
+"version": "1.6.0",
+"path": "README.md",
+"sha256": "dfe93f82fff76e52d040dcc45b08497f9711377a3d87ce509e40a1302c0740fe"
+},
+{
+"file": "npm/vis-network.md",
+"registry": "npm",
+"package": "vis-network",
+"version": "10.1.7",
+"path": "README.md",
+"sha256": "a872a7c1642066b3826a946c7aa059280505ff3791e156fff45d7342812240cd"
+},
+{
+"file": "npm/weakmap-polyfill.md",
+"registry": "npm",
+"package": "weakmap-polyfill",
+"version": "2.0.4",
+"path": "README.md",
+"sha256": "ebce151b7430ac2c1c89a8cae1927e5b6b1fe8ed34ee22f82244e09cb95970fc"
+},
+{
+"file": "npm/well-known-symbols.md",
+"registry": "npm",
+"package": "well-known-symbols",
+"version": "4.1.0",
+"path": "README.md",
+"sha256": "984fac3ec67e1e80db69bb43cdf06eddc4dbdf1350d8f9ef394e485fe385fc66"
+},
+{
+"file": "npm/wgsl_reflect.md",
+"registry": "npm",
+"package": "wgsl_reflect",
+"version": "1.6.0",
+"path": "README.md",
+"sha256": "18cdd60e2b19eead222adadfdedbe906891d12d6b6bd3d89f9ee2922a049d99e"
+},
+{
+"file": "npm/which-boxed-primitive.md",
+"registry": "npm",
+"package": "which-boxed-primitive",
+"version": "1.1.1",
+"path": "README.md",
+"sha256": "f0c3759d1d25baf3267fac3d0f4cfe7b8f6d2691fcd118c16a7a2407f3f3138c"
+},
+{
+"file": "npm/wicked-good-xpath.md",
+"registry": "npm",
+"package": "wicked-good-xpath",
+"version": "1.3.0",
+"path": "README.md",
+"sha256": "f782d11b0309f48817a21c6efbc27cd1f49a48bfc40b494684d64227955f71e9"
+},
+{
+"file": "npm/xmldom.md",
+"registry": "npm",
+"package": "xmldom",
+"version": "0.3.0",
+"path": "README.md",
+"sha256": "3af826264eacb0f8bb0cb510fa44d234c26cc77023222ee1e352a580238ad136"
+},
+{
+"file": "npm/yamux-js.md",
+"registry": "npm",
+"package": "yamux-js",
+"version": "0.2.1",
+"path": "readme.md",
+"sha256": "9e69a336bc5dc6b9327836262be41d38713c1b95ed6bef0d16643a324092f557"
+},
+{
+"file": "npm/yuku.md",
+"registry": "npm",
+"package": "yuku",
+"version": "0.30.2",
+"path": "README.md",
+"sha256": "a349c42577703ddb0e2c9b0ec15ef3e74d7152a270bd158f9f77a2945bf89314"
+},
+{
+"file": "npm/yummies.md",
+"registry": "npm",
+"package": "yummies",
+"version": "7.23.2",
+"path": "README.md",
+"sha256": "61422a6139a8c42169367763dafb0bc54838d1dbf56c0aab7cd64209dd1a1b5d"
+},
+{
+"file": "npm/zod.md",
+"registry": "npm",
+"package": "zod",
+"version": "4.6.7",
+"path": "README.md",
+"sha256": "b5651740a66d68e8c55c4fdea2df8b00448f99a0433008fef99a54f859024039"
+},
+{
+"file": "pypi/absl-py.md",
+"registry": "pypi",
+"package": "absl-py",
+"version": "2.5.1",
+"sha256": "5f764bf046d4bc07cc8b5851dd84eca240070af4ce5771fa5e652eb867ed3ebd"
+},
+{
+"file": "pypi/accelerate.md",
+"registry": "pypi",
+"package": "accelerate",
+"version": "1.16.0",
+"sha256": "e58dac7d7fb2301c67be6d5050f8242b7b3949f89a4e90fe6fad5218a6ccc047"
+},
+{
+"file": "pypi/agent-client-protocol.md",
+"registry": "pypi",
+"package": "agent-client-protocol",
+"version": "1.1.0",
+"sha256": "823f7272776d2ad759dbd8fa6d499340ed9172a728d470db671669a4f1db5c91"
+},
+{
+"file": "pypi/aiofile.md",
+"registry": "pypi",
+"package": "aiofile",
+"version": "3.14.0",
+"sha256": "d5b88173d2c58423978a9642757e938390a997703967bab1f1f68c59a916476a"
+},
+{
+"file": "pypi/aiofiles.md",
+"registry": "pypi",
+"package": "aiofiles",
+"version": "25.1.0",
+"sha256": "ada3da4e3f91706c04c54f1ecb39585e468cb95ccdd2957fac7a1e104d7ad777"
+},
+{
+"file": "pypi/aiohappyeyeballs.md",
+"registry": "pypi",
+"package": "aiohappyeyeballs",
+"version": "2.7.1",
+"sha256": "aa8a5ff2b41820227e32fe03a2b8da50ff603437a48d4402f788e462eb12815e"
+},
+{
+"file": "pypi/aiohttp-retry.md",
+"registry": "pypi",
+"package": "aiohttp-retry",
+"version": "2.9.1",
+"sha256": "482237645dc1cdc16032aaf363074ac6c179bc5f6a2a867441f1106a70db96a0"
+},
+{
+"file": "pypi/aioitertools.md",
+"registry": "pypi",
+"package": "aioitertools",
+"version": "0.13.0",
+"sha256": "797200699f6d3cddb0409c1798331c5253045b852390f2c59e327d328d1d6ef1"
+},
+{
+"file": "pypi/altair.md",
+"registry": "pypi",
+"package": "altair",
+"version": "6.4.0",
+"sha256": "8b46105179a57eaaee03a3b137518a22ed50e984074b9de2a8d02e6748da04ca"
+},
+{
+"file": "pypi/amazon-ion.md",
+"registry": "pypi",
+"package": "amazon-ion",
+"version": "0.16.1",
+"sha256": "4cbbba6a53bd8e56e530f9d7169a98c53bc4ac98edac8ebb9ee7675032c6efe5"
+},
+{
+"file": "pypi/annotated-doc.md",
+"registry": "pypi",
+"package": "annotated-doc",
+"version": "0.0.7",
+"sha256": "ee84dc9ede3548441b50875119ee62eda0f991a086d3f0b07cc2bf925a9a3b1d"
+},
+{
+"file": "pypi/annotated-types.md",
+"registry": "pypi",
+"package": "annotated-types",
+"version": "0.8.0",
+"sha256": "2f5c68d2c1c267ffb3d4fe474072ecb3ef29be7dc1e9ba3ab852cf7fae4db6c8"
+},
+{
+"file": "pypi/anthropic.md",
+"registry": "pypi",
+"package": "anthropic",
+"version": "2.22.0",
+"sha256": "940e9b532ea21d404882d776e81cb70f6a98402bce87df95d1a2b1a5abc9e831"
+},
+{
+"file": "pypi/argon2-cffi-bindings.md",
+"registry": "pypi",
+"package": "argon2-cffi-bindings",
+"version": "26.2.0",
+"sha256": "81a270064f4f27f6ef9f376b39e91d7a6659f4f1e9318df9e387ffb8b3b1dd18"
+},
+{
+"file": "pypi/argon2-cffi.md",
+"registry": "pypi",
+"package": "argon2-cffi",
+"version": "25.1.0",
+"sha256": "78d8ce5aa41908025df2965e34b8ac5f0eb6141e7e5cfc85174dc7f0885df4d6"
+},
+{
+"file": "pypi/asn1crypto.md",
+"registry": "pypi",
+"package": "asn1crypto",
+"version": "1.5.1",
+"sha256": "5fd2a4d5d24626eb1a07b319d64e34cb0d5a9d1c9594f0ef1fda2c2be6623918"
+},
+{
+"file": "pypi/attrs.md",
+"registry": "pypi",
+"package": "attrs",
+"version": "26.1.0",
+"sha256": "976cfe3c941735ec6503ed4f17112b37a1f16f31080c86237dae572e6c795aaa"
+},
+{
+"file": "pypi/authlib.md",
+"registry": "pypi",
+"package": "Authlib",
+"version": "1.9.12",
+"sha256": "197d89d9f460d33e682d044f3df1e0fae69649c84aabc521a09174a9ab829387"
+},
+{
+"file": "pypi/av.md",
+"registry": "pypi",
+"package": "av",
+"version": "19.1.0",
+"sha256": "af908224496735155548ab44cdb8a47f18a316900ef771059e84216b66ad293e"
+},
+{
+"file": "pypi/awscrt.md",
+"registry": "pypi",
+"package": "awscrt",
+"version": "0.38.3",
+"sha256": "4ff9f56c8d8691e19601b0eb9fedccb06b1acac4724c477677031c06eafb5cf1"
+},
+{
+"file": "pypi/awswrangler.md",
+"registry": "pypi",
+"package": "awswrangler",
+"version": "3.18.0",
+"sha256": "d9a19e33bc948ca84205853a9b1b274398c01d374a05d8d0be175f9fa35b3938"
+},
+{
+"file": "pypi/azure-common.md",
+"registry": "pypi",
+"package": "azure-common",
+"version": "1.1.28",
+"sha256": "832120a0ce488e657731d9fb63ccae97d3379ef6341330de0cf33c73758d3346"
+},
+{
+"file": "pypi/azure-core.md",
+"registry": "pypi",
+"package": "azure-core",
+"version": "1.41.0",
+"sha256": "d8daf9fc7f0d676f729455127782f33e851ddb5729dbb9eb37511f348e70ea97"
+},
+{
+"file": "pypi/azure-identity.md",
+"registry": "pypi",
+"package": "azure-identity",
+"version": "1.27.1",
+"sha256": "b185abde4877e41cc5c348d9e019c0e5f754741d40557428f05e541d8c120334"
+},
+{
+"file": "pypi/azure-keyvault-secrets.md",
+"registry": "pypi",
+"package": "azure-keyvault-secrets",
+"version": "4.12.0",
+"sha256": "228ad2e72151c34ff93423417934a7345083cf6ab73f36a17cb2592cbc82616c"
+},
+{
+"file": "pypi/azure-mgmt-core.md",
+"registry": "pypi",
+"package": "azure-mgmt-core",
+"version": "1.6.0",
+"sha256": "c983b3d03953343320bcd1b62f6b6ee7972579897107252c8ae0ffb612066009"
+},
+{
+"file": "pypi/azure-monitor-opentelemetry-exporter.md",
+"registry": "pypi",
+"package": "azure-monitor-opentelemetry-exporter",
+"version": "1.0.0b61",
+"sha256": "97e43616cdabee5e248b97f34b04c0516e14561259578b7cd449502e03191864"
+},
+{
+"file": "pypi/azure-storage-blob.md",
+"registry": "pypi",
+"package": "azure-storage-blob",
+"version": "12.31.1",
+"sha256": "19fddb2b7180674ef8bdf0e3d48ed2e965e3a17cf0597f30776f627a954723ee"
+},
+{
+"file": "pypi/backports-zstd.md",
+"registry": "pypi",
+"package": "backports.zstd",
+"version": "1.9.0",
+"sha256": "560f96cbb1638dc07a06f46a811eb08a70ebc5f9b5e2d890af87e7fdf006c7b8"
+},
+{
+"file": "pypi/beautifulsoup4.md",
+"registry": "pypi",
+"package": "beautifulsoup4",
+"version": "4.15.0",
+"sha256": "c63fa04f85820895909ff6fe4e6577e8d2579ca7bccbbece56ac3f0c1c9f0d00"
+},
+{
+"file": "pypi/black.md",
+"registry": "pypi",
+"package": "black",
+"version": "26.12.0",
+"sha256": "97d731e6a8c9cd6aed3ce9dcb467b5d684c0bae8b06d23b3150da4f0f867f745"
+},
+{
+"file": "pypi/blinker.md",
+"registry": "pypi",
+"package": "blinker",
+"version": "1.9.0",
+"sha256": "fdcc3c300998c2ea9b34fc2c3601a01458f45203fb514eedcf0681ad0ba7bce7"
+},
+{
+"file": "pypi/blis.md",
+"registry": "pypi",
+"package": "blis",
+"version": "1.3.4",
+"sha256": "ad83fb11fe857263ac441af5f20da1b4a4563302850fa6884425a152cbf36940"
+},
+{
+"file": "pypi/boltons.md",
+"registry": "pypi",
+"package": "boltons",
+"version": "26.2.0",
+"sha256": "b227e61dba0c5ed9e25ea73e1f2e7967d4b00034af32dffa15d2bb111a909885"
+},
+{
+"file": "pypi/boto3-stubs.md",
+"registry": "pypi",
+"package": "boto3-stubs",
+"version": "1.44.23",
+"sha256": "75460f876add0efb51501bd25bbe7eea249bfdfcb46415025555a80834842bf3"
+},
+{
+"file": "pypi/botocore-stubs.md",
+"registry": "pypi",
+"package": "botocore-stubs",
+"version": "1.43.126",
+"sha256": "d6c9b75389ea1e1d65a8b4a3950167cb05b3ad8b0f9837f2b690657a74dcd77c"
+},
+{
+"file": "pypi/bracex.md",
+"registry": "pypi",
+"package": "bracex",
+"version": "3.3",
+"sha256": "cfb6e3467d9b0b0888ec25e5881e08c50cabd89dba8db26e35e773059907b267"
+},
+{
+"file": "pypi/brotli.md",
+"registry": "pypi",
+"package": "brotli",
+"version": "1.2.1",
+"sha256": "5df881e52155e1c61426716ac414bf26cbf66fc3be24cae5b83dca31ae2811db"
+},
+{
+"file": "pypi/build.md",
+"registry": "pypi",
+"package": "build",
+"version": "1.6.1",
+"sha256": "7d933ced716fda0158ccfc29d1f7f32400de3086cc18ca77937a99d8742f5836"
+},
+{
+"file": "pypi/caio.md",
+"registry": "pypi",
+"package": "caio",
+"version": "1.0.0",
+"sha256": "615501b00c3a1d10d681ee290a468ee281c68e5bfa38f623f765a61f64f0216f"
+},
+{
+"file": "pypi/catalogue.md",
+"registry": "pypi",
+"package": "catalogue",
+"version": "2.0.10",
+"sha256": "2a21e555528455b14c18e4c37ed765f8bfeca96d9fef6b6b13afef60b913d6f2"
+},
+{
+"file": "pypi/cattrs.md",
+"registry": "pypi",
+"package": "cattrs",
+"version": "26.2.1",
+"sha256": "d7e1ebd5bc85ef7ede6a05a3422006bad2a45bffdbc615d9053039b1e6e410f7"
+},
+{
+"file": "pypi/cedarpy.md",
+"registry": "pypi",
+"package": "cedarpy",
+"version": "4.12.2",
+"sha256": "3da349df56fa0b3e6a570638afbd7e26e4edce957a0ba8e9629dce40c059af75"
+},
+{
+"file": "pypi/cffi.md",
+"registry": "pypi",
+"package": "cffi",
+"version": "2.1.1",
+"sha256": "ab92d669d8e34a600a8437bc78aaa932affa62f020fd2ef332661014218af1d6"
+},
+{
+"file": "pypi/cfgv.md",
+"registry": "pypi",
+"package": "cfgv",
+"version": "3.5.0",
+"sha256": "ad14d363d75058fd8b0ff87b040a4fc7524c00f73b6fb58c72f899e882e9fa6b"
+},
+{
+"file": "pypi/chardet.md",
+"registry": "pypi",
+"package": "chardet",
+"version": "7.7.0",
+"sha256": "cfd7712ef6f304cc9aaa0dcb942f2af9c3875c9811de78a388a12e2150ab3a87"
+},
+{
+"file": "pypi/charset-normalizer.md",
+"registry": "pypi",
+"package": "charset-normalizer",
+"version": "3.5.3",
+"sha256": "b6f84bf3da7d039bdc55c0ff052e20f335510eeeb05df8c75d81ee6a15fea8cd"
+},
+{
+"file": "pypi/claude-agent-sdk.md",
+"registry": "pypi",
+"package": "claude-agent-sdk",
+"version": "0.2.195",
+"sha256": "bcfd3fc77289f9cb17db7842a21ff2f0d93004a1b510b4666d4680150579a0a4"
+},
+{
+"file": "pypi/cleo.md",
+"registry": "pypi",
+"package": "cleo",
+"version": "2.1.0",
+"sha256": "cd554b172817319d06a6430fb63a5e7bcf49f280e2a5fcf746c8956691568058"
+},
+{
+"file": "pypi/click-option-group.md",
+"registry": "pypi",
+"package": "click-option-group",
+"version": "0.5.10",
+"sha256": "0eb63aa7ee7e455ba14864ddeef361279a42d39688ac5fe057134b58bd7b0a48"
+},
+{
+"file": "pypi/click-repl.md",
+"registry": "pypi",
+"package": "click-repl",
+"version": "0.4.1",
+"sha256": "62273ff33500dd36e25c8d79c8afa94e3f2f2677797c2eff160a1bc5813273cb"
+},
+{
+"file": "pypi/click.md",
+"registry": "pypi",
+"package": "click",
+"version": "8.5.1",
+"sha256": "5d3a8250b2f4d8ff51ef885fd751046e4a21ece830aab4fd12fa6ac37fcaf430"
+},
+{
+"file": "pypi/clickhouse-connect.md",
+"registry": "pypi",
+"package": "clickhouse-connect",
+"version": "1.14.0",
+"sha256": "50f0d33a15ab215c134044c8429de10b77828656072b5156f01acb22fcc8a948"
+},
+{
+"file": "pypi/cloudpathlib.md",
+"registry": "pypi",
+"package": "cloudpathlib",
+"version": "0.26.0",
+"sha256": "20ae877a2697c85fcb3f2ef2548bf383689d9362d8ffb1b51e9d18935ad1cc73"
+},
+{
+"file": "pypi/cloudpickle.md",
+"registry": "pypi",
+"package": "cloudpickle",
+"version": "3.1.3",
+"sha256": "8e384641bcf3ecb1e8579bfaf6db28368a5ea0c627d61c00cc8da18412995fae"
+},
+{
+"file": "pypi/colorlog.md",
+"registry": "pypi",
+"package": "colorlog",
+"version": "6.12.0",
+"sha256": "70deeb249097da8263aaddc8ce580aea40c612261975a86e996d647793fe7a9b"
+},
+{
+"file": "pypi/comm.md",
+"registry": "pypi",
+"package": "comm",
+"version": "0.2.3",
+"sha256": "e2353c531de2eb1dfc673817724155b49c9f96b54f8c9de301bb559122681c3c"
+},
+{
+"file": "pypi/confection.md",
+"registry": "pypi",
+"package": "confection",
+"version": "1.3.4",
+"sha256": "6376cd0f471d8617f903214b42379c2e24563c6ad5edc37caaa5c738838f6e88"
+},
+{
+"file": "pypi/confluent-kafka.md",
+"registry": "pypi",
+"package": "confluent-kafka",
+"version": "2.16.2",
+"sha256": "d9b137fe333e2ec9430e5aeafbca71b9f7223c82fa06bb1e3890cc28f80a3f93"
+},
+{
+"file": "pypi/contourpy.md",
+"registry": "pypi",
+"package": "contourpy",
+"version": "1.4.0",
+"sha256": "62fe03e45b206b4896191a604af294edb194f22d10d8a5cb27c83ac0702db251"
+},
+{
+"file": "pypi/cramjam.md",
+"registry": "pypi",
+"package": "cramjam",
+"version": "2.15.0",
+"sha256": "5f42162c53acbd9a1c57dc54c9b054b4a5bfd86dfe1294b16da561b68d4d0b6e"
+},
+{
+"file": "pypi/ctranslate2.md",
+"registry": "pypi",
+"package": "ctranslate2",
+"version": "4.9.3",
+"sha256": "4c54f552734bd90d06cc3c9190fc0e6ee14e5f449721d6a9719da87f6f3485ce"
+},
+{
+"file": "pypi/cuda-toolkit.md",
+"registry": "pypi",
+"package": "cuda-toolkit",
+"version": "13.5.1",
+"sha256": "54dff0bfdeb72903c464f12229018618511b49fa004e3ffa50a77caa0cb44a0d"
+},
+{
+"file": "pypi/curl-cffi.md",
+"registry": "pypi",
+"package": "curl-cffi",
+"version": "0.17.1",
+"sha256": "60dd7785d4441341529be0218c001d488aff8a90e113a5456c9a10c92f8b05b0"
+},
+{
+"file": "pypi/cyclonedx-python-lib.md",
+"registry": "pypi",
+"package": "cyclonedx-python-lib",
+"version": "11.14.0",
+"sha256": "ef1ab2d5b746063a6c2a9920e51d4ef13ca700f560d7266d7bc9cb58b7c2cb7f"
+},
+{
+"file": "pypi/cyclopts.md",
+"registry": "pypi",
+"package": "cyclopts",
+"version": "5.7.6",
+"sha256": "3be25e17ec6c27d8eaf0ff28a1dedab7ac3b4ae58333e200754f9df7460dcebb"
+},
+{
+"file": "pypi/cymem.md",
+"registry": "pypi",
+"package": "cymem",
+"version": "2.0.16",
+"sha256": "1f5cc096f6656119b5bec2ec0ba11cd2d67d4dd492edb13e81a969d8e84a82a5"
+},
+{
+"file": "pypi/dacite.md",
+"registry": "pypi",
+"package": "dacite",
+"version": "1.9.3",
+"sha256": "8bc93a4ffd63bfb40bf32c94fa20c01abd1ae255248fb58ac054002c3b477649"
+},
+{
+"file": "pypi/databricks-sdk.md",
+"registry": "pypi",
+"package": "databricks-sdk",
+"version": "0.177.0",
+"sha256": "0d5eb1f22787b63b157f43e260165a5e9d0b5c24d2c9f26a9e009dea00205da5"
+},
+{
+"file": "pypi/databricks-sql-connector.md",
+"registry": "pypi",
+"package": "databricks-sql-connector",
+"version": "4.11.0",
+"sha256": "5938b046b6f57df9e3c1dea5f31092df46a1db33a575b8500cd7b59cdbcecc36"
+},
+{
+"file": "pypi/dataclasses-json.md",
+"registry": "pypi",
+"package": "dataclasses-json",
+"version": "0.6.7",
+"sha256": "a6cb69360bce7de1255ed5aa6a9c6dd7334a061a2ccf12af7c3e8b3db5c54f1d"
+},
+{
+"file": "pypi/datadog-api-client.md",
+"registry": "pypi",
+"package": "datadog-api-client",
+"version": "2.63.0",
+"sha256": "bb4ec41838925f61463657ae73703d294e559d0e2ff935508b4ba73df700cb24"
+},
+{
+"file": "pypi/datadog.md",
+"registry": "pypi",
+"package": "datadog",
+"version": "0.56.0",
+"sha256": "324b4aebc4b0a6cfa554189a109f93ad30e80681cc8b7e13645c98c5f5c701db"
+},
+{
+"file": "pypi/datasets.md",
+"registry": "pypi",
+"package": "datasets",
+"version": "5.2.0",
+"sha256": "b44ee0cc106481037c92a7a3e045ee12c288c6f9963329081ff6e6744e39f344"
+},
+{
+"file": "pypi/dbt-adapters.md",
+"registry": "pypi",
+"package": "dbt-adapters",
+"version": "1.25.0",
+"sha256": "e57afb2a6d22684fab204daf8b4d661dc07f17439bbc3a600c89667ab5b21c00"
+},
+{
+"file": "pypi/dbt-common.md",
+"registry": "pypi",
+"package": "dbt-common",
+"version": "1.39.0",
+"sha256": "7cd56f71dc6a2d06dbc2f5fd319021d15e5d052922e2ea126a57192f1f3b7862"
+},
+{
+"file": "pypi/dbt-core.md",
+"registry": "pypi",
+"package": "dbt-core",
+"version": "1.12.8",
+"sha256": "c23908502764a1fdcb9d62f4b65d76b6f2d4648dd4f624241daeece5c03eaf1d"
+},
+{
+"file": "pypi/ddtrace-internal.md",
+"registry": "pypi",
+"package": "ddtrace-internal",
+"version": "0.4.1",
+"sha256": "a0a6390dd9a10e0ebfe0314146524ebbc9d0ad6796f3ef7703a3a3e1bfd3c695"
+},
+{
+"file": "pypi/ddtrace.md",
+"registry": "pypi",
+"package": "ddtrace",
+"version": "4.17.3",
+"sha256": "eb9f3f869c1926e58b7e2b0eab7534548a5cabccc5d5bc16508fd11ef4727b75"
+},
+{
+"file": "pypi/deepdiff.md",
+"registry": "pypi",
+"package": "deepdiff",
+"version": "9.3.0",
+"sha256": "d38630a61595f359763f90703301931bb03f274fc29856303ab6721568ccce4a"
+},
+{
+"file": "pypi/delta-spark.md",
+"registry": "pypi",
+"package": "delta-spark",
+"version": "4.5.0",
+"sha256": "dc28ef3b3f0a1c2b3cbfd144b06d7c831762cc13cb04440792456f615149bb25"
+},
+{
+"file": "pypi/deprecated.md",
+"registry": "pypi",
+"package": "Deprecated",
+"version": "3.0.1",
+"sha256": "f70afd5554bfcd71c35b8b52f2ef5451f2a52a06a9576a359e1321d0efd68e9a"
+},
+{
+"file": "pypi/distro.md",
+"registry": "pypi",
+"package": "distro",
+"version": "1.9.0",
+"sha256": "af52ca1bfd871732de651f217f5ec5e22cc562239968c0923390da377811910c"
+},
+{
+"file": "pypi/djangorestframework.md",
+"registry": "pypi",
+"package": "djangorestframework",
+"version": "3.18.3",
+"sha256": "72f4a15fc7273d8882b3233cc8f81096c465fa73665002f94668b57c3cdfc979"
+},
+{
+"file": "pypi/dnspython.md",
+"registry": "pypi",
+"package": "dnspython",
+"version": "2.9.2",
+"sha256": "65f8cd3a965258049a28bf1fa2c4c2fba759fc88986c132b9ecb916c595e136e"
+},
+{
+"file": "pypi/docker.md",
+"registry": "pypi",
+"package": "docker",
+"version": "7.2.0",
+"sha256": "db9070382cdefcf330cf8c90174a776ce2a3c9f623d3c3f29adbeddaf2e34513"
+},
+{
+"file": "pypi/docstring-parser.md",
+"registry": "pypi",
+"package": "docstring-parser",
+"version": "0.18.0",
+"sha256": "612a91f3ce14d6117dd478de33289dea59252f12d4f0a9dd375b9683b09f4ca3"
+},
+{
+"file": "pypi/duckdb.md",
+"registry": "pypi",
+"package": "duckdb",
+"version": "2.0.1",
+"sha256": "8358efff387c043f20c0eeea1987a72e416bad870a5ff2f396540f3d0f490324"
+},
+{
+"file": "pypi/ecdsa.md",
+"registry": "pypi",
+"package": "ecdsa",
+"version": "0.19.2",
+"sha256": "11a0a13207116ddb415119c1cdd909a3125f21d886f752c04a546c27fde2df35"
+},
+{
+"file": "pypi/editables.md",
+"registry": "pypi",
+"package": "editables",
+"version": "0.6",
+"sha256": "7121e1b48ccc0c4b708d419966937be2e16c1a4d823744d0933939eaae976483"
+},
+{
+"file": "pypi/einops.md",
+"registry": "pypi",
+"package": "einops",
+"version": "0.8.2",
+"sha256": "d13d7868b93aaf71fda2e68f58f6fe4ac8881d0ec7418f369d53cc051557210d"
+},
+{
+"file": "pypi/elasticsearch.md",
+"registry": "pypi",
+"package": "elasticsearch",
+"version": "9.6.2",
+"sha256": "1a75634f7cdc68cca8eaf0e6041088a103e3633ed7d7ad27ef5db2a59b6654d4"
+},
+{
+"file": "pypi/email-validator.md",
+"registry": "pypi",
+"package": "email-validator",
+"version": "2.4.0",
+"sha256": "983bd1dfa1f8482bb2ff8c4ea5a240cd4ca5c175ec489bfea14c8408a594c58a"
+},
+{
+"file": "pypi/envier.md",
+"registry": "pypi",
+"package": "envier",
+"version": "0.6.1",
+"sha256": "5d4af5cad3f4dd101c4b1d0cb03d3efcac113db8a80796333a7d922d4bb593c4"
+},
+{
+"file": "pypi/executing.md",
+"registry": "pypi",
+"package": "executing",
+"version": "2.3.0",
+"sha256": "4b5d91bf9cfdf476077c3a6a27e31e9bc1dc0ee3750250b23dddc6c799abc8ed"
+},
+{
+"file": "pypi/fakeredis.md",
+"registry": "pypi",
+"package": "fakeredis",
+"version": "2.41.0",
+"sha256": "b4e481efdb4321fb6fe6691b2c25bcd513b3bfcae5b741c91a148b9d1d709774"
+},
+{
+"file": "pypi/fastapi-cli.md",
+"registry": "pypi",
+"package": "fastapi-cli",
+"version": "0.0.34",
+"sha256": "adc224204fc23f06394aa405477ac39a76f254a9b46dda9b6ac8152d0b1225b8"
+},
+{
+"file": "pypi/fastapi-cloud-cli.md",
+"registry": "pypi",
+"package": "fastapi-cloud-cli",
+"version": "0.29.2",
+"sha256": "b4e92f3e605074a8784a976e22167c18acc72a8c906f17c630622de696b3281e"
+},
+{
+"file": "pypi/fastapi.md",
+"registry": "pypi",
+"package": "fastapi",
+"version": "0.168.1",
+"sha256": "ba4297709ed0827c45c589b3597cb6490100134f411f997ed95bf8bc0765ac9e"
+},
+{
+"file": "pypi/fastar.md",
+"registry": "pypi",
+"package": "fastar",
+"version": "0.12.0",
+"sha256": "a47e418e131ffbdd5bbb77e6c2625ea00dd8ca0c1275eb2b2b3206482f47c319"
+},
+{
+"file": "pypi/fastavro.md",
+"registry": "pypi",
+"package": "fastavro",
+"version": "1.14.0",
+"sha256": "ee2818468ceacdc0e76eaaaf712d2d5d02ea2f82524b957a7dd685ff75883224"
+},
+{
+"file": "pypi/fastmcp-slim.md",
+"registry": "pypi",
+"package": "fastmcp-slim",
+"version": "4.2.10",
+"sha256": "a100a4a7c4724edd2f3524b769a307e2f9a7f2db2f8e27fbce49d4c3148f7a62"
+},
+{
+"file": "pypi/fastmcp.md",
+"registry": "pypi",
+"package": "fastmcp",
+"version": "4.2.10",
+"sha256": "7000ae92e7a7520dcc9dc0a7232bb61056100bdf61fcdeea0c008008c632d942"
+},
+{
+"file": "pypi/filelock.md",
+"registry": "pypi",
+"package": "filelock",
+"version": "4.6.1",
+"sha256": "f642cb814dd7572ac90e9a16b5a39834d15efaa632b5b4127e926bbe6a71d0c8"
+},
+{
+"file": "pypi/findpython.md",
+"registry": "pypi",
+"package": "findpython",
+"version": "0.9.0",
+"sha256": "e2adf6b55cae9e5f075be4da3326b66145b9e9eaaba81dffc19b80cd4b20c109"
+},
+{
+"file": "pypi/flask.md",
+"registry": "pypi",
+"package": "Flask",
+"version": "3.1.3",
+"sha256": "2396c4bde898ccaff83f81b0059d5727a0b360eadd1d4c73b7ed26efcc96d4b5"
+},
+{
+"file": "pypi/fpdf2.md",
+"registry": "pypi",
+"package": "fpdf2",
+"version": "2.9.0",
+"sha256": "4c77404976ac4c2649688b8a93a71ddce0f668c5b3c6a079a58b768abe338109"
+},
+{
+"file": "pypi/fqdn.md",
+"registry": "pypi",
+"package": "fqdn",
+"version": "1.6.0",
+"sha256": "179488b86313f4fb8a2a0acb83036d22f2345636970790d06d556f361b5322a9"
+},
+{
+"file": "pypi/fsspec.md",
+"registry": "pypi",
+"package": "fsspec",
+"version": "2026.9.0",
+"sha256": "f3f5c2d55c7ff342479a9b3a8d4d841a304388f1e2bbe98ad8f12339869e54de"
+},
+{
+"file": "pypi/gcsfs.md",
+"registry": "pypi",
+"package": "gcsfs",
+"version": "2026.12.0",
+"sha256": "61f81e0149e0962c3fceb9b434b202c19391894fc4a2c45adae41b21dbb356b2"
+},
+{
+"file": "pypi/genai-prices.md",
+"registry": "pypi",
+"package": "genai-prices",
+"version": "0.3.0",
+"sha256": "d293413effdf8db571eb9f6164cefb0bcd5ee66d71e772aee4938e28f8191762"
+},
+{
+"file": "pypi/gitpython.md",
+"registry": "pypi",
+"package": "GitPython",
+"version": "3.2.1",
+"sha256": "bfaef38df3d73c6daee2d16a43f448ec91cf082944c56da5c31ebd3fb26894b0"
+},
+{
+"file": "pypi/glom.md",
+"registry": "pypi",
+"package": "glom",
+"version": "25.12.0",
+"sha256": "34ffc9de98e2b5c058b7213cdb6bb5ea99ecfff2d0755e228fed46dfd7383bae"
+},
+{
+"file": "pypi/google-api-python-client.md",
+"registry": "pypi",
+"package": "google-api-python-client",
+"version": "2.204.1",
+"sha256": "4806ed9838f572797917e23c032267c30298df4009f1afb8d130e4a86927fa70"
+},
+{
+"file": "pypi/google-cloud-audit-log.md",
+"registry": "pypi",
+"package": "google-cloud-audit-log",
+"version": "0.6.3",
+"sha256": "83804989d8799f54eef4131e75c74c64ce0672bc1d07b57e3862005cd42f7da4"
+},
+{
+"file": "pypi/google-crc32c.md",
+"registry": "pypi",
+"package": "google-crc32c",
+"version": "1.9.1",
+"sha256": "135b87df14a7cc3c455dba3e3959b28c1f023b57b8731d162aa654e857bf1681"
+},
+{
+"file": "pypi/google-genai.md",
+"registry": "pypi",
+"package": "google-genai",
+"version": "3.11.0",
+"sha256": "39ef944192d43786c775b526c1bfedcb91767aedb565e90ed1128fda083aad3d"
+},
+{
+"file": "pypi/graphene.md",
+"registry": "pypi",
+"package": "graphene",
+"version": "3.4.3",
+"sha256": "ba436a71aabefaeb01af0a2efba7d2bd3461b19cd768846cafafb4b881000e8c"
+},
+{
+"file": "pypi/graphql-core.md",
+"registry": "pypi",
+"package": "graphql-core",
+"version": "3.3.2",
+"sha256": "0fc3d86fdb5aecef0a65a1f4d83b14101010ac0bb64f2feeff2afeface2cb08a"
+},
+{
+"file": "pypi/graphql-relay.md",
+"registry": "pypi",
+"package": "graphql-relay",
+"version": "3.2.0",
+"sha256": "d669e17cc79090de7d1fa85354cb7f455571a6800335b0499da0391928188e4b"
+},
+{
+"file": "pypi/griffe.md",
+"registry": "pypi",
+"package": "griffe",
+"version": "2.4.1",
+"sha256": "8e026869442aacfb10755462c907cdd5ae65a7e37a70fd5b0db84f68932e249d"
+},
+{
+"file": "pypi/gspread.md",
+"registry": "pypi",
+"package": "gspread",
+"version": "6.2.1",
+"sha256": "0c5d44ed87592e5675967b0e90cb4fbcea35725f2a8c6130fcd19f7a6f6e07ff"
+},
+{
+"file": "pypi/gunicorn.md",
+"registry": "pypi",
+"package": "gunicorn",
+"version": "27.0.1",
+"sha256": "67a409379503dd93049114c24d038d7fc6084ccf91cf0a60300d1a92fcad1c1d"
+},
+{
+"file": "pypi/hatchling.md",
+"registry": "pypi",
+"package": "hatchling",
+"version": "1.33.0",
+"sha256": "9efca13dc298d77a18dbc2b072e263efcbcc3c6b2df9393393f2ad34661bad3a"
+},
+{
+"file": "pypi/hf-xet.md",
+"registry": "pypi",
+"package": "hf-xet",
+"version": "1.8.2",
+"sha256": "48a71e17ffa6d92f89eedf6fc7b8db1bc912bd16c670a39d4ff36b4c9be34eb8"
+},
+{
+"file": "pypi/hiredis.md",
+"registry": "pypi",
+"package": "hiredis",
+"version": "3.5.0",
+"sha256": "47cf8f058f062ece3bb61fb78125dd922c3cc50d95845f2eddcf64b61acd3e64"
+},
+{
+"file": "pypi/holidays.md",
+"registry": "pypi",
+"package": "holidays",
+"version": null,
+"sha256": "f84b521bd3baf7e409abf72a3bc0d5c98452514e0a1d19f9bd47e025e9ca9cc6"
+},
+{
+"file": "pypi/httpcore.md",
+"registry": "pypi",
+"package": "httpcore",
+"version": "1.0.9",
+"sha256": "84d108382a642f94354bc2272b3a8d732bc49ae21dbf3a2868e31705b0c047d9"
+},
+{
+"file": "pypi/httpcore2.md",
+"registry": "pypi",
+"package": "httpcore2",
+"version": "2.18.1",
+"sha256": "9787ed9871e8d490d673791ddce5473c0b3786fb56ed93b31ce79ff998e26871"
+},
+{
+"file": "pypi/httptools.md",
+"registry": "pypi",
+"package": "httptools",
+"version": "0.9.0",
+"sha256": "7a01c1c52a59bde8f1842d44a04d14cdd479ec2d8164a7234281edcea843ac72"
+},
+{
+"file": "pypi/httpx-sse.md",
+"registry": "pypi",
+"package": "httpx-sse",
+"version": "0.4.3",
+"sha256": "a95c1ff0b2ebe3462c75f06c2899702859d408990a8f99842dd2e1c6c8cbb631"
+},
+{
+"file": "pypi/httpx.md",
+"registry": "pypi",
+"package": "httpx",
+"version": "0.29.0",
+"sha256": "83c72a978699d93e7c60ada3a794b38332722fe7ef7e39de4333656d976de7ef"
+},
+{
+"file": "pypi/httpx2.md",
+"registry": "pypi",
+"package": "httpx2",
+"version": "2.18.1",
+"sha256": "23fa10afbe77db806c7706041c9a20f3c0e44d845ee043b33a6b2ac88fb172e4"
+},
+{
+"file": "pypi/huggingface-hub.md",
+"registry": "pypi",
+"package": "huggingface-hub",
+"version": "2.7.0",
+"sha256": "ef11081839bdea72c6ae7be4832e4d4c94ef76e5888b0ddd935850c675e7d91a"
+},
+{
+"file": "pypi/humanize.md",
+"registry": "pypi",
+"package": "humanize",
+"version": "4.17.0",
+"sha256": "8a4dd84c71d1dfe61015ced2d7bce0c8046cfd70c70697657e72cfefaa4b4313"
+},
+{
+"file": "pypi/hypothesis.md",
+"registry": "pypi",
+"package": "hypothesis",
+"version": "6.177.0",
+"sha256": "a57f35e10ffe81debd77bb2b0692ecdf959e095cf875890c29629b93f4cdb7ee"
+},
+{
+"file": "pypi/identify.md",
+"registry": "pypi",
+"package": "identify",
+"version": "2.6.20",
+"sha256": "14ff53a4c06eb5b38e11b0b651774fe5972cdb3ac7406753677ce0ebfea74657"
+},
+{
+"file": "pypi/idna.md",
+"registry": "pypi",
+"package": "idna",
+"version": "3.22",
+"sha256": "f8dcd65d483aa1c4216a28a534116c1014d742a1356ead11b312b937e0631551"
+},
+{
+"file": "pypi/imageio.md",
+"registry": "pypi",
+"package": "ImageIO",
+"version": "2.38.2",
+"sha256": "bf56abc64dfd9f7e4659dd1d392be34b844cea470fd885b96fc24f960f448c0a"
+},
+{
+"file": "pypi/import-linter.md",
+"registry": "pypi",
+"package": "import-linter",
+"version": "2.17",
+"sha256": "3123a5ed54065cf11b1b7e8aabc7d93509c453d3c095f803effd573cd641d5e1"
+},
+{
+"file": "pypi/ipykernel.md",
+"registry": "pypi",
+"package": "ipykernel",
+"version": "7.4.0",
+"sha256": "0e355e5651d4c4f7a998ed1b0af99d7e0a94337a64757b85c567558275629f2c"
+},
+{
+"file": "pypi/ipywidgets.md",
+"registry": "pypi",
+"package": "ipywidgets",
+"version": "8.1.9",
+"sha256": "ba0acd960c23f094a3701fd854a283240000d583ca2093dd08d6636ec93fa284"
+},
+{
+"file": "pypi/isoduration.md",
+"registry": "pypi",
+"package": "isoduration",
+"version": "20.11.0",
+"sha256": "5d56aab262344391442e7b4db71d45cb8a471c64c7924ce620dadd487879afb4"
+},
+{
+"file": "pypi/isort.md",
+"registry": "pypi",
+"package": "isort",
+"version": "9.0.2",
+"sha256": "0feaa2929549b0d4f1f5a7a2ff444048af47761682c8688d9f80cf741e366415"
+},
+{
+"file": "pypi/itsdangerous.md",
+"registry": "pypi",
+"package": "itsdangerous",
+"version": "2.2.0",
+"sha256": "817ed2eccb6709f5eea474caa941cd67e6a2291e36f90f278557e9df50179c18"
+},
+{
+"file": "pypi/jinja2.md",
+"registry": "pypi",
+"package": "Jinja2",
+"version": "3.1.6",
+"sha256": "b0a1665c6187081bd666b03550fd0b120fe4ad51c07cd3632bd2632079a95bc4"
+},
+{
+"file": "pypi/jiter.md",
+"registry": "pypi",
+"package": "jiter",
+"version": "0.19.0",
+"sha256": "cab18c619f324c8e5065342633cf3ef8f95fd7edc3d482e7ee36f8f77167038d"
+},
+{
+"file": "pypi/json-repair.md",
+"registry": "pypi",
+"package": "json-repair",
+"version": "0.64.10",
+"sha256": "c1fd2c860f6185f1bd2035e9b329112eacd724ca747ea7bea60c77652f40a24c"
+},
+{
+"file": "pypi/json5.md",
+"registry": "pypi",
+"package": "json5",
+"version": "0.17.3",
+"sha256": "ff533543d093a8a9a663d6c41fe80dd0defefa7270e7c14f2cdfe065e53eb27b"
+},
+{
+"file": "pypi/jsonconversion.md",
+"registry": "pypi",
+"package": "jsonconversion",
+"version": "2.0.1",
+"sha256": "81ea059098e367d0a95d3b65d371dd5bd1b05755ef80bf9b6a3588fd175003b2"
+},
+{
+"file": "pypi/jsonpatch.md",
+"registry": "pypi",
+"package": "jsonpatch",
+"version": "1.49",
+"sha256": "2f09f0c5a2058915a6e0521e0b5dc3d57eb2412253081d6cb7cf427e9afc8e18"
+},
+{
+"file": "pypi/jsonpointer.md",
+"registry": "pypi",
+"package": "jsonpointer",
+"version": "3.12",
+"sha256": "f8a3fe52e07f57a2a339c02715f711989095b392d094c949bf0ae7d4caea0966"
+},
+{
+"file": "pypi/jsonref.md",
+"registry": "pypi",
+"package": "jsonref",
+"version": "1.1.0",
+"sha256": "1b6d3b27e68edf3d709c239d6ed7023457701ba01fd33ca9587c5412e587fea1"
+},
+{
+"file": "pypi/jupyter-client.md",
+"registry": "pypi",
+"package": "jupyter-client",
+"version": "8.10.0",
+"sha256": "8dc9acd41c4e35674b0ac22847cee5ce7797a302ecfe2fc886c9b11ab7e1720e"
+},
+{
+"file": "pypi/jupyter-events.md",
+"registry": "pypi",
+"package": "jupyter-events",
+"version": "0.12.1",
+"sha256": "bd38ff7ab1ccce13ec2680b5196f2d79f8ab1bc64ea5baaa3c192c8789e9fa0c"
+},
+{
+"file": "pypi/jupyter-lsp.md",
+"registry": "pypi",
+"package": "jupyter-lsp",
+"version": "2.3.1",
+"sha256": "1a1032ef74a3c39186ea8e6f0300020e2fe8cc2990aeef4f88e62580cdc19742"
+},
+{
+"file": "pypi/jupyter-server-terminals.md",
+"registry": "pypi",
+"package": "jupyter-server-terminals",
+"version": "0.5.4",
+"sha256": "0ea00d3870d7775a7ed7014b8350a9d7079ff816d3cc73f272e29e3a4be61a81"
+},
+{
+"file": "pypi/jupyter-server.md",
+"registry": "pypi",
+"package": "jupyter-server",
+"version": "2.21.2",
+"sha256": "4ee4417c6443c056d4109816dda40fb4e58969a983e7ee93de37a0aa03c70e3d"
+},
+{
+"file": "pypi/jupyterlab-pygments.md",
+"registry": "pypi",
+"package": "jupyterlab-pygments",
+"version": "0.3.0",
+"sha256": "998ce9b7a2cd5983b3f0db2dc6e520b469e9acd869448754ab6cbafc28a6023d"
+},
+{
+"file": "pypi/jupyterlab-server.md",
+"registry": "pypi",
+"package": "jupyterlab-server",
+"version": "2.29.0",
+"sha256": "5b906dbd0673095533b85023b57ca8cc33bac3bc1c524532757813bb2b9f96e5"
+},
+{
+"file": "pypi/jupyterlab-widgets.md",
+"registry": "pypi",
+"package": "jupyterlab-widgets",
+"version": "3.0.17",
+"sha256": "50435cf98b4f23bbf68f79b27103533c355dc128c9a3b487ff568fbd2a2d1175"
+},
+{
+"file": "pypi/jupyterlab.md",
+"registry": "pypi",
+"package": "jupyterlab",
+"version": "4.7.0",
+"sha256": "f2a9d4e09ca81a79ffe7f21ca31cbb51d8e04cf0a801d638ae3f32c3317b67d3"
+},
+{
+"file": "pypi/langchain-anthropic.md",
+"registry": "pypi",
+"package": "langchain-anthropic",
+"version": "1.9.1",
+"sha256": "9013545e250104912d7d6f01978570d00d9d123518f768efb583b54386b4fc6b"
+},
+{
+"file": "pypi/langchain-community.md",
+"registry": "pypi",
+"package": "langchain-community",
+"version": "0.4.2",
+"sha256": "9286a633bdf8a4123e16bd65459955d6930599e21c09b77f6c34586a1e43660e"
+},
+{
+"file": "pypi/langchain-core.md",
+"registry": "pypi",
+"package": "langchain-core",
+"version": "1.9.5",
+"sha256": "3c67a493620030266af259b872e6f179bdbdcaaae1bb2469c0f7b8b00a3cd8fe"
+},
+{
+"file": "pypi/langchain-google-vertexai.md",
+"registry": "pypi",
+"package": "langchain-google-vertexai",
+"version": "3.3.0",
+"sha256": "75a208462681a9c522d5de3d707bcad5868e100198b1bf1741c9544907197cb8"
+},
+{
+"file": "pypi/langchain-openai.md",
+"registry": "pypi",
+"package": "langchain-openai",
+"version": "1.8.10",
+"sha256": "e46c19eb11295a5f74a5411f7010887d289dd2376b49f7c5f8f94535e56546eb"
+},
+{
+"file": "pypi/langchain-protocol.md",
+"registry": "pypi",
+"package": "langchain-protocol",
+"version": "0.0.22",
+"sha256": "3b2c2a51e734f94204e7516a3b1644a5eea90e2be70ba61733d0d3df37b59098"
+},
+{
+"file": "pypi/langchain-text-splitters.md",
+"registry": "pypi",
+"package": "langchain-text-splitters",
+"version": "1.2.0",
+"sha256": "23ac39e521787c67cd0018be1df57082de186c245a41412d9957362da341ed7d"
+},
+{
+"file": "pypi/langchain.md",
+"registry": "pypi",
+"package": "langchain",
+"version": "1.7.0",
+"sha256": "21aa3f971ec38e4424df7461974da00798a679f2171e0d898dd6d4e30eff122a"
+},
+{
+"file": "pypi/langfuse.md",
+"registry": "pypi",
+"package": "langfuse",
+"version": "5.3.0",
+"sha256": "c4da2e81cc5759bdcf1987e6288b53e04a667561d965d025c28a23775402aac1"
+},
+{
+"file": "pypi/langgraph-checkpoint.md",
+"registry": "pypi",
+"package": "langgraph-checkpoint",
+"version": "4.4.1",
+"sha256": "efedc0a489d4ab9147d69c8575a9cfd2344d01040322ec6330302887c65aa80e"
+},
+{
+"file": "pypi/langgraph-prebuilt.md",
+"registry": "pypi",
+"package": "langgraph-prebuilt",
+"version": "1.1.3",
+"sha256": "f0f69f64d26a8c3b0d1cd53bd02041051ee981a1cc797610d92c7f49009d76c3"
+},
+{
+"file": "pypi/langgraph-sdk.md",
+"registry": "pypi",
+"package": "langgraph-sdk",
+"version": "0.4.17",
+"sha256": "7644d611e15818bf3ace4b20f5857c3c415753d5db11d861d8494654b697ada7"
+},
+{
+"file": "pypi/langgraph.md",
+"registry": "pypi",
+"package": "langgraph",
+"version": "1.3.4",
+"sha256": "53f07ad40471df77ddd3b5afd24a75e3f5c64ee0d2c979241c316687f443eab3"
+},
+{
+"file": "pypi/langsmith.md",
+"registry": "pypi",
+"package": "langsmith",
+"version": "0.16.12",
+"sha256": "f5d32be83aee7ec2d4c36b2376c98070ab25ab9c51402b26348e941f73f01508"
+},
+{
+"file": "pypi/lazy-importer.md",
+"registry": "pypi",
+"package": "lazy-importer",
+"version": "0.1.0",
+"sha256": "80924fddfad0488685c0ffc05c85c611a2be0222f29a90ed40045f59949a3395"
+},
+{
+"file": "pypi/lazy-loader.md",
+"registry": "pypi",
+"package": "lazy-loader",
+"version": "0.6",
+"sha256": "253426dbdbeed489e2d98c24a4352fcf9ae35ee9f96480fef13b5348e5b51972"
+},
+{
+"file": "pypi/linkify-it-py.md",
+"registry": "pypi",
+"package": "linkify-it-py",
+"version": "2.2.1",
+"sha256": "6fffc28f6f73b9ced13ac79022baa343a40e2dc0a0ec2b8055cb4175181f46fc"
+},
+{
+"file": "pypi/litellm.md",
+"registry": "pypi",
+"package": "litellm",
+"version": "1.113.5",
+"sha256": "72373700067845c10c34306c07fb2c63d792165db15ca550c8cedce246ba4de1"
+},
+{
+"file": "pypi/loguru.md",
+"registry": "pypi",
+"package": "loguru",
+"version": "0.8.0",
+"sha256": "fc29dd7d3d8428acd762e10102658a08fb321f10ef493cbe0b8f7a64a72a0629"
+},
+{
+"file": "pypi/magika.md",
+"registry": "pypi",
+"package": "magika",
+"version": "1.0.3",
+"sha256": "950dcc528a37cee100fcfb5eea02a6cde0a1bcbeff069e48144a29b4d1f24f1a"
+},
+{
+"file": "pypi/markdown-it-py.md",
+"registry": "pypi",
+"package": "markdown-it-py",
+"version": "4.3.0",
+"sha256": "5a44fd1a3b7a480d94f322121cbc26ecbae6b3f183120bfa2f9024f468d738e3"
+},
+{
+"file": "pypi/markdown.md",
+"registry": "pypi",
+"package": "Markdown",
+"version": "3.11.4",
+"sha256": "c4284dac2103e4c2c544e656978ab704ed9c0c986ec87cf7de37279509a2da28"
+},
+{
+"file": "pypi/markupsafe.md",
+"registry": "pypi",
+"package": "MarkupSafe",
+"version": "3.0.4",
+"sha256": "869433214a9c2267cfb9422fe507a152f238b98a61830fdcf0166fae264454f1"
+},
+{
+"file": "pypi/mashumaro.md",
+"registry": "pypi",
+"package": "mashumaro",
+"version": "3.23",
+"sha256": "09474abc06793742165405ea1a1e0f99b8ac7effe3ec0b3989188ffb03c91fc1"
+},
+{
+"file": "pypi/matplotlib-inline.md",
+"registry": "pypi",
+"package": "matplotlib-inline",
+"version": "0.2.2",
+"sha256": "acec20ffcb55d71188bfbcfc4dd081e5ceef071d39726b8916daab545f3e5c54"
+},
+{
+"file": "pypi/matplotlib.md",
+"registry": "pypi",
+"package": "matplotlib",
+"version": "3.11.2",
+"sha256": "46b9067dc4fd2e012efd57439e3e4cd1f7e76ae86fc191b54aaa94a544a01564"
+},
+{
+"file": "pypi/mcp.md",
+"registry": "pypi",
+"package": "mcp",
+"version": "2.3.0",
+"sha256": "080c4d6957abb7747fbca71dd2be9512bbbe70a7557339f4be4f29b39e266857"
+},
+{
+"file": "pypi/mdit-py-plugins.md",
+"registry": "pypi",
+"package": "mdit-py-plugins",
+"version": "0.8.0",
+"sha256": "62dd68773cd309f6203936b5e9ef09e11450ad0191d9396d120e9d268ec3e8ca"
+},
+{
+"file": "pypi/mergedeep.md",
+"registry": "pypi",
+"package": "mergedeep",
+"version": "1.3.4",
+"sha256": "4658325e3a6666d044d0f8214b7ed41c7891a927a03a94fc361aac7132ba7868"
+},
+{
+"file": "pypi/ml-dtypes.md",
+"registry": "pypi",
+"package": "ml-dtypes",
+"version": "0.7.0",
+"sha256": "8ca2d86b5d3a9798d3ada057f71d2caafeea5c606f9ed253a8cd3902bd5dbad2"
+},
+{
+"file": "pypi/mlflow-skinny.md",
+"registry": "pypi",
+"package": "mlflow-skinny",
+"version": "3.18.1",
+"sha256": "ebc1acad0e81ee9061243782c469b1108450c051351eb85a96f04f2f33423e28"
+},
+{
+"file": "pypi/mlflow.md",
+"registry": "pypi",
+"package": "mlflow",
+"version": "3.18.1",
+"sha256": "5dc3beb3c6e9acf515b4898a24fbd1bf3d0dc7d6bfa5439df7f9164bc42d0193"
+},
+{
+"file": "pypi/mmh3.md",
+"registry": "pypi",
+"package": "mmh3",
+"version": "5.3.2",
+"sha256": "fa741bc49ef414c747cf587e91707f8d899d4265268cd7f48b175c33b7eec853"
+},
+{
+"file": "pypi/modal.md",
+"registry": "pypi",
+"package": "modal",
+"version": "1.7.0",
+"sha256": "17614f69ae48bbb2710d71fab0fde0b56365dbe9137d42b1cf2d5fa064b41917"
+},
+{
+"file": "pypi/moto.md",
+"registry": "pypi",
+"package": "moto",
+"version": "5.2.7",
+"sha256": "c4a48dad6503192d939f067cfd90ea81a887326e4c7427037d2358cf5cd67387"
+},
+{
+"file": "pypi/msal-extensions.md",
+"registry": "pypi",
+"package": "msal-extensions",
+"version": "1.3.1",
+"sha256": "6e66e4c4437b5d340ff1cb693aac3d16d98f5ea4e5780b423f122bcd308fc99c"
+},
+{
+"file": "pypi/msal.md",
+"registry": "pypi",
+"package": "msal",
+"version": "1.40.0",
+"sha256": "b5bf87e5328b7a25137258622583e26eb6948dafb555fde813483414cfa8bcb0"
+},
+{
+"file": "pypi/msgpack.md",
+"registry": "pypi",
+"package": "msgpack",
+"version": "1.2.4",
+"sha256": "d70e13af2428b7214d4ed8f3b2c8d563f8f514a0378df25de31f26875882ff6b"
+},
+{
+"file": "pypi/msgspec.md",
+"registry": "pypi",
+"package": "msgspec",
+"version": "0.23.0",
+"sha256": "b485d9bde3febcf8b1e2ae5f0a2674e29e8c37fd4b344f2ce3a580de88099b05"
+},
+{
+"file": "pypi/murmurhash.md",
+"registry": "pypi",
+"package": "murmurhash",
+"version": "1.0.16",
+"sha256": "102fdc6c8f99470152e96ba9a59fdd346991d8addfa4bd627136e3c63576b7e5"
+},
+{
+"file": "pypi/mypy-boto3-s3.md",
+"registry": "pypi",
+"package": "mypy-boto3-s3",
+"version": "1.45.0",
+"sha256": "3cfd45e766b51ef548ba9e3e4878c50f67afd6f9af3d5450cfabe3be49d80a35"
+},
+{
+"file": "pypi/narwhals.md",
+"registry": "pypi",
+"package": "narwhals",
+"version": "2.31.0",
+"sha256": "5439f1ce6b22701f6466bbf979697143bff07f5ff4626c7f33a75d7fc6d814d0"
+},
+{
+"file": "pypi/nbclient.md",
+"registry": "pypi",
+"package": "nbclient",
+"version": "0.11.0",
+"sha256": "3a756e31c830e943c1303cab7b5e84723bd1b1edf2f1057759c90ff0b26ff1ee"
+},
+{
+"file": "pypi/nbconvert.md",
+"registry": "pypi",
+"package": "nbconvert",
+"version": "7.18.0",
+"sha256": "797479560919df62e7f7121c1485f87bcbaa75af5bd879a703811336da35aa24"
+},
+{
+"file": "pypi/nest-asyncio2.md",
+"registry": "pypi",
+"package": "nest-asyncio2",
+"version": "1.7.4",
+"sha256": "2dc9763d497e343708d0bb9dadabd1950910672cedd0f8e77c1a8976765154bd"
+},
+{
+"file": "pypi/nexus-rpc.md",
+"registry": "pypi",
+"package": "nexus-rpc",
+"version": "1.6.0",
+"sha256": "0ca4d513935d7866f3c623d0cf1554dc7612504331501cf4b96619acb478615f"
+},
+{
+"file": "pypi/nh3.md",
+"registry": "pypi",
+"package": "nh3",
+"version": "0.3.8",
+"sha256": "dbd97946a289755b7695db870451938038273fefb52efb1c3fe4c7ac8c222412"
+},
+{
+"file": "pypi/nltk.md",
+"registry": "pypi",
+"package": "nltk",
+"version": "3.10.4",
+"sha256": "53dfc73d06be2e5a9397aaa611d3bcf278f353e451a7656be9c6bbdb7806a181"
+},
+{
+"file": "pypi/nodejs-wheel-binaries.md",
+"registry": "pypi",
+"package": "nodejs-wheel-binaries",
+"version": "24.19.0",
+"sha256": "97c130b068943d38458702a890662ae993c92ed8eaa8c0038fb3cc8a770dc097"
+},
+{
+"file": "pypi/notebook-shim.md",
+"registry": "pypi",
+"package": "notebook-shim",
+"version": "0.2.4",
+"sha256": "fefeb3dc6288bf60dc783006d0a94354e45297c275e929d266a9d6341dcb5102"
+},
+{
+"file": "pypi/notebook.md",
+"registry": "pypi",
+"package": "notebook",
+"version": "7.7.0",
+"sha256": "c915d71b0f3feab040d4268dc21e429c75fd6705cdf1ad9517b04ca214e2e8d7"
+},
+{
+"file": "pypi/numpy.md",
+"registry": "pypi",
+"package": "numpy",
+"version": "2.5.5",
+"sha256": "36ad0ce9dc27d78bd9ac766d1b0fc7d5dcd3aaca0fc64191c6f455d35ee2f9a9"
+},
+{
+"file": "pypi/olefile.md",
+"registry": "pypi",
+"package": "olefile",
+"version": "0.47",
+"sha256": "b0383391dbe9e0d682b6f030ed150581162f211998c57963a61d91ff4c390f7a"
+},
+{
+"file": "pypi/omegaconf.md",
+"registry": "pypi",
+"package": "omegaconf",
+"version": "2.4.0",
+"sha256": "1568416562b52de559350a2504dcf945c56dc683e2dd21380b185aa9e698262f"
+},
+{
+"file": "pypi/openai.md",
+"registry": "pypi",
+"package": "openai",
+"version": "3.69.1",
+"sha256": "979a6f1e9807435d91dcdd3a0226de8b2576c964ebc91e44577866fdb30ecfdd"
+},
+{
+"file": "pypi/openapi-pydantic.md",
+"registry": "pypi",
+"package": "openapi-pydantic",
+"version": "0.6.0",
+"sha256": "a40c0ab47ae67f739a41e0812f6527ddc7aefd657e4a86d87f28f053b46267ba"
+},
+{
+"file": "pypi/opencv-python-headless.md",
+"registry": "pypi",
+"package": "opencv-python-headless",
+"version": "5.1.0.95",
+"sha256": "9702ef875a4a51685fee0c2b2d27a24ce7b60a05b4716b80210676ddff08b358"
+},
+{
+"file": "pypi/opencv-python.md",
+"registry": "pypi",
+"package": "opencv-python",
+"version": "5.1.0.95",
+"sha256": "9702ef875a4a51685fee0c2b2d27a24ce7b60a05b4716b80210676ddff08b358"
+},
+{
+"file": "pypi/opensearch-py.md",
+"registry": "pypi",
+"package": "opensearch-py",
+"version": "3.2.0",
+"sha256": "67d89e94ce8dd27f775356942f29329028f6d5548e8a47ad00a46ff5e0af06f6"
+},
+{
+"file": "pypi/ordered-set.md",
+"registry": "pypi",
+"package": "ordered-set",
+"version": "4.1.0",
+"sha256": "00e872b24819851e48eab4326a633ec441807a9fcbbe814dba280634f6c7f173"
+},
+{
+"file": "pypi/orderly-set.md",
+"registry": "pypi",
+"package": "orderly-set",
+"version": "5.5.0",
+"sha256": "0c7f49c3f7abdbfd6af72e4b66091888dd25775a0b7c738d829cc1a6ae1036f9"
+},
+{
+"file": "pypi/orjson.md",
+"registry": "pypi",
+"package": "orjson",
+"version": "3.13.0",
+"sha256": "17582dd725f574b33a0b01c109dc087d2be3d9d3bb9cda732c1ec3a1ea31ba36"
+},
+{
+"file": "pypi/ormsgpack.md",
+"registry": "pypi",
+"package": "ormsgpack",
+"version": "1.13.1",
+"sha256": "5ecf2fea4881f1c4ffc7e5151772e7a1b8256b464ef81a49f5e4301a1ccc19b7"
+},
+{
+"file": "pypi/pandas.md",
+"registry": "pypi",
+"package": "pandas",
+"version": "3.1.2",
+"sha256": "5c63b18d017b2200be7474166621177a311f461a9a5cf15813b865bacb4f2b9b"
+},
+{
+"file": "pypi/papermill.md",
+"registry": "pypi",
+"package": "papermill",
+"version": "2.7.0",
+"sha256": "2eee9aa7da7e9851c7dc7b36273a8cee5a2d3b6dc4d3c5699407d9bb1121621e"
+},
+{
+"file": "pypi/passlib.md",
+"registry": "pypi",
+"package": "passlib",
+"version": "1.9.6",
+"sha256": "1593b1605c1847d500e9798ffb24be42c2c33752410f48c5abe1e5d6ee78cdf9"
+},
+{
+"file": "pypi/pathable.md",
+"registry": "pypi",
+"package": "pathable",
+"version": "0.6.0",
+"sha256": "80df18bc70fe8373e90cadd65a9d625f2344e29551269c185fbf1e82ec5031b0"
+},
+{
+"file": "pypi/patsy.md",
+"registry": "pypi",
+"package": "patsy",
+"version": "1.0.3",
+"sha256": "a3955d30bf8d753ee15a9ca3d76363f4fbb182223fc76ee814ffc740b8a698df"
+},
+{
+"file": "pypi/pdfminer-six.md",
+"registry": "pypi",
+"package": "pdfminer.six",
+"version": "20260107",
+"sha256": "41f39343292d0f4365169d127246ab3d6003db174a1b7a0a362aae505b4689d4"
+},
+{
+"file": "pypi/pdfplumber.md",
+"registry": "pypi",
+"package": "pdfplumber",
+"version": "0.11.11",
+"sha256": "d46006d0be60bbc20f3ba1120f87c233ae4dedf1c813a02bc6a4d6f896d8a3b3"
+},
+{
+"file": "pypi/pg8000.md",
+"registry": "pypi",
+"package": "pg8000",
+"version": "1.31.8",
+"sha256": "b4899aaa6c2b2f19d4d9a3372bbff520801af18ddfbd07b99e9d455712941215"
+},
+{
+"file": "pypi/pgvector.md",
+"registry": "pypi",
+"package": "pgvector",
+"version": "0.5.1",
+"sha256": "60ec429cc0f365a5430f9f965d12d850cd0788781719d338441f73f88b29e2f4"
+},
+{
+"file": "pypi/phonenumbers.md",
+"registry": "pypi",
+"package": "phonenumbers",
+"version": "9.0.45",
+"sha256": "e2f43b917d1503222a056c2255444a3ee655a26c773175c87887c8e08525f9ce"
+},
+{
+"file": "pypi/pillow-heif.md",
+"registry": "pypi",
+"package": "pillow-heif",
+"version": "1.9.0",
+"sha256": "57e17903dd9756f5a7149b159c7e2c97903d98036ff9d64c204c53305447aa88"
+},
+{
+"file": "pypi/pillow.md",
+"registry": "pypi",
+"package": "pillow",
+"version": "13.0.0",
+"sha256": "cf0d3d4d79270c6cf3fc97c75b14a56f9f29edcd5eac9cb858a6251baa5d6250"
+},
+{
+"file": "pypi/pip-api.md",
+"registry": "pypi",
+"package": "pip-api",
+"version": "0.0.35",
+"sha256": "a5a290dc8d12aa985b7904fa360586f88e4b2a98297c5c5b1fc4227bfcabfc0d"
+},
+{
+"file": "pypi/pip-audit.md",
+"registry": "pypi",
+"package": "pip-audit",
+"version": "2.10.1",
+"sha256": "a29d354ffba4c212bd9de3d4f437ec4e03dbb4d7a7ecdac5a8de45fe89bead8a"
+},
+{
+"file": "pypi/platformdirs.md",
+"registry": "pypi",
+"package": "platformdirs",
+"version": "4.15.1",
+"sha256": "b80a7521076732442953e7961a1d153226c7550ab0e643e2b2627cc4ecb28976"
+},
+{
+"file": "pypi/playwright.md",
+"registry": "pypi",
+"package": "playwright",
+"version": "1.66.0",
+"sha256": "cdd248e6d60698c98529dab699aabb448d6c3da73fd381a48dcab62762b16444"
+},
+{
+"file": "pypi/plotly.md",
+"registry": "pypi",
+"package": "plotly",
+"version": "7.2.0",
+"sha256": "a8e38d3c57002a0a31164d078c4f1750cca7a0ca87e30a4676b158156dc19c87"
+},
+{
+"file": "pypi/poetry-core.md",
+"registry": "pypi",
+"package": "poetry-core",
+"version": "2.5.0",
+"sha256": "3d56d4dc76bef5995cb72fcb2cb3c7988c8cfad146d34cdbecf3d0d73ee12218"
+},
+{
+"file": "pypi/poetry.md",
+"registry": "pypi",
+"package": "poetry",
+"version": "2.5.3",
+"sha256": "aa0f442b0ce878d884cf21af1a253472b9b210e4370a513d0b39e7a40c543d80"
+},
+{
+"file": "pypi/polars.md",
+"registry": "pypi",
+"package": "polars",
+"version": "2.2.0",
+"sha256": "8bab4356a6dbd707e456dae150901f26c376bd38ce5094c8237b881173ac5007"
+},
+{
+"file": "pypi/portalocker.md",
+"registry": "pypi",
+"package": "portalocker",
+"version": "4.4.2",
+"sha256": "acb59ebc3a357b27f1c23dfa43348b3f77646cb44ebbb0af9b421cb962121a6a"
+},
+{
+"file": "pypi/postgrest.md",
+"registry": "pypi",
+"package": "postgrest",
+"version": "2.34.2",
+"sha256": "32682a0a2eceba251ac3468e074e4a172ea35ff5277e2d22d4f3bd1b36d3f51c"
+},
+{
+"file": "pypi/posthog.md",
+"registry": "pypi",
+"package": "posthog",
+"version": "8.17.7",
+"sha256": "844a1ea9d32dab901386b765fa882e55af5deb44829e33f945698aac7516eb25"
+},
+{
+"file": "pypi/preshed.md",
+"registry": "pypi",
+"package": "preshed",
+"version": "3.0.16",
+"sha256": "9fa46579252a00053119e30d65181b0756b5d1d26ab338336be3153999cde0c6"
+},
+{
+"file": "pypi/prettytable.md",
+"registry": "pypi",
+"package": "prettytable",
+"version": "3.19.0",
+"sha256": "8cf3d59fb2014a3a5d1ff002d9ed23f8382d246e4e8a6b550b9c6e0df87ca5fd"
+},
+{
+"file": "pypi/pure-eval.md",
+"registry": "pypi",
+"package": "pure-eval",
+"version": "0.2.4",
+"sha256": "f3b2a19e83e8ef3205776ec2282a1731dec5004d6c0096c2df6f2e7b1ebc4916"
+},
+{
+"file": "pypi/py-key-value-aio.md",
+"registry": "pypi",
+"package": "py-key-value-aio",
+"version": "0.5.0",
+"sha256": "ed3d377da91874edf577d9be108f45e2ad608ad8182274e9e7bf831a7eca82ad"
+},
+{
+"file": "pypi/py-partiql-parser.md",
+"registry": "pypi",
+"package": "py-partiql-parser",
+"version": "0.6.3",
+"sha256": "765dd62b855d5ea04e23492f2ab24abf446b418e9ea14731f59204d4cd9ef17e"
+},
+{
+"file": "pypi/py-serializable.md",
+"registry": "pypi",
+"package": "py-serializable",
+"version": "2.2.0",
+"sha256": "ca0ae651a840623344ce7077fe146709aedfed408e1726a2783bd65ab76449eb"
+},
+{
+"file": "pypi/pyarrow.md",
+"registry": "pypi",
+"package": "pyarrow",
+"version": "26.0.1",
+"sha256": "ba812bfaab5515e03b3aeb7c0dd0786b173bee81eb9af5df319941ae68820211"
+},
+{
+"file": "pypi/pyasn1-modules.md",
+"registry": "pypi",
+"package": "pyasn1-modules",
+"version": "0.4.2",
+"sha256": "b889a8011c2db2933379edc04059dd5a7762f7262f1855340be6d5b347adfc4d"
+},
+{
+"file": "pypi/pyasn1.md",
+"registry": "pypi",
+"package": "pyasn1",
+"version": "0.6.5",
+"sha256": "3eefc336dbe2ce930512d083f5988b96e80a62a3538ab9914949070b6a9769cf"
+},
+{
+"file": "pypi/pydantic-ai-slim.md",
+"registry": "pypi",
+"package": "pydantic-ai-slim",
+"version": "2.81.0",
+"sha256": "9f213318a13ce5dfe9492229f2fa74bdb73f2ae9cef3267d9393a224dacb77e1"
+},
+{
+"file": "pypi/pydantic-core.md",
+"registry": "pypi",
+"package": "pydantic_core",
+"version": "2.50.5",
+"sha256": "0306e55ff8693e96bd74db5512a1ebf4e1013ea9fe15c2e5cf9dbc7e6a2226a9"
+},
+{
+"file": "pypi/pydantic-extra-types.md",
+"registry": "pypi",
+"package": "pydantic-extra-types",
+"version": "2.11.1",
+"sha256": "574cc7075edd88accff5617972164c6e99fd8558c65f81cc5812e112f7906cd9"
+},
+{
+"file": "pypi/pydantic-graph.md",
+"registry": "pypi",
+"package": "pydantic-graph",
+"version": "2.81.0",
+"sha256": "6da9a83e787c8bad54052488db30c9f1362fa1fc0bd9dcebb39388b7972e5053"
+},
+{
+"file": "pypi/pydantic-settings.md",
+"registry": "pypi",
+"package": "pydantic-settings",
+"version": "2.16.4",
+"sha256": "a1b2df6ed6bac62a822394e5eb0de60c802a6c2382a3a882f2798f8447601d67"
+},
+{
+"file": "pypi/pydantic.md",
+"registry": "pypi",
+"package": "pydantic",
+"version": "2.14.4",
+"sha256": "15ac263aadf8f79f49dc1711ee2c6b8a20e091882a2732129a9ac416d7873c6d"
+},
+{
+"file": "pypi/pygithub.md",
+"registry": "pypi",
+"package": "PyGithub",
+"version": "2.11.0",
+"sha256": "5d9d37b7366efadb97257c79d6ac10ec0c8e7ce807bea74ffbe7ab6189ce844c"
+},
+{
+"file": "pypi/pyiceberg.md",
+"registry": "pypi",
+"package": "pyiceberg",
+"version": "0.12.0",
+"sha256": "cd4f637c0d2ae1e730c96341ba24470946d752aafa55563f85df5e469c94c3fe"
+},
+{
+"file": "pypi/pymdown-extensions.md",
+"registry": "pypi",
+"package": "pymdown-extensions",
+"version": "14.0",
+"sha256": "8ae7e022bb465c8b0a00510e417eb9f6dd0469d15d67c12ad91ef0677db32117"
+},
+{
+"file": "pypi/pymongo.md",
+"registry": "pypi",
+"package": "pymongo",
+"version": "4.20.3",
+"sha256": "e986421fcb49046cacfde8f0e5cf692c37851717c0225e38332fe6551d128542"
+},
+{
+"file": "pypi/pymupdf.md",
+"registry": "pypi",
+"package": "pymupdf",
+"version": "2.2",
+"sha256": "c6c9e7119fb60e53822a3f0e144a2cfafa9d9d6b847d4afb0591224c60b74f83"
+},
+{
+"file": "pypi/pymysql.md",
+"registry": "pypi",
+"package": "PyMySQL",
+"version": "1.2.4",
+"sha256": "41b354e5713811f897b4fa81838b56364b152292c92a3bda55b88159e47ce650"
+},
+{
+"file": "pypi/pyodbc.md",
+"registry": "pypi",
+"package": "pyodbc",
+"version": "5.5.0",
+"sha256": "5411aac11cf307b96c521b8b976ba3d997790ee61498913abc899b7c93faae8b"
+},
+{
+"file": "pypi/pypdf.md",
+"registry": "pypi",
+"package": "pypdf",
+"version": "7.4.0",
+"sha256": "4a8c38d25c90a25335892cfec57b451ceb26477a4b527fd3a85ee5eeb8918afe"
+},
+{
+"file": "pypi/pypdfium2.md",
+"registry": "pypi",
+"package": "pypdfium2",
+"version": "5.15.2",
+"sha256": "5ee00628f07e70f6bcdb5f8fd00b8b439e153ebc572c9734927a39515efc21e2"
+},
+{
+"file": "pypi/pyperclip.md",
+"registry": "pypi",
+"package": "pyperclip",
+"version": "1.11.0",
+"sha256": "078f33afc6f2c25226a7a5abc446925d4f26d23ff12fe6ac27951cd604335b38"
+},
+{
+"file": "pypi/pyproj.md",
+"registry": "pypi",
+"package": "pyproj",
+"version": "3.8.0",
+"sha256": "b18ed71f3c58d9e619e944ef938de23a5eb7ddab87482de03f8b91f863db5698"
+},
+{
+"file": "pypi/pyright.md",
+"registry": "pypi",
+"package": "pyright",
+"version": "1.1.414",
+"sha256": "f83718cbbf8240667459b30aa1cd23b3d03dc8fb1292028f22a439c0c0182e65"
+},
+{
+"file": "pypi/pysocks.md",
+"registry": "pypi",
+"package": "PySocks",
+"version": "1.7.1",
+"sha256": "834113af27a6a2243a3d24754bd163b80834ddabd65bb16a1805cc6cf8d8d443"
+},
+{
+"file": "pypi/pyspark.md",
+"registry": "pypi",
+"package": "pyspark",
+"version": "4.3.0",
+"sha256": "c67a0a7c2e9d2cb0c95a9b6f5fc608340ebc7f4f3999f4f1195198844c353818"
+},
+{
+"file": "pypi/pytest-json-ctrf.md",
+"registry": "pypi",
+"package": "pytest-json-ctrf",
+"version": "0.6.5",
+"sha256": "145d36fb74de0259c0ce246ab153f9280629604ee536f5fe4a3dfc83818653e9"
+},
+{
+"file": "pypi/pytest-split.md",
+"registry": "pypi",
+"package": "pytest-split",
+"version": "0.11.0",
+"sha256": "45e4b06d801e7daa1cd9c287108db91f14abf3fc365f92991a691317c160cba5"
+},
+{
+"file": "pypi/python-discovery.md",
+"registry": "pypi",
+"package": "python-discovery",
+"version": "1.9.14",
+"sha256": "0b11b7883ccf4151066da67faf12e48c0d066d6888fa1f00ec896123fed04343"
+},
+{
+"file": "pypi/python-dotenv.md",
+"registry": "pypi",
+"package": "python-dotenv",
+"version": "1.2.4",
+"sha256": "5abfa34b50e77df4ea886d43147c0a14aa5b13b8f092673d8a6ea46346bab9e8"
+},
+{
+"file": "pypi/python-engineio.md",
+"registry": "pypi",
+"package": "python-engineio",
+"version": "4.15.3",
+"sha256": "5eeac3b87d84171c5b52874a7d48f66ade32362b0a56529dd356bcfbc2aba3ee"
+},
+{
+"file": "pypi/python-json-logger.md",
+"registry": "pypi",
+"package": "python-json-logger",
+"version": "4.2.0",
+"sha256": "dbd8aa2692b465224f2f84866d5bea875e6365b8ceddae0d060f636fce725a85"
+},
+{
+"file": "pypi/python-magic.md",
+"registry": "pypi",
+"package": "python-magic",
+"version": "0.4.27",
+"sha256": "d59c0f8114809bc7f795fe66ac9106e4613447c6381574f6f81c3ee9027b290c"
+},
+{
+"file": "pypi/python-multipart.md",
+"registry": "pypi",
+"package": "python-multipart",
+"version": "0.0.34",
+"sha256": "e0c84905577bf263d6c8a1b0bf70fc2eff5ef61ed85b7536e2a6370d6f6fe0aa"
+},
+{
+"file": "pypi/python-slugify.md",
+"registry": "pypi",
+"package": "python-slugify",
+"version": "9.2.1",
+"sha256": "87bc7df01bf79e3e3ad9fb131f4a6aafe908c182be9233a9cb65bea6c548760d"
+},
+{
+"file": "pypi/python-socketio.md",
+"registry": "pypi",
+"package": "python-socketio",
+"version": "5.20.0",
+"sha256": "e4a8d6307a76ab13874b25afb97560dbf85d00a99d0603c3405648c80ea01a56"
+},
+{
+"file": "pypi/pytokens.md",
+"registry": "pypi",
+"package": "pytokens",
+"version": "0.4.1",
+"sha256": "cdf758bc751de7aae4cd44cad815ba8a9630198edca8deec26ee29936d4ccbf7"
+},
+{
+"file": "pypi/pyzmq.md",
+"registry": "pypi",
+"package": "pyzmq",
+"version": "27.3.0",
+"sha256": "c79322b5eba0b427ef6dfafdfac148258a37724b90ba860233822a8310a4f428"
+},
+{
+"file": "pypi/questionary.md",
+"registry": "pypi",
+"package": "questionary",
+"version": "2.1.1",
+"sha256": "5b1e73c286d9099b0b865c29df2fcf1e7d504853f9b3a7841ddac5b07c01b813"
+},
+{
+"file": "pypi/rapidfuzz.md",
+"registry": "pypi",
+"package": "RapidFuzz",
+"version": "3.14.7",
+"sha256": "b40c3883449cb82c6a75bae5f3eab0f555db4e5cfe9dcdbc73f42f5119a84c00"
+},
+{
+"file": "pypi/realtime.md",
+"registry": "pypi",
+"package": "realtime",
+"version": "2.34.2",
+"sha256": "2f88a785eb14462c42c06859a4814b039bffa7f19a35b393a3b9a3620b55f008"
+},
+{
+"file": "pypi/redis.md",
+"registry": "pypi",
+"package": "redis",
+"version": "8.2.1",
+"sha256": "5432235d69ec117dd0c7488247e3462a98188a3b0830a442fb70ce79ad35ffab"
+},
+{
+"file": "pypi/requests-aws4auth.md",
+"registry": "pypi",
+"package": "requests-aws4auth",
+"version": "1.4.0",
+"sha256": "8823e63a05c2b3f63bfd42c2912c649d1aa68245ba3f2ff4bbeb44ee48c46087"
+},
+{
+"file": "pypi/requests.md",
+"registry": "pypi",
+"package": "requests",
+"version": "2.34.2",
+"sha256": "2a9268c9be5f4dc9abe9105740be7c5234babc3dd2b25eb11ca376c538a0c67b"
+},
+{
+"file": "pypi/requirements-parser.md",
+"registry": "pypi",
+"package": "requirements-parser",
+"version": "0.13.1",
+"sha256": "ed377458a71438e71c5378deb95f32d58ff08572b51785f2ce5d94defd527428"
+},
+{
+"file": "pypi/respx.md",
+"registry": "pypi",
+"package": "respx",
+"version": "0.23.1",
+"sha256": "4eb95f3976d6cf5caaa29f5c28f6819ae45862ae0685cc38a85f2ac612b4298d"
+},
+{
+"file": "pypi/retrying.md",
+"registry": "pypi",
+"package": "retrying",
+"version": "1.4.2",
+"sha256": "c97b0620a631ce0a30677bbf3cf9b97526fed98abb4c1e38fddaf0808116b8be"
+},
+{
+"file": "pypi/rfc3987-syntax.md",
+"registry": "pypi",
+"package": "rfc3987-syntax",
+"version": "1.1.0",
+"sha256": "4526a48294100b6b32ad61af602909bd24dd1ad24ba9b67f710aa6796e33c435"
+},
+{
+"file": "pypi/rich-rst.md",
+"registry": "pypi",
+"package": "rich-rst",
+"version": "2.2.0",
+"sha256": "93c7b7fd03afd5c85380f3322faef5cb6eabd59439f0f2c0e22f3dcea7c0f33d"
+},
+{
+"file": "pypi/rich-toolkit.md",
+"registry": "pypi",
+"package": "rich-toolkit",
+"version": "0.20.6",
+"sha256": "2b040effa708a15539009cf1fd0bd5d5c6868c89af6719776ef683136937db5e"
+},
+{
+"file": "pypi/rich.md",
+"registry": "pypi",
+"package": "rich",
+"version": "15.0.0",
+"sha256": "d723d269624f25f6f2b2d1f5e619ca681d663d4e867d3c3fd95f6205e6c09db7"
+},
+{
+"file": "pypi/rignore.md",
+"registry": "pypi",
+"package": "rignore",
+"version": "0.8.1",
+"sha256": "8f88eaba57f01fb4e6b41e7f5bbf6f008adb43104932659930d27532b2fdbfbf"
+},
+{
+"file": "pypi/rsa.md",
+"registry": "pypi",
+"package": "rsa",
+"version": "4.9.1",
+"sha256": "d430b9fcf473b7027d649ad2b7694424d2c8578b59123fad94134cfea49b4c43"
+},
+{
+"file": "pypi/ruamel-yaml-clib.md",
+"registry": "pypi",
+"package": "ruamel.yaml.clib",
+"version": "0.2.15",
+"sha256": "ad38da1b80c21e69a09f926912a6bbac03947a996e7f15959b65f313a0ffc87e"
+},
+{
+"file": "pypi/ruamel-yaml.md",
+"registry": "pypi",
+"package": "ruamel.yaml",
+"version": "0.19.1",
+"sha256": "387507188e03a79d63573e25fa3e3e9a3e40b1b2c99028f1edfc01f3fd84e082"
+},
+{
+"file": "pypi/ruff.md",
+"registry": "pypi",
+"package": "ruff",
+"version": "0.17.7",
+"sha256": "b5bd6e1ffafdc4bd6cd7be61201aa040bf09a13ab4564ca48eec8c63fede0449"
+},
+{
+"file": "pypi/safetensors.md",
+"registry": "pypi",
+"package": "safetensors",
+"version": "0.8.0",
+"sha256": "c1614c96d966c7e2d54025b51a9e8241308321f91e0fea8ef59a2f06e061953f"
+},
+{
+"file": "pypi/scikit-image.md",
+"registry": "pypi",
+"package": "scikit-image",
+"version": "0.26.0",
+"sha256": "14a7432321405990581714c1de07167fcf9f7e6f60808fff354e2fe0e8f27c2f"
+},
+{
+"file": "pypi/scramp.md",
+"registry": "pypi",
+"package": "scramp",
+"version": "1.5.0",
+"sha256": "57da634b32a1236788767a90c5cedc84cca2d296f4bbd341377ec7039d92f996"
+},
+{
+"file": "pypi/seaborn.md",
+"registry": "pypi",
+"package": "seaborn",
+"version": "0.13.2",
+"sha256": "d160f28fbd5937ccb2ac965253eb5ed20878df9592922b03a00614bd15542306"
+},
+{
+"file": "pypi/semgrep.md",
+"registry": "pypi",
+"package": "semgrep",
+"version": "1.189.0",
+"sha256": "4751611e81df6ea2e9ba234f5c20f154239c652f68bee70779dc9f8f35f90f8f"
+},
+{
+"file": "pypi/sentencepiece.md",
+"registry": "pypi",
+"package": "sentencepiece",
+"version": "0.2.3",
+"sha256": "2a2efa4d052424328e831842008da9586b9fdaa7a1014b5c988aed5e763bfcf5"
+},
+{
+"file": "pypi/sentry-sdk.md",
+"registry": "pypi",
+"package": "sentry-sdk",
+"version": "3.1.0",
+"sha256": "e2fc36118e686cc8a8e55799c6e5793784fcf4c9e1fcb4caea37c43ce359e6cb"
+},
+{
+"file": "pypi/setuptools-scm.md",
+"registry": "pypi",
+"package": "setuptools-scm",
+"version": "10.3.4",
+"sha256": "6294429b8cef2fe62b4f03b6b5890b29483bf158f4f96774bff61b1a2216f7b1"
+},
+{
+"file": "pypi/shortuuid.md",
+"registry": "pypi",
+"package": "shortuuid",
+"version": "1.0.13",
+"sha256": "9450c65400d254c8e2206323a96592f360461dc32d599d326afbab495da32d3c"
+},
+{
+"file": "pypi/slack-sdk.md",
+"registry": "pypi",
+"package": "slack-sdk",
+"version": "3.52.0",
+"sha256": "b9fa294870a712c5cef8822c74ae3ae40f80d82075be4f2dd97af8e32fd6df75"
+},
+{
+"file": "pypi/slowapi.md",
+"registry": "pypi",
+"package": "slowapi",
+"version": "0.1.10",
+"sha256": "4d9678cc657de65b484438bf2c5adf2a5b2324761e9decd423d1f7733fcc4a80"
+},
+{
+"file": "pypi/smart-open.md",
+"registry": "pypi",
+"package": "smart-open",
+"version": "10.0.5",
+"sha256": "029c00999b1450a2ba5c0a4e2900cd49a7aac1be39966090450ac818111d9dd2"
+},
+{
+"file": "pypi/smmap.md",
+"registry": "pypi",
+"package": "smmap",
+"version": "5.0.3",
+"sha256": "ae4d6b0bf81c57a82c9fd4caaf8c10241003aa6a5b44b2696dafc38b264b5324"
+},
+{
+"file": "pypi/snowflake-connector-python.md",
+"registry": "pypi",
+"package": "snowflake-connector-python",
+"version": "5.4.0",
+"sha256": "4bfe18f6647495e10df83c27c673ae2f797eeb36e45819d37a2fd8d7e554245a"
+},
+{
+"file": "pypi/socksio.md",
+"registry": "pypi",
+"package": "socksio",
+"version": "1.0.0",
+"sha256": "0c55930b465211b38ab8e35cfd28e7959b1728051e9dfae571c358b1188d37ea"
+},
+{
+"file": "pypi/soupsieve.md",
+"registry": "pypi",
+"package": "soupsieve",
+"version": "4.1.5",
+"sha256": "05aa77256b23c247998865b74435f597b526f9ad5fbc4afe60cff4a021d2b603"
+},
+{
+"file": "pypi/spacy-legacy.md",
+"registry": "pypi",
+"package": "spacy-legacy",
+"version": "3.0.12",
+"sha256": "5b1984d2b4b7772a665b4eb1911e4c479ddd337be7a13c8665ddcdc485d9ab03"
+},
+{
+"file": "pypi/spacy-loggers.md",
+"registry": "pypi",
+"package": "spacy-loggers",
+"version": "1.0.5",
+"sha256": "3ce00a056fca512ccdcd419eaea51629bbad2df492fac865a57b0cfc61fa1a9d"
+},
+{
+"file": "pypi/spacy.md",
+"registry": "pypi",
+"package": "spacy",
+"version": "3.8.21",
+"sha256": "f7a66a3473456b6d28520c9aa8baafa57ac4404994808118f1a6ae8e9440c9ce"
+},
+{
+"file": "pypi/sqlglot.md",
+"registry": "pypi",
+"package": "sqlglot",
+"version": "30.40.0",
+"sha256": "6ab6177d92f3d274f3da93db3565c9e3e2710cd49551b1714fb02c64594b820b"
+},
+{
+"file": "pypi/sqlmodel.md",
+"registry": "pypi",
+"package": "sqlmodel",
+"version": "0.0.50",
+"sha256": "f156e14426681b40de867d3990c5ef0651c3d50073b0f0a3a8bb0a53ace39843"
+},
+{
+"file": "pypi/sqlparse.md",
+"registry": "pypi",
+"package": "sqlparse",
+"version": "0.6.1",
+"sha256": "e169831e1a54997871efbd0bacff62b12376154af2cfd6d1e360b129b92d9a2f"
+},
+{
+"file": "pypi/srsly.md",
+"registry": "pypi",
+"package": "srsly",
+"version": "3.0.1",
+"sha256": "da55c16b3394a77cc3cd15eb8a8cc0d096a161a77ec4f63218ae0ea5861aebfc"
+},
+{
+"file": "pypi/sse-starlette.md",
+"registry": "pypi",
+"package": "sse-starlette",
+"version": "4.0.0",
+"sha256": "5567ce381fe3632b4368145bc9693efdf102d4648f79d0ee5e7eafa18a01a81b"
+},
+{
+"file": "pypi/stack-data.md",
+"registry": "pypi",
+"package": "stack-data",
+"version": "0.6.3",
+"sha256": "fd604cb10f3218654d1ce1e0fb9a23cd96613ec05689f5b6c78f1eb5fa3d28fa"
+},
+{
+"file": "pypi/starlette.md",
+"registry": "pypi",
+"package": "starlette",
+"version": "1.10.0",
+"sha256": "bf7687197270d8e30bd47c2ccdb526a29316052b8672f1adfdd05409cdaf4baf"
+},
+{
+"file": "pypi/statsmodels.md",
+"registry": "pypi",
+"package": "statsmodels",
+"version": "0.15.0",
+"sha256": "d430fa04083d240c9f0e75aa90bc73c13cb1a874f4c7b4ce29bddbb6366c4a42"
+},
+{
+"file": "pypi/storage3.md",
+"registry": "pypi",
+"package": "storage3",
+"version": "2.34.2",
+"sha256": "a1be5a6c4f6a1e13e6248a8e55070306dc7892e678b91cfa2b2996601c8c5724"
+},
+{
+"file": "pypi/strands-agents.md",
+"registry": "pypi",
+"package": "strands-agents",
+"version": "1.69.0",
+"sha256": "3490b71d66baf08dc22d9b3daef2d491cbd3500181d1784709c982b8045a7737"
+},
+{
+"file": "pypi/strenum.md",
+"registry": "pypi",
+"package": "StrEnum",
+"version": "0.5.0",
+"sha256": "c64a12b48e42a2eac2ccd939d7c3e8f2fa027eec515205b8e2024e4f4c2b2651"
+},
+{
+"file": "pypi/strictyaml.md",
+"registry": "pypi",
+"package": "strictyaml",
+"version": "1.7.3",
+"sha256": "d0765c48ec8e6bfd6c6d027965040e296b921355765203d5b18fb5b364658172"
+},
+{
+"file": "pypi/stripe.md",
+"registry": "pypi",
+"package": "stripe",
+"version": "17.1.0",
+"sha256": "7b81162747662ed0df25e515c9b4552510777bc42fafbbce8b58daede5d7c782"
+},
+{
+"file": "pypi/structlog.md",
+"registry": "pypi",
+"package": "structlog",
+"version": "26.1.0",
+"sha256": "4682e38c4dd359a25235268de9f8d9fc1e88df35c0e9fff3dc73ce055436f549"
+},
+{
+"file": "pypi/supabase-auth.md",
+"registry": "pypi",
+"package": "supabase_auth",
+"version": "2.34.2",
+"sha256": "953de2860ef08e01af4efdf9b199bb59500e4fc8e0a7430a7ddd48f1e7064124"
+},
+{
+"file": "pypi/supabase-functions.md",
+"registry": "pypi",
+"package": "supabase_functions",
+"version": "2.34.2",
+"sha256": "5327dc9174cfe4a883029b62cb8d3062e18cf877503c4950108eb892516d42a2"
+},
+{
+"file": "pypi/supabase.md",
+"registry": "pypi",
+"package": "supabase",
+"version": "2.34.2",
+"sha256": "26985a09300b8324992fea6f2f2c7b961637e499ed717cda34b7377f6d1bb1c8"
+},
+{
+"file": "pypi/sympy.md",
+"registry": "pypi",
+"package": "sympy",
+"version": "1.14.0",
+"sha256": "33e250353de2b409c9d451cd9c404e1d951c664b979c843dbbe7a6e668de37e6"
+},
+{
+"file": "pypi/synchronicity.md",
+"registry": "pypi",
+"package": "synchronicity",
+"version": "0.12.7",
+"sha256": "48c7e7a571c7ca5069299fdb78125e88ecd20a7b07afa4bc1b548352dd9f24e3"
+},
+{
+"file": "pypi/tabulate.md",
+"registry": "pypi",
+"package": "tabulate",
+"version": "0.10.0",
+"sha256": "9c3fdcc4dbab0c40e2f611d90bf4fbd4742f6f1a46c951193f7e4bec5d03bf18"
+},
+{
+"file": "pypi/temporalio.md",
+"registry": "pypi",
+"package": "temporalio",
+"version": "1.38.0",
+"sha256": "15a4df33c0b7a2753b5c1f8aaf7cdfc9b275e0c5b21d164bcca99f05dce65965"
+},
+{
+"file": "pypi/termcolor.md",
+"registry": "pypi",
+"package": "termcolor",
+"version": "3.4.0",
+"sha256": "70413bc61452cb0ae590735d15c4fb35efba8cdba31d20fc75854ac3d5dcfb75"
+},
+{
+"file": "pypi/terminado.md",
+"registry": "pypi",
+"package": "terminado",
+"version": "0.19.0",
+"sha256": "fe95f6347953ad96a340d06c5c30e82ac1854073f66e6da89edcb516499e27c1"
+},
+{
+"file": "pypi/testcontainers.md",
+"registry": "pypi",
+"package": "testcontainers",
+"version": "4.15.0",
+"sha256": "70d488d0d3e0c68448b63f6626e4a0192508b3b368e71e146252cdef91d1aa58"
+},
+{
+"file": "pypi/textual.md",
+"registry": "pypi",
+"package": "textual",
+"version": "8.2.8",
+"sha256": "b5891145f0e3436b37dd5e5a19758bcb2eec5429889cd752e5a2db208d225af8"
+},
+{
+"file": "pypi/thinc.md",
+"registry": "pypi",
+"package": "thinc",
+"version": "10.0.0",
+"sha256": "e71aeeb7f3cb270f66cf4555bcc35f7069b9f8b51631c9afbdfd3cd5a43bc127"
+},
+{
+"file": "pypi/threadpoolctl.md",
+"registry": "pypi",
+"package": "threadpoolctl",
+"version": "3.8.0",
+"sha256": "65d5a3396310157de1ad4c9250905c8711cea5c484cbe629f7a9f7206683bbc9"
+},
+{
+"file": "pypi/thrift.md",
+"registry": "pypi",
+"package": "thrift",
+"version": "0.25.0",
+"sha256": "aabb457f78181734bf08e1da52f08fa6008cda8747647d8d540e0853016f7253"
+},
+{
+"file": "pypi/tiktoken.md",
+"registry": "pypi",
+"package": "tiktoken",
+"version": "0.14.0",
+"sha256": "3e6cf1c4d6df2d4b9fc3d9a09d8e68a3734f4dd4d0a11341abd3a7c62256bc2a"
+},
+{
+"file": "pypi/tldextract.md",
+"registry": "pypi",
+"package": "tldextract",
+"version": "5.4.0",
+"sha256": "a29b0b2388e50b52320aece1a0ad0193ffe67e6a8cde127b2706caddd9da9fb4"
+},
+{
+"file": "pypi/tokenizers.md",
+"registry": "pypi",
+"package": "tokenizers",
+"version": "1.0.0",
+"sha256": "28ca58ec3e6ef22ba725e5c28b372e8f3bb167ad305c3ca59abb270e056b5bfb"
+},
+{
+"file": "pypi/tomli-w.md",
+"registry": "pypi",
+"package": "tomli-w",
+"version": "1.2.0",
+"sha256": "284a3e84d91ebb8aeb28469df1c99727c18f68e02dc13f7bcd477765d7e2ee2b"
+},
+{
+"file": "pypi/tomli.md",
+"registry": "pypi",
+"package": "tomli",
+"version": "2.5.0",
+"sha256": "2e0d61304aa9e88b53c99fee8721f7f32105bebf29dad64c590bbed8cfe3ece8"
+},
+{
+"file": "pypi/tomlkit.md",
+"registry": "pypi",
+"package": "tomlkit",
+"version": "0.15.3",
+"sha256": "e2b3f6391198c73177f9ef654b8f005deb7d1b75cc9bb1651f8974af0700fe54"
+},
+{
+"file": "pypi/torch.md",
+"registry": "pypi",
+"package": "torch",
+"version": "2.15.0",
+"sha256": "d1e725149a0967939c5bb0f8c1aa80a8e98865a3576a03fe5ba399036cf01e7e"
+},
+{
+"file": "pypi/traitlets.md",
+"registry": "pypi",
+"package": "traitlets",
+"version": "5.16.1",
+"sha256": "cc0551336f03b6d8096cca85343e2dd60040a08b1562a2916ee93d8080acf0e4"
+},
+{
+"file": "pypi/transformers.md",
+"registry": "pypi",
+"package": "transformers",
+"version": "5.27.1",
+"sha256": "79d656bac5a82cca071d525fa18e807ecd0f1211e4c9fca539eda18848999e81"
+},
+{
+"file": "pypi/tree-sitter.md",
+"registry": "pypi",
+"package": "tree-sitter",
+"version": "0.27.0",
+"sha256": "d64e3a472f61e72e44b631ff343399c6d918c723641b606c41b718687b54a317"
+},
+{
+"file": "pypi/trio-websocket.md",
+"registry": "pypi",
+"package": "trio-websocket",
+"version": "0.12.2",
+"sha256": "284c8c3ea64c5289540a5c0607d398953ee895805cd39a76b7505dd0fc4fcde8"
+},
+{
+"file": "pypi/trove-classifiers.md",
+"registry": "pypi",
+"package": "trove-classifiers",
+"version": "2026.9.21.13",
+"sha256": "49091e6d415f1573eec9c26c872a02cb2b9628370f6bbf54900314f34888da83"
+},
+{
+"file": "pypi/truststore.md",
+"registry": "pypi",
+"package": "truststore",
+"version": "0.10.5",
+"sha256": "f9f8b5d89e4fc4541c61a3d75093e257d3e46bb61d9a26e1918f5e4babda2057"
+},
+{
+"file": "pypi/twilio.md",
+"registry": "pypi",
+"package": "twilio",
+"version": "9.14.1",
+"sha256": "8f5f13d402a22db4d4a223c122421659e4fe91683f4e350e3474b55d4865fa96"
+},
+{
+"file": "pypi/ty.md",
+"registry": "pypi",
+"package": "ty",
+"version": "1.4.0",
+"sha256": "80664f15bd167d64bdb635fd176adf48c8b5c9bfcc406456d332eaa7f65afcfb"
+},
+{
+"file": "pypi/typedload.md",
+"registry": "pypi",
+"package": "typedload",
+"version": "2.41",
+"sha256": "66368fdf740819287e4ec5cd5a1fa7560ade7d6e5a42bca261c78e7a0f6963a6"
+},
+{
+"file": "pypi/typer.md",
+"registry": "pypi",
+"package": "typer",
+"version": "0.29.3",
+"sha256": "cdecf17dbc4c36e82581a6365a39a9ab3d62abdd24b93d094cff987623414dbf"
+},
+{
+"file": "pypi/types-awscrt.md",
+"registry": "pypi",
+"package": "types-awscrt",
+"version": "0.37.0",
+"sha256": "e12cf9d5e4bcc8f1d8fa656b3c8687592961fec6308f5a54c0a6c8056ef7f8b3"
+},
+{
+"file": "pypi/types-protobuf.md",
+"registry": "pypi",
+"package": "types-protobuf",
+"version": "7.35.1.20261122",
+"sha256": "08368f0ba0214882967e3296a087459d31ca78a573239aef3e82e15f2d523444"
+},
+{
+"file": "pypi/types-python-dateutil.md",
+"registry": "pypi",
+"package": "types-python-dateutil",
+"version": "2.9.0.20261122",
+"sha256": "e4314c00604edb12369bd4e8e9552390e205a47f0ac70a20b6764df25b0850f0"
+},
+{
+"file": "pypi/types-pytz.md",
+"registry": "pypi",
+"package": "types-pytz",
+"version": "2026.6.0.20261206",
+"sha256": "56e7488b02e26325cf39efa0a4fe6e479ee962bec8263d8f72be79640c81a017"
+},
+{
+"file": "pypi/types-pyyaml.md",
+"registry": "pypi",
+"package": "types-PyYAML",
+"version": "6.0.12.20261206",
+"sha256": "0a60b06fba902d1eb00056ba015f7f49e5fd16377336e71acaf7893f5d3df80e"
+},
+{
+"file": "pypi/types-requests.md",
+"registry": "pypi",
+"package": "types-requests",
+"version": "2.33.0.20261030",
+"sha256": "58ee7a60c4c9bcd85f5ce408058cc2f727cf8f5e596574bb41cb0b44a2b63afe"
+},
+{
+"file": "pypi/types-s3transfer.md",
+"registry": "pypi",
+"package": "types-s3transfer",
+"version": "0.19.3",
+"sha256": "6382abfb6ed6fc18cb253d07ecbcf082b63975d6ae97ad11cdb8585f35b9cf60"
+},
+{
+"file": "pypi/types-toml.md",
+"registry": "pypi",
+"package": "types-toml",
+"version": "0.10.8.20260518",
+"sha256": "c1a075722d516681495f3ebf055ede58c6ece8f712f41bbf347216c722018742"
+},
+{
+"file": "pypi/typing-extensions.md",
+"registry": "pypi",
+"package": "typing-extensions",
+"version": "4.16.0",
+"sha256": "1efdbacd38f74b14a1b23508b9b63eac01084c2de19b16b91d0e8a0516963567"
+},
+{
+"file": "pypi/typing-inspection.md",
+"registry": "pypi",
+"package": "typing-inspection",
+"version": "0.4.5",
+"sha256": "37b6123e02819a13623e1b63470ea9e81fdb71c9ebb285a48fb916a327898f7c"
+},
+{
+"file": "pypi/uc-micro-py.md",
+"registry": "pypi",
+"package": "uc-micro-py",
+"version": "2.0.0",
+"sha256": "609855dc5d4a5b33d6c91318e9efe92798edd2a723693ca99f5189901571252c"
+},
+{
+"file": "pypi/ujson.md",
+"registry": "pypi",
+"package": "ujson",
+"version": "6.1.0",
+"sha256": "111f83b144a46c4a473ed65418ab0f1a61db7ad64a752e0cd85a513735ec86b0"
+},
+{
+"file": "pypi/uncalled-for.md",
+"registry": "pypi",
+"package": "uncalled-for",
+"version": "0.7.0",
+"sha256": "6efb4e5b3efc8c55fc44ef6cbc2a13f92570d8616c1c751ead67267fc2f43f35"
+},
+{
+"file": "pypi/unidiff.md",
+"registry": "pypi",
+"package": "unidiff",
+"version": "1.0.1",
+"sha256": "5f6d036b3e394525cc8dfcb37d3a9d86de5b1f316bc27460c2e77952fb4035b1"
+},
+{
+"file": "pypi/uri-template.md",
+"registry": "pypi",
+"package": "uri-template",
+"version": "1.3.0",
+"sha256": "9b4ad66e7a1ba2a6fddff2c280d67435ed426c922117627fa5f01f5c7664ccdc"
+},
+{
+"file": "pypi/urllib3.md",
+"registry": "pypi",
+"package": "urllib3",
+"version": "2.8.1",
+"sha256": "666549e0bf594a3b28efbc01177bcd2776a44c9b2be15d6a4ddb4f4245d2300b"
+},
+{
+"file": "pypi/uuid-utils.md",
+"registry": "pypi",
+"package": "uuid-utils",
+"version": "1.3.0",
+"sha256": "5058cdfa8a43a5d5a78cf5d3037b84ffc122ce11644f76a57e43c72f7aaacd93"
+},
+{
+"file": "pypi/uv.md",
+"registry": "pypi",
+"package": "uv",
+"version": "0.13.15",
+"sha256": "8253b9c393f01947751a1261f2f13e598b8749fd573f7fda7c959ce582465185"
+},
+{
+"file": "pypi/uvicorn.md",
+"registry": "pypi",
+"package": "uvicorn",
+"version": "0.58.0",
+"sha256": "62b0a712b39afd41c6d4be2015c6ccbc3ea6fbd6929888f48146a1df8fdd7087"
+},
+{
+"file": "pypi/validators.md",
+"registry": "pypi",
+"package": "validators",
+"version": "0.36.0",
+"sha256": "216d2cfb588144f4da46d3838b569008136004077dd128bda22639b174abe833"
+},
+{
+"file": "pypi/virtualenv.md",
+"registry": "pypi",
+"package": "virtualenv",
+"version": "21.18.1",
+"sha256": "95bef53e6d4d52d51618eca3b112d7b8592e81b0421708ce8d6af882c40a0354"
+},
+{
+"file": "pypi/wasabi.md",
+"registry": "pypi",
+"package": "wasabi",
+"version": "1.1.3",
+"sha256": "d99b16beaef0acad0869a6a4fde724e6ce35c2948840c7048b1b9695ba73445a"
+},
+{
+"file": "pypi/watchfiles.md",
+"registry": "pypi",
+"package": "watchfiles",
+"version": "1.3.0",
+"sha256": "1f6c24f00018e1500feb7b1aa474ce458b0e04bca1fd6b27760a307eecb2d124"
+},
+{
+"file": "pypi/wcmatch.md",
+"registry": "pypi",
+"package": "wcmatch",
+"version": "13.0.1",
+"sha256": "4bafc355c94b9bd93ac48619ce65a544f2e81523ef6c28cc09aa72138f417425"
+},
+{
+"file": "pypi/weasel.md",
+"registry": "pypi",
+"package": "weasel",
+"version": "1.1.0",
+"sha256": "93b4618ab6e860ab03e2372ed60d05645c2e65d1451f5db893548e49975cfe4c"
+},
+{
+"file": "pypi/websocket-client.md",
+"registry": "pypi",
+"package": "websocket-client",
+"version": "1.9.2",
+"sha256": "0026871b51cc25e31fdc7cf11422dc8a6876e1d24abd101132127628b90ceef3"
+},
+{
+"file": "pypi/werkzeug.md",
+"registry": "pypi",
+"package": "Werkzeug",
+"version": "3.1.9",
+"sha256": "95f104d6e5fe6d356e2750a9ce60381b591a03952800ed2690b472f38c043a96"
+},
+{
+"file": "pypi/xmltodict.md",
+"registry": "pypi",
+"package": "xmltodict",
+"version": "1.1.1",
+"sha256": "30de77c933f1eedb9d0a71569685de3d3e21de3d65cba2054afb3c4252aac22f"
+},
+{
+"file": "pypi/zeep.md",
+"registry": "pypi",
+"package": "zeep",
+"version": "5.0.0",
+"sha256": "29d8eb26c4e76f4710fa22db204c09001a8d48d3807e84ffea939b524c821fd4"
+}
+]
