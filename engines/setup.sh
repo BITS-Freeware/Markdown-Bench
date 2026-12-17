@@ -58,7 +58,9 @@ step "C: cmark, cmark-gfm, md4c (-O3 -flto)"
 sh c/build.sh "$DL"
 
 step "Go: goldmark"
-(cd go && go build -o gobench .)
+# No version-control stamp: the binary must not vary with this repository's
+# state, and a checkout owned by another user must still build.
+(cd go && go build -buildvcs=false -o gobench .)
 
 step "JavaScript: marked, markdown-it, micromark, commonmark.js"
 (cd js && npm ci)
