@@ -1,0 +1,26 @@
+# The same harness with pulldown-cmark's opt-in `simd` feature, as the
+# engine `pulldown-cmark-simd`.
+[package]
+name = "rsbench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html", "simd"] }
+comrak = { version = "1.4", default-features = false }
+markdown = "1.0"
+zmark-core = { path = "../zmark-src/current/crates/zmark-core" }
+zmark-ext = { path = "../zmark-src/current/crates/zmark-ext" }
+
+[features]
+default = ["session"]
+session = []
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+debug = 1
+
+[[bin]]
+name = "rsbench"
+path = "../rust/src/main.rs"

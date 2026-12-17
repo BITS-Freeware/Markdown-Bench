@@ -1,0 +1,2494 @@
+{
+ "about": "Every third-party file the battery fetches that no package manager pins: each from its own project's repository at a full commit, or from that project's release, with a SHA-256. tools/fetch_sources.py reads this file.",
+ "repositories": [
+  {
+   "name": "cmark",
+   "repository": "https://github.com/commonmark/cmark",
+   "commit": "eec0eeba6d31189fd828314576494566d539b1e3",
+   "release": "0.31.2",
+   "license": "BSD-2-Clause",
+   "files": [
+    {
+     "path": "src/blocks.c",
+     "sha256": "49cf77005874a516a30b5ab7ef22334e737c7e21cbe7e1b543451587afd0633a"
+    },
+    {
+     "path": "src/buffer.c",
+     "sha256": "81b022cb387d68b9a5f520a01137c0ba9a66156e1f4c9819523e15e0853f21a3"
+    },
+    {
+     "path": "src/buffer.h",
+     "sha256": "c77966c4c44ea8c8a408a06427334880de23015705ac41b7a40814c61f3933f0"
+    },
+    {
+     "path": "src/case_fold.inc",
+     "sha256": "bb9d244eb07065876c5f1d3d97f8c1afd6d02470e195c8274c6348f9ea968c4b"
+    },
+    {
+     "path": "src/chunk.h",
+     "sha256": "0e1cddb27e76357efbe7b6df4e5d9b413f03895067ea3f56bb3e48ffba44af29"
+    },
+    {
+     "path": "src/cmark.c",
+     "sha256": "339c5a4d83eece335d54e2a4d7096394c8206392638e9fae681fac6766f989e0"
+    },
+    {
+     "path": "src/cmark.h",
+     "sha256": "9fb5823207fa7dfd66953dd5c3b82e73ef47df697f706abe0c482ef255f9581f"
+    },
+    {
+     "path": "src/cmark_ctype.c",
+     "sha256": "5421684fd63be733541ec328db01867f1392256fb01da1a05d5e54fdeaa364ce"
+    },
+    {
+     "path": "src/cmark_ctype.h",
+     "sha256": "334a90d4be425c9a4c0974a395ba46b5160ebcd861524661aa063e24cdab0d92"
+    },
+    {
+     "path": "src/commonmark.c",
+     "sha256": "049856b36318ff502e29749fac2b002b64d14f1e382949e6fa666f831005365d"
+    },
+    {
+     "path": "src/entities.inc",
+     "sha256": "88361c6d559915b3f3ecd77bb5d7e20cf37612fc831ba576c85ed24188a0b283"
+    },
+    {
+     "path": "src/houdini.h",
+     "sha256": "ef34157c1a4dd25b066ee6812bb31cdda1d985123050d0c91819ab8cf5134e8c"
+    },
+    {
+     "path": "src/houdini_href_e.c",
+     "sha256": "1004092b1c6a890540ee1bc8724fb46316fddaea409be7ffa8d2e4f4977e9b22"
+    },
+    {
+     "path": "src/houdini_html_e.c",
+     "sha256": "82979941823f6d2ba63af4ebc91ece8de31c6e640452318a7f762ac72e22e982"
+    },
+    {
+     "path": "src/houdini_html_u.c",
+     "sha256": "184a3c3e7885335a1cb484ef370b17f6170574bc1fffc84a5a9fca92b49fa486"
+    },
+    {
+     "path": "src/html.c",
+     "sha256": "5ea4867fc61ae562fe5ff1b8e91971d5c7dd671a1c9e25b0b1200212f3f3a0a1"
+    },
+    {
+     "path": "src/inlines.c",
+     "sha256": "2383a329fdf676f92514491c9ba80a7ebc8fe02ee95e87a6b76d7283b6eddb1c"
+    },
+    {
+     "path": "src/inlines.h",
+     "sha256": "fbb506271dcee4d56d3aa421360654f36fc75d27f067c87221e035bb42f80d28"
+    },
+    {
+     "path": "src/iterator.c",
+     "sha256": "b3a34276cad34252dcb478ed4c7da80c54074221b3538cb111f07c635def05bf"
+    },
+    {
+     "path": "src/iterator.h",
+     "sha256": "0a65f9dbb93e4eaa04471c0f1f70e9106504946d4553c8dfdec2204b15b2ab9a"
+    },
+    {
+     "path": "src/latex.c",
+     "sha256": "d6f8cd2d6f43c4cadf0af5001aadaa8a53acb389fcb26b7cb684681a6c1c7c73"
+    },
+    {
+     "path": "src/main.c",
+     "sha256": "314b83b2934287a196462fdc615e6520191a989162fb0dee7274c0a339efb082"
+    },
+    {
+     "path": "src/man.c",
+     "sha256": "305d82b49ecbcf8db1024c0cd5df0824eef635f2eab018193d75f148c9c2324a"
+    },
+    {
+     "path": "src/node.c",
+     "sha256": "1b36e14afb62082b64021477dc3a8142bc7c29b9e77ff53d9854d6c73fc11db2"
+    },
+    {
+     "path": "src/node.h",
+     "sha256": "420f19cc8779d976fb7b4478a38281f3db437df0434c3c20a02e7e6463fb6afb"
+    },
+    {
+     "path": "src/parser.h",
+     "sha256": "dfc96cce951a4818b0705b79b83fee5af2511bb0a1f63c3eb3a0583ec84ce588"
+    },
+    {
+     "path": "src/references.c",
+     "sha256": "2d65cf8881053291e6013dbacbb3d81fff57033e4ee97205f054e4c9741d77ee"
+    },
+    {
+     "path": "src/references.h",
+     "sha256": "7188bcb721ea62aa17acacf5df5c9d4a5d5d93378ad6fbb87b8d254b7e6e4518"
+    },
+    {
+     "path": "src/render.c",
+     "sha256": "cae440bf3cf09d76c1f328a26c3a91d2f868f79c90c186d5e925ff4164c31981"
+    },
+    {
+     "path": "src/render.h",
+     "sha256": "e96848bfffa44f29d34927f015aecf3c8774ba5cc8b41259c9fe9d1235464342"
+    },
+    {
+     "path": "src/scanners.c",
+     "sha256": "58b280ab162c59242e80ec920d08635544c9205fe9370a54a2dc3f5f83afc37a"
+    },
+    {
+     "path": "src/scanners.h",
+     "sha256": "4f7bc9b93b147714c0eab66fce534a8355ff9d396aa4b4dd30adc6ac2ee24556"
+    },
+    {
+     "path": "src/utf8.c",
+     "sha256": "882f8364abef18c18834d79d8693c3152bb65962d49bf988c50718971775d775"
+    },
+    {
+     "path": "src/utf8.h",
+     "sha256": "52733725b5aaa1b2f0bb83ce8e08d7d9aef2d8e95909445e962c257a833e1461"
+    },
+    {
+     "path": "src/xml.c",
+     "sha256": "07b11a2e3fef338ecee65aa94836567128ba2a049ef341e554625e5418c4f906"
+    },
+    {
+     "path": "COPYING",
+     "sha256": "c22e885f33b821bddb24cf007145e5540655b6c0f403e49e6c76a93c28e6d9a9"
+    },
+    {
+     "path": "CMakeLists.txt",
+     "sha256": "dd4538def0bdb41e0dc4581786b2b1a5cfb4dbfc65cc789322c457a1fa34d60f"
+    }
+   ]
+  },
+  {
+   "name": "cmark-gfm",
+   "repository": "https://github.com/github/cmark-gfm",
+   "commit": "587a12bb54d95ac37241377e6ddc93ea0e45439b",
+   "release": "0.29.0.gfm.13",
+   "license": "BSD-2-Clause",
+   "files": [
+    {
+     "path": "src/arena.c",
+     "sha256": "cd815bc59d20838782f0aaf5c8ca09b220fac85200fd38441861f2a7b3332896"
+    },
+    {
+     "path": "src/blocks.c",
+     "sha256": "464266209ed2c94b42ba6c9c4d2768f0f7bda3d668f4e5fa86bcf47b18b7f0ff"
+    },
+    {
+     "path": "src/buffer.c",
+     "sha256": "3f458b3947a6595c06963e52489e0e0fc8b43e1edb316a192a42df3fd986b2d5"
+    },
+    {
+     "path": "src/buffer.h",
+     "sha256": "8341c1780679b29b20127af8a52de5b97886660d8bc7cf2ad7c21edff7ceb123"
+    },
+    {
+     "path": "src/case_fold_switch.inc",
+     "sha256": "37726f404907e68a2c044c78f7c1559e46fbaf91f691989985264ddc58251579"
+    },
+    {
+     "path": "src/chunk.h",
+     "sha256": "33ee10c88d18a91e943cb7b418e51bf661ae371dd74d8f51cefc802620df1164"
+    },
+    {
+     "path": "src/cmark-gfm-extension_api.h",
+     "sha256": "58f47cef48d08915d51ed37990b60e7fe96af33c5d726e8654cc3770a5f62476"
+    },
+    {
+     "path": "src/cmark-gfm.h",
+     "sha256": "6502e5b58a822af20e2540819fb2c05cfcd8446c1c837881892da57f29d3cd88"
+    },
+    {
+     "path": "src/cmark.c",
+     "sha256": "d9fd116cf77890dab19f7f29f1d261865454cf4e51d57ec2d21f7592b211bfde"
+    },
+    {
+     "path": "src/cmark_ctype.c",
+     "sha256": "556d662fa2f1513630bc1d76023e1e17bb8c185eab1b6936c14e59af0c3c3148"
+    },
+    {
+     "path": "src/cmark_ctype.h",
+     "sha256": "fd4966af7e19a5fe826e4c1376e1b9b0269a86b88912696299cecc8f1957bde3"
+    },
+    {
+     "path": "src/commonmark.c",
+     "sha256": "4bc0ad862b16bb5e4c07537f63172847a5962a8008a3a31582766373f5058e2f"
+    },
+    {
+     "path": "src/entities.inc",
+     "sha256": "3932dfa630067813f47be6ae0072e1645c1183bde41140b51443f50857c88909"
+    },
+    {
+     "path": "src/footnotes.c",
+     "sha256": "da853b3ca7f27bbabadb48596457243489dbeb1782a385795733ab8066dd181b"
+    },
+    {
+     "path": "src/footnotes.h",
+     "sha256": "cd3137246058d58b3325969f96472b8e3c39ae2de93e0b07fddfb22bad952401"
+    },
+    {
+     "path": "src/houdini.h",
+     "sha256": "1de38a17d59e2df294ea949b0ac5982a016f582b507aaf1cad1278b8c27704e9"
+    },
+    {
+     "path": "src/houdini_href_e.c",
+     "sha256": "812efd5dfa898335f43b09fd101d00574d9af0476146961ee82f8c8195c1e8a4"
+    },
+    {
+     "path": "src/houdini_html_e.c",
+     "sha256": "14c268cbd8707d2ec01eec726780886cb27d85caf6fff79455e687c6d774c1c7"
+    },
+    {
+     "path": "src/houdini_html_u.c",
+     "sha256": "5738d88a576c807c99905405833057411329ce61fa784f4db3a55d5fb5f3ac7b"
+    },
+    {
+     "path": "src/html.c",
+     "sha256": "e2f61240a135e34d595cde1fae9063bbc3ff033720eb52d3acb77fde3cddeb29"
+    },
+    {
+     "path": "src/html.h",
+     "sha256": "16f4f3d19a9ef411ae14664b49d5c02b48e696f2baaf5aa8740357e90c98166e"
+    },
+    {
+     "path": "src/inlines.c",
+     "sha256": "89b0c0fb10bba478b0bf71910f1c1a417d60bd8ac2b09134f76a84862a81805e"
+    },
+    {
+     "path": "src/inlines.h",
+     "sha256": "856a7827a3f7b11360dd861b740c407d1b09a596a0370b1254d8f46b0da80b6b"
+    },
+    {
+     "path": "src/iterator.c",
+     "sha256": "6b40d13a66a432d26685bc6677881a1e3e23510a82a0b247f7d0f6fa91c347ca"
+    },
+    {
+     "path": "src/iterator.h",
+     "sha256": "a4add6ee1194027aaea64d9545b00118faa308b78471d5eab3c9b566a919f1fe"
+    },
+    {
+     "path": "src/latex.c",
+     "sha256": "5a38c56f2b6ec46a7eeb9a3d6edb8346cf4556299923eca800f7b1a90b589e37"
+    },
+    {
+     "path": "src/linked_list.c",
+     "sha256": "2303117852800795764a04c24726388405aa5794c26e1cd3ccbabf6c6f805789"
+    },
+    {
+     "path": "src/main.c",
+     "sha256": "c3089e32d0d19833704058b11ef3fd3ca769daa9d50b0a781c762614fcd3fb4a"
+    },
+    {
+     "path": "src/man.c",
+     "sha256": "5d0113404b8114cea4d0ada01effd987976f60499d34b7ef2df06a274118b30d"
+    },
+    {
+     "path": "src/map.c",
+     "sha256": "8d7909cab6a7e893223d20aae69d90a9b7891fbeaea8dcf57e4f0dca08f6a213"
+    },
+    {
+     "path": "src/map.h",
+     "sha256": "5dbbada38f11efd95bf1da887b87a1e067eaf4e1bcd8df6e7f6fd1642fe46010"
+    },
+    {
+     "path": "src/node.c",
+     "sha256": "3b17902d88e3d12f0d70855a7cabed836d74bd7df065e6a696f4a3d01b308490"
+    },
+    {
+     "path": "src/node.h",
+     "sha256": "bb27530fbacf902176f25ad13df63f888bd4f249991583c489fe508a74ac0753"
+    },
+    {
+     "path": "src/parser.h",
+     "sha256": "ebb7107c3a256ba4859f8aefdbaad73c53e592cce7f3f09f5ddfef6739253832"
+    },
+    {
+     "path": "src/plaintext.c",
+     "sha256": "b021366747e23ccaa94cbddda3f942b0d110457377bd50385442c6d8ed3b88ff"
+    },
+    {
+     "path": "src/plugin.c",
+     "sha256": "daeeefcb721709b5ae87cd0ef0158a1aa82c963e07b4a316d986f05e0b6a6ee9"
+    },
+    {
+     "path": "src/plugin.h",
+     "sha256": "394a8bb69b298dd8f8bfecc74fbfce226e148a680228a702d978430b12fb003d"
+    },
+    {
+     "path": "src/references.c",
+     "sha256": "a83acb7dde757a3203a6a3cc501fcbddb4aee05a77c24de7a3dc9f3d5d5647d3"
+    },
+    {
+     "path": "src/references.h",
+     "sha256": "772904488c706bf672c4f671737dd7d2315c67be2213ccbf6bde93dd47aa1930"
+    },
+    {
+     "path": "src/registry.c",
+     "sha256": "d17cb2734ddf21825fdc110e5042ce8ac1498d32e1f670619356ba227b6070cf"
+    },
+    {
+     "path": "src/registry.h",
+     "sha256": "ec94a72c7e6244cfe1d220d1a6dfe658eee1d8e65bfafc09baefd45ef69f3b35"
+    },
+    {
+     "path": "src/render.c",
+     "sha256": "b9a177edb5973e1af9b2975e6b899995eb581da62162c45b776809b10a0f3dcd"
+    },
+    {
+     "path": "src/render.h",
+     "sha256": "158ae470be43040c20b2268143b59a5406354b3894fd9c666b399683d00e39e0"
+    },
+    {
+     "path": "src/scanners.c",
+     "sha256": "7e0d16ca84acf11219bc3a4a5ad4bfd9891ae319ffec60552c67d2f6ecbc3cac"
+    },
+    {
+     "path": "src/scanners.h",
+     "sha256": "c0cc707d1c3c0daaa78f79fa0ed47c625b25f6e6e9004f09be6d8979472bd630"
+    },
+    {
+     "path": "src/syntax_extension.c",
+     "sha256": "551cc3710ff2796afc32bf9e4878cc5ff61e12ed8e62464c9530915585962275"
+    },
+    {
+     "path": "src/syntax_extension.h",
+     "sha256": "f8520fd19b5cddcef0984eb8323bf7b4635fefb632fe5f405674d8c9ab4e379c"
+    },
+    {
+     "path": "src/utf8.c",
+     "sha256": "8565221e756c1e8dbb545725911704564937956b06b8ff00ec473cd32413a6f3"
+    },
+    {
+     "path": "src/utf8.h",
+     "sha256": "34aa29b8756685437dd330ba8cbea4df97cce70bac9254bdbde093361dacc291"
+    },
+    {
+     "path": "src/xml.c",
+     "sha256": "141241bf7f80b2f675fdbca6ab5ed40c2531e4b1a3d40b425109c86d25bc12a9"
+    },
+    {
+     "path": "extensions/autolink.c",
+     "sha256": "ce87706761fbdd21ad4019f070731f9e2e19538c66933a3a6266466074f327e8"
+    },
+    {
+     "path": "extensions/autolink.h",
+     "sha256": "32b32d557c19d18c30b8fa01a5b8475f910a3fae48ef78fbde4e089c48f1e216"
+    },
+    {
+     "path": "extensions/cmark-gfm-core-extensions.h",
+     "sha256": "0430e1348124d7f84576ec626ef8d49d38f5b41bd1ea7708dca5967b5e49cfae"
+    },
+    {
+     "path": "extensions/core-extensions.c",
+     "sha256": "281a5514746d541eea3a26c6ce55d35c9594d62661396a458b4385be698436a2"
+    },
+    {
+     "path": "extensions/ext_scanners.c",
+     "sha256": "449e5bff8031b213ae43b353900b5b3f11f0123a36379ef634f7ed5fe05b4b6a"
+    },
+    {
+     "path": "extensions/ext_scanners.h",
+     "sha256": "a7fa1df781d227e84a0f41db22a8c544037611241dad82fed2c6e1e16acf7780"
+    },
+    {
+     "path": "extensions/strikethrough.c",
+     "sha256": "47ce340067b63eb062b2b6b40212f86e7734627b0affb82902a935125e88927e"
+    },
+    {
+     "path": "extensions/strikethrough.h",
+     "sha256": "76957f0e97d1e51227b05a48efaa879a349c7123b74510a2741d832435096644"
+    },
+    {
+     "path": "extensions/table.c",
+     "sha256": "2f021e64aed145578322c767475399138e76b94ec07599696a5a15ee14133ed1"
+    },
+    {
+     "path": "extensions/table.h",
+     "sha256": "e054b8c846fcedff9b02981caa518c01ac93c09237267eb57f6959fecaf1fced"
+    },
+    {
+     "path": "extensions/tagfilter.c",
+     "sha256": "9657363955756efc83539a5a852d37545853c2893bbcb7d70d31a4f31b4e27d0"
+    },
+    {
+     "path": "extensions/tagfilter.h",
+     "sha256": "bf5a55e109c9fa98be9499adf95992ba5281ded4a3dcc34633b2a45446530f19"
+    },
+    {
+     "path": "extensions/tasklist.c",
+     "sha256": "9869288ae527b81849b631051d79ca73931d25dc1ef43e53268f9c6e54c04c29"
+    },
+    {
+     "path": "extensions/tasklist.h",
+     "sha256": "a789f46d72bfd702a6bcbfdf2377ccd335256c020843c21e21706acea86a0560"
+    },
+    {
+     "path": "COPYING",
+     "sha256": "c22e885f33b821bddb24cf007145e5540655b6c0f403e49e6c76a93c28e6d9a9"
+    },
+    {
+     "path": "CMakeLists.txt",
+     "sha256": "c3644b46ae6fe3658633763251701858a47d37bf650b1b58eb4f0f85be0385aa"
+    }
+   ]
+  },
+  {
+   "name": "md4c",
+   "repository": "https://github.com/mity/md4c",
+   "commit": "7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4",
+   "release": "0.6.0",
+   "license": "MIT",
+   "files": [
+    {
+     "path": "src/md4c.c",
+     "sha256": "b9102e0ddfdfd494fdda903f79c554ffaab7e87b4eeb85b4c113057dee3e0728"
+    },
+    {
+     "path": "src/md4c.h",
+     "sha256": "d0c14762f1eac3cd9d1c08c3a287b61d93ee2382e5a22ee48f5a6f3ad2c2349d"
+    },
+    {
+     "path": "src/md4c-html.c",
+     "sha256": "bf6f4f856e7352526c08b22916d1a840054b027a28f2b2a89482f50bf23e55b0"
+    },
+    {
+     "path": "src/md4c-html.h",
+     "sha256": "6a045ecec5d8cf17a771654a31af06641df195d7ea8486a140a121b6c6e0191f"
+    },
+    {
+     "path": "src/entity.c",
+     "sha256": "7ea50d695d9210958e01b12b3e4d1db78d783d03d95b040fd7d2d9cfe1f1d39c"
+    },
+    {
+     "path": "src/entity.h",
+     "sha256": "99a8952be6629e4114947cb61a901bf4f73b10d84d1ac5e17ad8299dfbad708e"
+    },
+    {
+     "path": "LICENSE.md",
+     "sha256": "e547c9a66c120b19f9838a1f7c2f51137f5c71ba27b70c3611b673f2cdb4e02e"
+    }
+   ]
+  },
+  {
+   "name": "commonmark-spec",
+   "repository": "https://github.com/commonmark/commonmark-spec",
+   "commit": "9103e341a973013013bb1a80e13567007c5cef6f",
+   "release": "0.31.2",
+   "license": "CC-BY-SA-4.0",
+   "files": [
+    {
+     "path": "spec.txt",
+     "sha256": "257c41ad946f7a1414a499aca402a1aa8fdac3678532266611348c1cf54f4b80",
+     "to": "inputs/spec/commonmark-0.31.2.txt"
+    }
+   ]
+  },
+  {
+   "name": "cmark-tests",
+   "repository": "https://github.com/commonmark/cmark",
+   "commit": "ee05faf6cd95f6c949e2c0d17c73041dea7214fe",
+   "license": "BSD-2-Clause",
+   "files": [
+    {
+     "path": "test/regression.txt",
+     "sha256": "c4e69ed0a38c786d01bb4bb1b605ed382d4bee037305b7ae9e3e21f10d20e527",
+     "to": "inputs/spec/cmark-regression.txt"
+    }
+   ]
+  },
+  {
+   "name": "cmark-gfm-tests",
+   "repository": "https://github.com/github/cmark-gfm",
+   "commit": "27d942c8b0a62d192f616e5bf3578f4b6a89e180",
+   "license": "BSD-2-Clause; the spec text is CC-BY-SA-4.0",
+   "files": [
+    {
+     "path": "test/spec.txt",
+     "sha256": "7d8e5814befec287ac116786d81ff14e0adc9b13295b4494649e995408fd871c",
+     "to": "inputs/spec/gfm-0.29.0.gfm.txt"
+    },
+    {
+     "path": "test/extensions.txt",
+     "sha256": "a2a45e98be9fca95f564f927265a0f63beea6cae5369d1cf4bde44caa51b2a3a",
+     "to": "inputs/spec/gfm-extensions.txt"
+    },
+    {
+     "path": "test/regression.txt",
+     "sha256": "0920d7e8134d5e4ec3693f3f52d904b42de45e23a66c29f54fe714dc54213fd9",
+     "to": "inputs/spec/cmark-gfm-regression.txt"
+    }
+   ]
+  },
+  {
+   "name": "commonmark.js-tests",
+   "repository": "https://github.com/commonmark/commonmark.js",
+   "commit": "49df475be81bfebef0223a24561cc188b02fa0ee",
+   "license": "BSD-2-Clause",
+   "files": [
+    {
+     "path": "test/regression.txt",
+     "sha256": "df02020b61267cf6b8a88c848965ee1a88819be54469363a187d3c638102c2fc",
+     "to": "inputs/spec/commonmarkjs-regression.txt"
+    }
+   ]
+  },
+  {
+   "name": "prose-en",
+   "repository": "https://github.com/rust-lang/book",
+   "commit": "1500248d8f230566e4ec9f27fcbb8fe9e2898ab1",
+   "license": "MIT OR Apache-2.0",
+   "files": [
+    {
+     "path": "src/ch00-00-introduction.md",
+     "sha256": "2eba711175d633b5c6bf2585bcb6382fef4eec2b39f18689a1a2b9134dd9d273",
+     "to": "inputs/prose/en/ch00-00-introduction.md"
+    },
+    {
+     "path": "src/ch01-00-getting-started.md",
+     "sha256": "152b24e7ca44a75c8b092d0c4eabce84ee82224978bf666ef627799e97f922db",
+     "to": "inputs/prose/en/ch01-00-getting-started.md"
+    },
+    {
+     "path": "src/ch01-01-installation.md",
+     "sha256": "5796f74894f69e71d937ef93be972815294c6047c65038981d4d155e89d890c4",
+     "to": "inputs/prose/en/ch01-01-installation.md"
+    },
+    {
+     "path": "src/ch01-02-hello-world.md",
+     "sha256": "645189892417cf5431fafb29c4e9b413db2c8cb07fb99e993efaf3c3e9d7a143",
+     "to": "inputs/prose/en/ch01-02-hello-world.md"
+    },
+    {
+     "path": "src/ch01-03-hello-cargo.md",
+     "sha256": "61369f359b84b646fc3773eb569a26bc18ba6edb4cf2be06a84472c7054c0e39",
+     "to": "inputs/prose/en/ch01-03-hello-cargo.md"
+    },
+    {
+     "path": "src/ch02-00-guessing-game-tutorial.md",
+     "sha256": "bf8769bd079c4b6ae75183f6e22a6b33ed82fdac17cdec52377edae56ab291f0",
+     "to": "inputs/prose/en/ch02-00-guessing-game-tutorial.md"
+    },
+    {
+     "path": "src/ch03-00-common-programming-concepts.md",
+     "sha256": "577cfc9c38aef8a921625806872f74d15d26e6457e3f7249665ea7afef29e014",
+     "to": "inputs/prose/en/ch03-00-common-programming-concepts.md"
+    },
+    {
+     "path": "src/ch03-01-variables-and-mutability.md",
+     "sha256": "f8e3bd09891f35846d61ec183508fcd4e88ef3450da1107cb6749eeddc815f60",
+     "to": "inputs/prose/en/ch03-01-variables-and-mutability.md"
+    },
+    {
+     "path": "src/ch03-02-data-types.md",
+     "sha256": "edd88c0a5be94e0b804d01121bab8d70f6732d75bfc988052d855e8b44920a90",
+     "to": "inputs/prose/en/ch03-02-data-types.md"
+    },
+    {
+     "path": "src/ch03-03-how-functions-work.md",
+     "sha256": "e7e7b8a143345a7deaf64163ea8a728526fe6d6af6e42f3a5191cd682ae0f268",
+     "to": "inputs/prose/en/ch03-03-how-functions-work.md"
+    },
+    {
+     "path": "src/ch03-04-comments.md",
+     "sha256": "82b0aac1db631041ec36dc64c6eb115c2a34e0deb062464ee0ed86203b044372",
+     "to": "inputs/prose/en/ch03-04-comments.md"
+    },
+    {
+     "path": "src/ch03-05-control-flow.md",
+     "sha256": "dcf589530b27653579874f189bf572600a3061712964f525a06844642a2defb6",
+     "to": "inputs/prose/en/ch03-05-control-flow.md"
+    },
+    {
+     "path": "src/ch04-00-understanding-ownership.md",
+     "sha256": "c928725db99b50317a78423e90e790868e7efa4ffb87c62062b71ad6f3b5e59f",
+     "to": "inputs/prose/en/ch04-00-understanding-ownership.md"
+    },
+    {
+     "path": "src/ch04-01-what-is-ownership.md",
+     "sha256": "873724c6862ad0cc447becf0e818eb39a324c5d4bfa26ef721286aae1941c0ba",
+     "to": "inputs/prose/en/ch04-01-what-is-ownership.md"
+    },
+    {
+     "path": "src/ch04-02-references-and-borrowing.md",
+     "sha256": "7d983eec6235630df6e85c7a5b4cfbdfc7c380c780f60774df65ba2fa1d05ca4",
+     "to": "inputs/prose/en/ch04-02-references-and-borrowing.md"
+    },
+    {
+     "path": "src/ch04-03-slices.md",
+     "sha256": "fb0ac90f3652f4096624bc008f2a5ade603ed1d7af078281cec7a88da66e82bb",
+     "to": "inputs/prose/en/ch04-03-slices.md"
+    },
+    {
+     "path": "src/ch05-00-structs.md",
+     "sha256": "f868f22d0149966b0d0b7191ce20318bf12981275cb0e393dbcd52caaab8b173",
+     "to": "inputs/prose/en/ch05-00-structs.md"
+    },
+    {
+     "path": "src/ch05-01-defining-structs.md",
+     "sha256": "344424e680093f9fd0291e895cd1002c5645a769d3b928de541d78148b93caa7",
+     "to": "inputs/prose/en/ch05-01-defining-structs.md"
+    },
+    {
+     "path": "src/ch05-02-example-structs.md",
+     "sha256": "bebb0dfbd5dd94bfcd19f9d2f6216fcac10a9b168eef6a07a1d753ae85512557",
+     "to": "inputs/prose/en/ch05-02-example-structs.md"
+    },
+    {
+     "path": "src/ch05-03-method-syntax.md",
+     "sha256": "7c99bde44d1cb2735239a441e1898be4cfd4b21ef6862978640491903624d06a",
+     "to": "inputs/prose/en/ch05-03-method-syntax.md"
+    },
+    {
+     "path": "src/ch06-00-enums.md",
+     "sha256": "efa473933293ae1d6cdca81c2efd61e9d2a602d43f4b8978b7bd145ec8e6c2c1",
+     "to": "inputs/prose/en/ch06-00-enums.md"
+    },
+    {
+     "path": "src/ch06-01-defining-an-enum.md",
+     "sha256": "d0958df229fd25f89f140896449ce69bbd6f40db8398a99e4a53635dba0438f2",
+     "to": "inputs/prose/en/ch06-01-defining-an-enum.md"
+    },
+    {
+     "path": "src/ch06-02-match.md",
+     "sha256": "db9a32dfa0c24d89d74362e0bbdb9e5793a6e61fe3aa487b67897b1cb3f90899",
+     "to": "inputs/prose/en/ch06-02-match.md"
+    },
+    {
+     "path": "src/ch06-03-if-let.md",
+     "sha256": "f6fcaea8b33c8a39aedc4209b7b8bb57a389ab8c64ff051a1793f0c0e025e1da",
+     "to": "inputs/prose/en/ch06-03-if-let.md"
+    },
+    {
+     "path": "src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
+     "sha256": "d5dcbe4f7799c942a95051d313df3b70383a1835cff1fb71510c027c4581a242",
+     "to": "inputs/prose/en/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md"
+    },
+    {
+     "path": "src/ch07-01-packages-and-crates.md",
+     "sha256": "7141297fcc8bd0d0cb4e850b9f853574ddbb15b48a8b56c615539979c8a9e27e",
+     "to": "inputs/prose/en/ch07-01-packages-and-crates.md"
+    },
+    {
+     "path": "src/ch07-02-defining-modules-to-control-scope-and-privacy.md",
+     "sha256": "9a47196bd42516d57eaa32a2813db3f89d404ef3a02f78fb465329acc9c95571",
+     "to": "inputs/prose/en/ch07-02-defining-modules-to-control-scope-and-privacy.md"
+    },
+    {
+     "path": "src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+     "sha256": "ed9bb2ccb89214a0a47050c4870105a36916c35e634ea68486e5cc669804286b",
+     "to": "inputs/prose/en/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+    },
+    {
+     "path": "src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+     "sha256": "0eb94c4c75fd6fc0cf8f4f13170b277888f72da4d1603a3f6094859e1de95a8f",
+     "to": "inputs/prose/en/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+    },
+    {
+     "path": "src/ch07-05-separating-modules-into-different-files.md",
+     "sha256": "f71fdf4512195e4c048c6b9c89e5575fea219332099660464e1b2a279f9d5782",
+     "to": "inputs/prose/en/ch07-05-separating-modules-into-different-files.md"
+    },
+    {
+     "path": "src/ch08-00-common-collections.md",
+     "sha256": "0226216f7782e55712c8c583b06280c38483c093b9b4ef501b1c95f09eb2514a",
+     "to": "inputs/prose/en/ch08-00-common-collections.md"
+    },
+    {
+     "path": "src/ch08-01-vectors.md",
+     "sha256": "8ded9a736f59d44aa6dc9c9121b503db8ef1d3e2eae8db5be83c04180e3d618f",
+     "to": "inputs/prose/en/ch08-01-vectors.md"
+    },
+    {
+     "path": "src/ch08-02-strings.md",
+     "sha256": "c69284d04088681b53c2fd05bc87219f122414aa639d9ea68f8e2d35c7b4b2c4",
+     "to": "inputs/prose/en/ch08-02-strings.md"
+    },
+    {
+     "path": "src/ch08-03-hash-maps.md",
+     "sha256": "2588825afb8c1fa18a4ab8b4b5ba6c49976fbda23e25d304ab916576c41b63d8",
+     "to": "inputs/prose/en/ch08-03-hash-maps.md"
+    },
+    {
+     "path": "src/ch09-00-error-handling.md",
+     "sha256": "8c5d97ecf63d50fcb053197176dc31544d19add7df3c60e61791b95659890733",
+     "to": "inputs/prose/en/ch09-00-error-handling.md"
+    },
+    {
+     "path": "src/ch09-01-unrecoverable-errors-with-panic.md",
+     "sha256": "edce46b44eee961106ca49be8b1ce306e400c767304e9005b8763c141a444d1d",
+     "to": "inputs/prose/en/ch09-01-unrecoverable-errors-with-panic.md"
+    },
+    {
+     "path": "src/ch09-02-recoverable-errors-with-result.md",
+     "sha256": "dab3e88d324cdde74cf96356c58a423747a5735ac6848d8d4592dc7c13637c62",
+     "to": "inputs/prose/en/ch09-02-recoverable-errors-with-result.md"
+    },
+    {
+     "path": "src/ch09-03-to-panic-or-not-to-panic.md",
+     "sha256": "a3f14104d56462a27c3d2b3a0cdb19eb7aaa4176ad1d80b82b0d6d667304d54e",
+     "to": "inputs/prose/en/ch09-03-to-panic-or-not-to-panic.md"
+    },
+    {
+     "path": "src/ch10-00-generics.md",
+     "sha256": "d020e896ebc0b986fcddcbab0511462ebb9e4ca4b6ebdb456b2993041f2614af",
+     "to": "inputs/prose/en/ch10-00-generics.md"
+    },
+    {
+     "path": "src/ch10-01-syntax.md",
+     "sha256": "c88e9d9404ce16c820b4f4f84af73f40b4eb4978020dc3a1cead90ba0ac2569a",
+     "to": "inputs/prose/en/ch10-01-syntax.md"
+    },
+    {
+     "path": "src/ch10-02-traits.md",
+     "sha256": "705ae11758c687175e47104a302a9b5f694d04d683bffc28dcc61ffe9a0dc80e",
+     "to": "inputs/prose/en/ch10-02-traits.md"
+    },
+    {
+     "path": "src/ch10-03-lifetime-syntax.md",
+     "sha256": "8660fe043e6ca70645f6734f357dc61224ecd4e3454ebde7b696f89d6a0d6e91",
+     "to": "inputs/prose/en/ch10-03-lifetime-syntax.md"
+    },
+    {
+     "path": "src/ch11-00-testing.md",
+     "sha256": "c65a2080c43a9f3d83a351779e059c6203b2c48285835c9fd277f7465fbd5192",
+     "to": "inputs/prose/en/ch11-00-testing.md"
+    },
+    {
+     "path": "src/ch11-01-writing-tests.md",
+     "sha256": "03cec10df505d25d37717447f906d392506c18f4af1ba7ef9cc32f05cfc15359",
+     "to": "inputs/prose/en/ch11-01-writing-tests.md"
+    },
+    {
+     "path": "src/ch11-02-running-tests.md",
+     "sha256": "4c2cbb5c746e0c91c91d40b178025135bf126175c957110f0fa4368613388960",
+     "to": "inputs/prose/en/ch11-02-running-tests.md"
+    },
+    {
+     "path": "src/ch11-03-test-organization.md",
+     "sha256": "b6131ddfce33ee37534fde3116a1bc7dd191747a645e2a0272faf7c18a9f8942",
+     "to": "inputs/prose/en/ch11-03-test-organization.md"
+    },
+    {
+     "path": "src/ch12-00-an-io-project.md",
+     "sha256": "0558d29b101abf718e8944d8ac3687282579dbdc1e3626c3eb2c18f9badf1495",
+     "to": "inputs/prose/en/ch12-00-an-io-project.md"
+    },
+    {
+     "path": "src/ch12-01-accepting-command-line-arguments.md",
+     "sha256": "79feeecffe1076f3555c8459e5bec4db9b257a0d7f471bb55fd7a2cfa3414dfc",
+     "to": "inputs/prose/en/ch12-01-accepting-command-line-arguments.md"
+    },
+    {
+     "path": "src/ch12-02-reading-a-file.md",
+     "sha256": "43a390d84480ff0f5ae94b422cc07a131b97784d6a0b9943f8401a235090b39c",
+     "to": "inputs/prose/en/ch12-02-reading-a-file.md"
+    },
+    {
+     "path": "src/ch12-03-improving-error-handling-and-modularity.md",
+     "sha256": "51b686ec16b974ffef5494fbaaaf84342322f080cfe28764df78f682f13c6a9f",
+     "to": "inputs/prose/en/ch12-03-improving-error-handling-and-modularity.md"
+    },
+    {
+     "path": "src/ch12-04-testing-the-librarys-functionality.md",
+     "sha256": "82cdffa0023c7c3a3a8a8f5658cf305e09f123c1e5b08713d1a19ebda80a3582",
+     "to": "inputs/prose/en/ch12-04-testing-the-librarys-functionality.md"
+    },
+    {
+     "path": "src/ch12-05-working-with-environment-variables.md",
+     "sha256": "83185725d64339fa71448b45152abf9cc2c5efb33db6aacda25de9d5b7b456b5",
+     "to": "inputs/prose/en/ch12-05-working-with-environment-variables.md"
+    },
+    {
+     "path": "src/ch12-06-writing-to-stderr-instead-of-stdout.md",
+     "sha256": "f61a0dce702794c35688c89b09a7b5db6b91769a3d65ce1b53d45d84b2202ffb",
+     "to": "inputs/prose/en/ch12-06-writing-to-stderr-instead-of-stdout.md"
+    },
+    {
+     "path": "src/ch13-00-functional-features.md",
+     "sha256": "13f319cc2e816545bbad17d38aa661748680f83ae67c2775fce05ee43ef541be",
+     "to": "inputs/prose/en/ch13-00-functional-features.md"
+    },
+    {
+     "path": "src/ch13-01-closures.md",
+     "sha256": "a20cbb0b6af2a985486d9ec88f5be83dac27fd45893983bfe600a08c5faf7b6e",
+     "to": "inputs/prose/en/ch13-01-closures.md"
+    },
+    {
+     "path": "src/ch13-02-iterators.md",
+     "sha256": "0c547a5ab78fc6692bb36c2cc183d2dd1ac140a979537acb49f59c6c509ac01e",
+     "to": "inputs/prose/en/ch13-02-iterators.md"
+    },
+    {
+     "path": "src/ch13-03-improving-our-io-project.md",
+     "sha256": "0ba736d1914be507b6ab06bdd64ede35dc4d5ce57836b09c87dd84c177681cc9",
+     "to": "inputs/prose/en/ch13-03-improving-our-io-project.md"
+    },
+    {
+     "path": "src/ch13-04-performance.md",
+     "sha256": "200b43a32e2bef5de723b6211bb0e6b6ca01461093ccb5c277bad1954bad0de0",
+     "to": "inputs/prose/en/ch13-04-performance.md"
+    },
+    {
+     "path": "src/ch14-00-more-about-cargo.md",
+     "sha256": "b65b3d97000dff979a58e111dcdab150284674c21b73d16a7d0745578be243fd",
+     "to": "inputs/prose/en/ch14-00-more-about-cargo.md"
+    },
+    {
+     "path": "src/ch14-01-release-profiles.md",
+     "sha256": "89c703f79284a38445f136feede175a251d0161b1c0efb3d49aa84344af04bf0",
+     "to": "inputs/prose/en/ch14-01-release-profiles.md"
+    },
+    {
+     "path": "src/ch14-02-publishing-to-crates-io.md",
+     "sha256": "dc30b41f9c5d8c5ae3ff2e13d193a7466709483e90ca8d4939b663e39c450a79",
+     "to": "inputs/prose/en/ch14-02-publishing-to-crates-io.md"
+    },
+    {
+     "path": "src/ch14-03-cargo-workspaces.md",
+     "sha256": "309df855d8cc7aeb6481ec604b2043992db9de371f4b0fb34fd52412cce72fcd",
+     "to": "inputs/prose/en/ch14-03-cargo-workspaces.md"
+    },
+    {
+     "path": "src/ch14-04-installing-binaries.md",
+     "sha256": "5e9d6e61baa315b97a51080bd2dd96acd69690c280e6cb9bc13b4e6b6af82b15",
+     "to": "inputs/prose/en/ch14-04-installing-binaries.md"
+    },
+    {
+     "path": "src/ch14-05-extending-cargo.md",
+     "sha256": "1a18d238852672a56de0b521226c4a6ef21946f0a3d6bec7f0ffb11794a4232e",
+     "to": "inputs/prose/en/ch14-05-extending-cargo.md"
+    },
+    {
+     "path": "src/ch15-00-smart-pointers.md",
+     "sha256": "adf324198a3eb791ba5828cee69a201f3f2e6f8493280bfb5c897e8b50fca0f1",
+     "to": "inputs/prose/en/ch15-00-smart-pointers.md"
+    },
+    {
+     "path": "src/ch15-01-box.md",
+     "sha256": "67822be0c96dcae16057dadf4cb17d685586a8165f42134871c3e0590b5adf09",
+     "to": "inputs/prose/en/ch15-01-box.md"
+    },
+    {
+     "path": "src/ch15-02-deref.md",
+     "sha256": "36001d087e5aeabe658ce2689fe7c286c774fc74045841d62f6cf01108d0980e",
+     "to": "inputs/prose/en/ch15-02-deref.md"
+    },
+    {
+     "path": "src/ch15-03-drop.md",
+     "sha256": "b7be9004339b812131797124d5afc0658b35197e21de39d39ba7af814ad7488c",
+     "to": "inputs/prose/en/ch15-03-drop.md"
+    },
+    {
+     "path": "src/ch15-04-rc.md",
+     "sha256": "3ef419d9f6d39ad665238bd0ead40f7ad65485e8762a8f8f64dd13d7152e5868",
+     "to": "inputs/prose/en/ch15-04-rc.md"
+    },
+    {
+     "path": "src/ch15-05-interior-mutability.md",
+     "sha256": "44b89630fd7ba91ef3916854e849623118219d900adb94ad1e13a870a3dba8ed",
+     "to": "inputs/prose/en/ch15-05-interior-mutability.md"
+    },
+    {
+     "path": "src/ch15-06-reference-cycles.md",
+     "sha256": "63e59efb318ea3cf88df11b3f87528bd221abfd25174f8a0388a445c41018e71",
+     "to": "inputs/prose/en/ch15-06-reference-cycles.md"
+    },
+    {
+     "path": "src/ch16-00-concurrency.md",
+     "sha256": "0101c582d4410d0136c4ef46195c3fa382438dc1a667cbe5d754605e2aa89fb2",
+     "to": "inputs/prose/en/ch16-00-concurrency.md"
+    },
+    {
+     "path": "src/ch16-01-threads.md",
+     "sha256": "84d2e46991bce433f8d50c29479e36fd0c7f62e735758c8a096ab4e1ebe58fe7",
+     "to": "inputs/prose/en/ch16-01-threads.md"
+    },
+    {
+     "path": "src/ch16-02-message-passing.md",
+     "sha256": "883ed745d87151fa820cd337420a24f59cf8391d4ce87d2ee22af3bd278e05d1",
+     "to": "inputs/prose/en/ch16-02-message-passing.md"
+    },
+    {
+     "path": "src/ch16-03-shared-state.md",
+     "sha256": "9aa8adf23ccf6ceaf7586b9aac35c30769bd13ebfbb8950a185d9b136104f10b",
+     "to": "inputs/prose/en/ch16-03-shared-state.md"
+    },
+    {
+     "path": "src/ch16-04-extensible-concurrency-sync-and-send.md",
+     "sha256": "0f8675202aba9f931af209bb9a4cce659af4686719ba54e9c9904ac6fd8264f4",
+     "to": "inputs/prose/en/ch16-04-extensible-concurrency-sync-and-send.md"
+    },
+    {
+     "path": "src/ch17-00-async-await.md",
+     "sha256": "f9cd7f4b2e03b4be88231c9dd2d6d0e10a4b770dc4f3033cf3e33a6e6a69550e",
+     "to": "inputs/prose/en/ch17-00-async-await.md"
+    },
+    {
+     "path": "src/ch17-01-futures-and-syntax.md",
+     "sha256": "dff0af8b0374b505748ded80c3f7656742a8d3a219a6e276ce69478e82f06633",
+     "to": "inputs/prose/en/ch17-01-futures-and-syntax.md"
+    },
+    {
+     "path": "src/ch17-02-concurrency-with-async.md",
+     "sha256": "c839d2eb1a7051a3719a948f4aa972577bd6e3def82e08c6d903931dcb29cad5",
+     "to": "inputs/prose/en/ch17-02-concurrency-with-async.md"
+    },
+    {
+     "path": "src/ch17-03-more-futures.md",
+     "sha256": "f9ab52571b5926c51076018f6b0657f75e6b14d40afac769bf79f883ec12ec4d",
+     "to": "inputs/prose/en/ch17-03-more-futures.md"
+    },
+    {
+     "path": "src/ch17-04-streams.md",
+     "sha256": "b494f9019a1e9a79992db4c056377995227764d2822bb8cd0f86d51ce4a08655",
+     "to": "inputs/prose/en/ch17-04-streams.md"
+    },
+    {
+     "path": "src/ch17-05-traits-for-async.md",
+     "sha256": "be42c58afa827ff8212031e08903faa4a1730116331d86b72d3d73b2ebe80ec8",
+     "to": "inputs/prose/en/ch17-05-traits-for-async.md"
+    },
+    {
+     "path": "src/ch17-06-futures-tasks-threads.md",
+     "sha256": "1d6018f020d01dc2f9d460765e995e587025029ef66c41a64b98dd61926b74cd",
+     "to": "inputs/prose/en/ch17-06-futures-tasks-threads.md"
+    },
+    {
+     "path": "src/ch18-00-oop.md",
+     "sha256": "422a0ab9c4e755eb30c3b057632d51cd76ee3b4983239bc215ae65e9a2d850c7",
+     "to": "inputs/prose/en/ch18-00-oop.md"
+    },
+    {
+     "path": "src/ch18-01-what-is-oo.md",
+     "sha256": "09efdf84fb2fd7197a221e8bdd8df24fb7b0a25468b2c84a01a9d71e537f6526",
+     "to": "inputs/prose/en/ch18-01-what-is-oo.md"
+    },
+    {
+     "path": "src/ch18-02-trait-objects.md",
+     "sha256": "be159095c388554e8bdd41791f73f86cb4ecad440ee78f6226bbf556bff865ba",
+     "to": "inputs/prose/en/ch18-02-trait-objects.md"
+    },
+    {
+     "path": "src/ch18-03-oo-design-patterns.md",
+     "sha256": "2f87e2bda9a748c973642b0c7f9ded2ac0467059a708aecabe7bd11e08eb305a",
+     "to": "inputs/prose/en/ch18-03-oo-design-patterns.md"
+    },
+    {
+     "path": "src/ch19-00-patterns.md",
+     "sha256": "6fcb23c2cc53ff1a4ea10ae3ba914a75678fa6b3cfc56645b22b1893b4fabb6d",
+     "to": "inputs/prose/en/ch19-00-patterns.md"
+    },
+    {
+     "path": "src/ch19-01-all-the-places-for-patterns.md",
+     "sha256": "6d7fcf955b94ce6424d13e912688b6ba4536fb9c2cb7c5d08b8384f44d090921",
+     "to": "inputs/prose/en/ch19-01-all-the-places-for-patterns.md"
+    },
+    {
+     "path": "src/ch19-02-refutability.md",
+     "sha256": "815644eaa08948e0adb23fe62c64d1359cd1f6eddbb923af294f7028f5b9e5e2",
+     "to": "inputs/prose/en/ch19-02-refutability.md"
+    },
+    {
+     "path": "src/ch19-03-pattern-syntax.md",
+     "sha256": "cc8b098538391d5e5f28e66c126209262e9aaf55d12f99056950be043d748679",
+     "to": "inputs/prose/en/ch19-03-pattern-syntax.md"
+    },
+    {
+     "path": "src/ch20-00-advanced-features.md",
+     "sha256": "dc250ffa5f82d92ee01e7a6bf46ac6fb7b1f71f0ae368bbb5fe88d71b1f6e5e5",
+     "to": "inputs/prose/en/ch20-00-advanced-features.md"
+    },
+    {
+     "path": "src/ch20-01-unsafe-rust.md",
+     "sha256": "5d91b909eec72d9a9438ed2f9d6db65cfa1243e607109d4f152e0be8e2295d7b",
+     "to": "inputs/prose/en/ch20-01-unsafe-rust.md"
+    },
+    {
+     "path": "src/ch20-02-advanced-traits.md",
+     "sha256": "f544ee583a8c59cfaad510536590be8723547c299c39b44a7bad22b7eb1acdea",
+     "to": "inputs/prose/en/ch20-02-advanced-traits.md"
+    },
+    {
+     "path": "src/ch20-03-advanced-types.md",
+     "sha256": "640f8f52f31cf573a6a1f64dbbdebfe7f36f54a3f42a8cf22c42e7658e75960e",
+     "to": "inputs/prose/en/ch20-03-advanced-types.md"
+    },
+    {
+     "path": "src/ch20-04-advanced-functions-and-closures.md",
+     "sha256": "cfbbca957a9a1657c75e2d61a511643b06ffffbbb57da101ab2da6eccca97bf4",
+     "to": "inputs/prose/en/ch20-04-advanced-functions-and-closures.md"
+    },
+    {
+     "path": "src/ch20-05-macros.md",
+     "sha256": "403fb3429c4c11ef118a31477aae7ce73cfcc0a2776289faac1a797c7f57f173",
+     "to": "inputs/prose/en/ch20-05-macros.md"
+    },
+    {
+     "path": "src/ch21-00-final-project-a-web-server.md",
+     "sha256": "2a0e9ef98893b80390e0c428b109ad90bc200852c6bc0151144bcdf6843f2abd",
+     "to": "inputs/prose/en/ch21-00-final-project-a-web-server.md"
+    },
+    {
+     "path": "src/ch21-01-single-threaded.md",
+     "sha256": "899122a94a52c45f4c934e1967460a36c7803fcc1b6a933b790e610a9376f04f",
+     "to": "inputs/prose/en/ch21-01-single-threaded.md"
+    },
+    {
+     "path": "src/ch21-02-multithreaded.md",
+     "sha256": "ea94b0a16b87464290058c5c650d4e859d3d5d796af955742068a915ee97cd14",
+     "to": "inputs/prose/en/ch21-02-multithreaded.md"
+    },
+    {
+     "path": "src/ch21-03-graceful-shutdown-and-cleanup.md",
+     "sha256": "e4c2abaaa676697bc84f66443a4f10ee3ebd19f305e5edcda888e5872ab7ff92",
+     "to": "inputs/prose/en/ch21-03-graceful-shutdown-and-cleanup.md"
+    }
+   ]
+  },
+  {
+   "name": "prose-zh",
+   "repository": "https://github.com/rust-lang-cn/book-cn",
+   "commit": "cde74c448e301ce8ac7960a0d3dc879efd83635d",
+   "license": "MIT OR Apache-2.0",
+   "files": [
+    {
+     "path": "src/ch00-00-introduction.md",
+     "sha256": "2a225034ad6387c3fb1ccf8355540b509393032f72b23b0e5f3ca2480c802881",
+     "to": "inputs/prose/zh/ch00-00-introduction.md"
+    },
+    {
+     "path": "src/ch01-00-getting-started.md",
+     "sha256": "3c5bc0dbcb3744cc04580463f7c3574eb0de7fc5687d0d49edb96a5270a8c79e",
+     "to": "inputs/prose/zh/ch01-00-getting-started.md"
+    },
+    {
+     "path": "src/ch01-01-installation.md",
+     "sha256": "3438616a97ce96658ebbc47656c3ae69920cb9c13244cf54bc0c1ce5337367ba",
+     "to": "inputs/prose/zh/ch01-01-installation.md"
+    },
+    {
+     "path": "src/ch01-02-hello-world.md",
+     "sha256": "16e9f15d29a3c2ed1d021459ab5bac0e44ed5283f2747fdd0d99984893a1ff20",
+     "to": "inputs/prose/zh/ch01-02-hello-world.md"
+    },
+    {
+     "path": "src/ch01-03-hello-cargo.md",
+     "sha256": "20e495b804b420db7fc9e0b173115322a63a6205f7b77741cff9779f1b528e4f",
+     "to": "inputs/prose/zh/ch01-03-hello-cargo.md"
+    },
+    {
+     "path": "src/ch02-00-guessing-game-tutorial.md",
+     "sha256": "a8bfb6dbfe83a9cc8f992b9b627d969c442b73ac02517f6f8e70fab2c0aa69c6",
+     "to": "inputs/prose/zh/ch02-00-guessing-game-tutorial.md"
+    },
+    {
+     "path": "src/ch03-00-common-programming-concepts.md",
+     "sha256": "ecd8983eb107691341955bc8d7b5a068ce2daeb312e1161afcbfed1b8d79ad71",
+     "to": "inputs/prose/zh/ch03-00-common-programming-concepts.md"
+    },
+    {
+     "path": "src/ch03-01-variables-and-mutability.md",
+     "sha256": "41ba092930c9594a09aad3a72ee7b18fcab23f7e3274d3d9cc29f80bdaa922bf",
+     "to": "inputs/prose/zh/ch03-01-variables-and-mutability.md"
+    },
+    {
+     "path": "src/ch03-02-data-types.md",
+     "sha256": "c78de3a0cae100d704b7e021dd8f34957b7690fbd763883b2f8fe823e57219c8",
+     "to": "inputs/prose/zh/ch03-02-data-types.md"
+    },
+    {
+     "path": "src/ch03-03-how-functions-work.md",
+     "sha256": "aa9237776fbc40223f50646ab51c044e10ba15ea802fa782a6c2c72def2793a6",
+     "to": "inputs/prose/zh/ch03-03-how-functions-work.md"
+    },
+    {
+     "path": "src/ch03-04-comments.md",
+     "sha256": "a8c79107c40a1e59621943677295d07a6ebe5ad993980be3e7bc4db09f80660c",
+     "to": "inputs/prose/zh/ch03-04-comments.md"
+    },
+    {
+     "path": "src/ch03-05-control-flow.md",
+     "sha256": "e002508b3a37c634506725609e163971c4fef6d78f0a2662b6ec31684972957f",
+     "to": "inputs/prose/zh/ch03-05-control-flow.md"
+    },
+    {
+     "path": "src/ch04-00-understanding-ownership.md",
+     "sha256": "e56d6ce63808e2824907f019e041ad96838b69ee989672526941c5db1dc55dee",
+     "to": "inputs/prose/zh/ch04-00-understanding-ownership.md"
+    },
+    {
+     "path": "src/ch04-01-what-is-ownership.md",
+     "sha256": "9d05bf34231df2f0f5dbc4061ccb032815d1b5b66d1e3b1f2dcc895da6362e0d",
+     "to": "inputs/prose/zh/ch04-01-what-is-ownership.md"
+    },
+    {
+     "path": "src/ch04-02-references-and-borrowing.md",
+     "sha256": "113caf47d6970586d7725c60ea25e7570dbc306619071f0dae10da6cf308f05f",
+     "to": "inputs/prose/zh/ch04-02-references-and-borrowing.md"
+    },
+    {
+     "path": "src/ch04-03-slices.md",
+     "sha256": "dd6f1aa6f2852e759f9cd442c4eabe1f3d6b2e7f23d373b59514ae42eefe857f",
+     "to": "inputs/prose/zh/ch04-03-slices.md"
+    },
+    {
+     "path": "src/ch05-00-structs.md",
+     "sha256": "a45fa5780a88f10924891dea46f582820ef926a0358492b08de14be45b6380ca",
+     "to": "inputs/prose/zh/ch05-00-structs.md"
+    },
+    {
+     "path": "src/ch05-01-defining-structs.md",
+     "sha256": "bb41b4f5c8c4c48cad6b6bc0901292d85261abe5d55561e6a1eca4ad4338f62e",
+     "to": "inputs/prose/zh/ch05-01-defining-structs.md"
+    },
+    {
+     "path": "src/ch05-02-example-structs.md",
+     "sha256": "0d26eb1e6e764967aefea131e582c49227036c45f12569111870bb10c1df603b",
+     "to": "inputs/prose/zh/ch05-02-example-structs.md"
+    },
+    {
+     "path": "src/ch05-03-method-syntax.md",
+     "sha256": "0f835eb7fe56bbbac6c0ba7e47d771858ed10e7fff847c5087f10f57581fe2a6",
+     "to": "inputs/prose/zh/ch05-03-method-syntax.md"
+    },
+    {
+     "path": "src/ch06-00-enums.md",
+     "sha256": "8d152d92bde0d680cd2ad972c7a1281545406c27902320df693218f382731d04",
+     "to": "inputs/prose/zh/ch06-00-enums.md"
+    },
+    {
+     "path": "src/ch06-01-defining-an-enum.md",
+     "sha256": "757a14c8724baabfe6ad89c8c6275a3c8e8ac85c007fc21e66623a1be8fb97c8",
+     "to": "inputs/prose/zh/ch06-01-defining-an-enum.md"
+    },
+    {
+     "path": "src/ch06-02-match.md",
+     "sha256": "8a1eb0b0bfaf1a44c98dccad4c22bed80f30010b9db6c5cbb139b3af663a0099",
+     "to": "inputs/prose/zh/ch06-02-match.md"
+    },
+    {
+     "path": "src/ch06-03-if-let.md",
+     "sha256": "9e982eef4e66b2e4ebab6f1f05551e8ff4f14c1d0e3796d8c930f1d2505ac111",
+     "to": "inputs/prose/zh/ch06-03-if-let.md"
+    },
+    {
+     "path": "src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
+     "sha256": "be41480e31809064a382cf7067f66334e2bb98160311c0a97d52ca27a93adc25",
+     "to": "inputs/prose/zh/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md"
+    },
+    {
+     "path": "src/ch07-01-packages-and-crates.md",
+     "sha256": "9564841164a75389fd3696e24a1957ecf22d804b4330441012c9a47e1455d981",
+     "to": "inputs/prose/zh/ch07-01-packages-and-crates.md"
+    },
+    {
+     "path": "src/ch07-02-defining-modules-to-control-scope-and-privacy.md",
+     "sha256": "8a816f35c09847434252e50dcc5c2c08c81dd2baf3b24e6e7c1cd4fe124c8777",
+     "to": "inputs/prose/zh/ch07-02-defining-modules-to-control-scope-and-privacy.md"
+    },
+    {
+     "path": "src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+     "sha256": "ab7141ee09838b6715daf548c45adb7a49a9769c95253d2f33f1fc3aacbf0225",
+     "to": "inputs/prose/zh/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+    },
+    {
+     "path": "src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+     "sha256": "8f8dd6c0e2cc1ca8f64c29449b38a3fe036d62f056d5873951d23820bd104a00",
+     "to": "inputs/prose/zh/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+    },
+    {
+     "path": "src/ch07-05-separating-modules-into-different-files.md",
+     "sha256": "a0e41eb2fd12d7a945b72227907c82a8f796e6add03daf04e9dcdde22eb8cd8d",
+     "to": "inputs/prose/zh/ch07-05-separating-modules-into-different-files.md"
+    },
+    {
+     "path": "src/ch08-00-common-collections.md",
+     "sha256": "1c26552b369c5d511c0fdcc21ec25689f77ab5b9a2a69831f6470414090b58ce",
+     "to": "inputs/prose/zh/ch08-00-common-collections.md"
+    },
+    {
+     "path": "src/ch08-01-vectors.md",
+     "sha256": "b05ea291d88d5143ed4a6d8870fe7bd4d243768928fb08da134e01c8862256e6",
+     "to": "inputs/prose/zh/ch08-01-vectors.md"
+    },
+    {
+     "path": "src/ch08-02-strings.md",
+     "sha256": "de01fd74ce800807a66452f302576215e13a57911c31ecdc4e828042a8adc0a3",
+     "to": "inputs/prose/zh/ch08-02-strings.md"
+    },
+    {
+     "path": "src/ch08-03-hash-maps.md",
+     "sha256": "21d0921b5927c6b2f3ee6664f3e37a9f4bc253e20b7c322a3b53fb7292c3fca9",
+     "to": "inputs/prose/zh/ch08-03-hash-maps.md"
+    },
+    {
+     "path": "src/ch09-00-error-handling.md",
+     "sha256": "2e1beda7552203d12394a299383382b55ef86edcb64028cb59a3cda00114a9f2",
+     "to": "inputs/prose/zh/ch09-00-error-handling.md"
+    },
+    {
+     "path": "src/ch09-01-unrecoverable-errors-with-panic.md",
+     "sha256": "e0def55363eb20d503aea533d0ff1e42dd1dc6098e66f3e27582780b472b05cc",
+     "to": "inputs/prose/zh/ch09-01-unrecoverable-errors-with-panic.md"
+    },
+    {
+     "path": "src/ch09-02-recoverable-errors-with-result.md",
+     "sha256": "054f6747418cece9d2102d1bdc557b997c9be633d9fc70431b1928ae8cf9dc3e",
+     "to": "inputs/prose/zh/ch09-02-recoverable-errors-with-result.md"
+    },
+    {
+     "path": "src/ch09-03-to-panic-or-not-to-panic.md",
+     "sha256": "082c63fc9cbcfeaa6d929f82a28eb6d564d0c8c25ffd4248c62c3e4d75b2174b",
+     "to": "inputs/prose/zh/ch09-03-to-panic-or-not-to-panic.md"
+    },
+    {
+     "path": "src/ch10-00-generics.md",
+     "sha256": "ce32908c915545ed807e0f16322266de6a21cce0c1f0dc73c77b3d908aa585c9",
+     "to": "inputs/prose/zh/ch10-00-generics.md"
+    },
+    {
+     "path": "src/ch10-01-syntax.md",
+     "sha256": "e2f9b97ccc259ac64c927a3b421397d75fd8b3b1cdffeaed68f8772b18bf9ef5",
+     "to": "inputs/prose/zh/ch10-01-syntax.md"
+    },
+    {
+     "path": "src/ch10-02-traits.md",
+     "sha256": "9f2092fcdbed3beba5231e86b090e0fcea7d5692cf93832c62facbd176a84e2a",
+     "to": "inputs/prose/zh/ch10-02-traits.md"
+    },
+    {
+     "path": "src/ch10-03-lifetime-syntax.md",
+     "sha256": "2e9cade0054ac54074f8c68f248e086ff10ee8c04ac38535473f3152b3319916",
+     "to": "inputs/prose/zh/ch10-03-lifetime-syntax.md"
+    },
+    {
+     "path": "src/ch11-00-testing.md",
+     "sha256": "639a268db5e0dea3bc7be0e3ae5b5b06b668007a65124a5691f3ee330039d945",
+     "to": "inputs/prose/zh/ch11-00-testing.md"
+    },
+    {
+     "path": "src/ch11-01-writing-tests.md",
+     "sha256": "bd390be4e661e1f04fd790ef619712de2fc1105b121226c1b789b00ff1ea31b3",
+     "to": "inputs/prose/zh/ch11-01-writing-tests.md"
+    },
+    {
+     "path": "src/ch11-02-running-tests.md",
+     "sha256": "cd688652da16ad8d7fdfc090d4f0a8b390073764e712782338c2e0240a701d15",
+     "to": "inputs/prose/zh/ch11-02-running-tests.md"
+    },
+    {
+     "path": "src/ch11-03-test-organization.md",
+     "sha256": "827ace11666d01eaaf133511371885ec4fede79768616e549301e7519275892a",
+     "to": "inputs/prose/zh/ch11-03-test-organization.md"
+    },
+    {
+     "path": "src/ch12-00-an-io-project.md",
+     "sha256": "e79969e6bd5e89076fa5b90f5f030dc475f9cf815748b13e47eaf0c05c282f3d",
+     "to": "inputs/prose/zh/ch12-00-an-io-project.md"
+    },
+    {
+     "path": "src/ch12-01-accepting-command-line-arguments.md",
+     "sha256": "8570896d12ab1dcf8415cf5db2929eb5ed942a0d5dc50d35054b6f5e6bdca699",
+     "to": "inputs/prose/zh/ch12-01-accepting-command-line-arguments.md"
+    },
+    {
+     "path": "src/ch12-02-reading-a-file.md",
+     "sha256": "60c78f409bcfd12c7726463c555ed8defadc32fcf8f5e3aa7d9dad3daccee840",
+     "to": "inputs/prose/zh/ch12-02-reading-a-file.md"
+    },
+    {
+     "path": "src/ch12-03-improving-error-handling-and-modularity.md",
+     "sha256": "806f98dfacede0237d4e7d72f06e299576cf2d71c5979fc22874d95f327395d7",
+     "to": "inputs/prose/zh/ch12-03-improving-error-handling-and-modularity.md"
+    },
+    {
+     "path": "src/ch12-04-testing-the-librarys-functionality.md",
+     "sha256": "8dec8f319350182a8e344ec302297cf1bfb089ae03091703ff660385f0dba351",
+     "to": "inputs/prose/zh/ch12-04-testing-the-librarys-functionality.md"
+    },
+    {
+     "path": "src/ch12-05-working-with-environment-variables.md",
+     "sha256": "442a7d88c92851eff025ea08b45b523f174f9a9370a38cfea4b2456013d5f04b",
+     "to": "inputs/prose/zh/ch12-05-working-with-environment-variables.md"
+    },
+    {
+     "path": "src/ch12-06-writing-to-stderr-instead-of-stdout.md",
+     "sha256": "d721ecbafcc15c94f340219a36b35e0afb7370472b006180971a4337e7c55bd2",
+     "to": "inputs/prose/zh/ch12-06-writing-to-stderr-instead-of-stdout.md"
+    },
+    {
+     "path": "src/ch13-00-functional-features.md",
+     "sha256": "2f66331702b37d75d17632c20a15004af86314f752ec2dfd9326541edec55088",
+     "to": "inputs/prose/zh/ch13-00-functional-features.md"
+    },
+    {
+     "path": "src/ch13-01-closures.md",
+     "sha256": "9a4cb661649dd4f3b823d3f0bbafad2932039bece980445e0d3f63f45bc22822",
+     "to": "inputs/prose/zh/ch13-01-closures.md"
+    },
+    {
+     "path": "src/ch13-02-iterators.md",
+     "sha256": "b595e3aee636927ab1dffb59f1d501b46c6b757b0f931fe35dbd0525efcd0bc4",
+     "to": "inputs/prose/zh/ch13-02-iterators.md"
+    },
+    {
+     "path": "src/ch13-03-improving-our-io-project.md",
+     "sha256": "cafa571f389c4dfd38dc5956d5b0ae8a35da36652fcf38012a995d8eebc59539",
+     "to": "inputs/prose/zh/ch13-03-improving-our-io-project.md"
+    },
+    {
+     "path": "src/ch13-04-performance.md",
+     "sha256": "e3707a7fd2f1d9a581c5b7dfd2322f5968f3e5c2532ad94fab96f4def0b05408",
+     "to": "inputs/prose/zh/ch13-04-performance.md"
+    },
+    {
+     "path": "src/ch14-00-more-about-cargo.md",
+     "sha256": "f6bd8517b7472edb9678f9d6cb17aef2770f9f299435463a51cc2045dc8610c2",
+     "to": "inputs/prose/zh/ch14-00-more-about-cargo.md"
+    },
+    {
+     "path": "src/ch14-01-release-profiles.md",
+     "sha256": "6c5bdbe5e8dd1a79866f78fba22baa1310e0f225e52ce689089ecfbfd32938da",
+     "to": "inputs/prose/zh/ch14-01-release-profiles.md"
+    },
+    {
+     "path": "src/ch14-02-publishing-to-crates-io.md",
+     "sha256": "fcad946a6828dd5de8a51d12dbc836b8800a14e25466a20d422d16448ef69e35",
+     "to": "inputs/prose/zh/ch14-02-publishing-to-crates-io.md"
+    },
+    {
+     "path": "src/ch14-03-cargo-workspaces.md",
+     "sha256": "585a1f70c9bbb92acb8677e0f71aade8577d45fa7307a2c7f5138deef5a8257a",
+     "to": "inputs/prose/zh/ch14-03-cargo-workspaces.md"
+    },
+    {
+     "path": "src/ch14-04-installing-binaries.md",
+     "sha256": "b66d33fc84e01386041262584a65fa7c088f2b90540b277533d9ab11b5632739",
+     "to": "inputs/prose/zh/ch14-04-installing-binaries.md"
+    },
+    {
+     "path": "src/ch14-05-extending-cargo.md",
+     "sha256": "d3aae51de2f0e0cd82e8e817f164040a880e75f2bc8303d2de4aff2ab87d646c",
+     "to": "inputs/prose/zh/ch14-05-extending-cargo.md"
+    },
+    {
+     "path": "src/ch15-00-smart-pointers.md",
+     "sha256": "d86e9ab998bbc8ee582ac91825a5098a5a0e0b5655760d010babfaba939301b8",
+     "to": "inputs/prose/zh/ch15-00-smart-pointers.md"
+    },
+    {
+     "path": "src/ch15-01-box.md",
+     "sha256": "b77b682f44471ff1df0be054256af4ba5d229b4b7224b1963397ca2975ba7431",
+     "to": "inputs/prose/zh/ch15-01-box.md"
+    },
+    {
+     "path": "src/ch15-02-deref.md",
+     "sha256": "8aa9f336162cafc017c1de4d0299db791cee81d699337f814eafd52a5faa2849",
+     "to": "inputs/prose/zh/ch15-02-deref.md"
+    },
+    {
+     "path": "src/ch15-03-drop.md",
+     "sha256": "544f0b679c0544f8d656a80e7d139a348c2fd70d725e40530ba333883ae21540",
+     "to": "inputs/prose/zh/ch15-03-drop.md"
+    },
+    {
+     "path": "src/ch15-04-rc.md",
+     "sha256": "0449ada0a942be8c037dce90637770e9aff45d502547a39ec8ddcd76f40b03e1",
+     "to": "inputs/prose/zh/ch15-04-rc.md"
+    },
+    {
+     "path": "src/ch15-05-interior-mutability.md",
+     "sha256": "f5b5e67d5efa0ce6944cae99898883db9c07ef1e042339eea2588f427fe708da",
+     "to": "inputs/prose/zh/ch15-05-interior-mutability.md"
+    },
+    {
+     "path": "src/ch15-06-reference-cycles.md",
+     "sha256": "5047b3eace7050487da636aa4fa7c38973111b47928deba85ed5aa3453c776c2",
+     "to": "inputs/prose/zh/ch15-06-reference-cycles.md"
+    },
+    {
+     "path": "src/ch16-00-concurrency.md",
+     "sha256": "03ef6e4de7dba90d3752ad87c580e06728d90ff344c943e56717e0a0ef4cd60f",
+     "to": "inputs/prose/zh/ch16-00-concurrency.md"
+    },
+    {
+     "path": "src/ch16-01-threads.md",
+     "sha256": "71543fe7a36a82025e702e7968d9b9396091d2209c45a4f08e6eb332f230aa79",
+     "to": "inputs/prose/zh/ch16-01-threads.md"
+    },
+    {
+     "path": "src/ch16-02-message-passing.md",
+     "sha256": "05cc876c666c8cc47d649215d17d556bdd9f47f6195c1f9c211b5ce2551fd321",
+     "to": "inputs/prose/zh/ch16-02-message-passing.md"
+    },
+    {
+     "path": "src/ch16-03-shared-state.md",
+     "sha256": "8e3cae7ded67ccc3f09f7d43ebb3c0643906296bcfa651a69ec7c53e25056034",
+     "to": "inputs/prose/zh/ch16-03-shared-state.md"
+    },
+    {
+     "path": "src/ch16-04-extensible-concurrency-sync-and-send.md",
+     "sha256": "f5eec198c55496c03e39868a1db5de9a36102877cbc27976347e29b58aec0eef",
+     "to": "inputs/prose/zh/ch16-04-extensible-concurrency-sync-and-send.md"
+    },
+    {
+     "path": "src/ch17-00-oop.md",
+     "sha256": "e6317b4621a8f34a9e003cfb339570fc69fa64d8fa8a16e3f3668fd29bddf0a2",
+     "to": "inputs/prose/zh/ch17-00-oop.md"
+    },
+    {
+     "path": "src/ch17-01-what-is-oo.md",
+     "sha256": "9138812acd94e68b22a6e63b9a86f3a4a9334db6070f6d32736c329648866de6",
+     "to": "inputs/prose/zh/ch17-01-what-is-oo.md"
+    },
+    {
+     "path": "src/ch17-02-trait-objects.md",
+     "sha256": "911a834b537a56d87a143df3abfb1347cc6dcd291e11362c3d49fee20051ccf1",
+     "to": "inputs/prose/zh/ch17-02-trait-objects.md"
+    },
+    {
+     "path": "src/ch17-03-oo-design-patterns.md",
+     "sha256": "a7bb85efe9e189efdbdbd1420efdf6e6879c304a7b98ba42922a45fc665a2a7f",
+     "to": "inputs/prose/zh/ch17-03-oo-design-patterns.md"
+    },
+    {
+     "path": "src/ch18-00-patterns.md",
+     "sha256": "b8fc49ef7c122d408ea1c33e47eabb8a09986c2d0ddafa49106f35f2a05b66a6",
+     "to": "inputs/prose/zh/ch18-00-patterns.md"
+    },
+    {
+     "path": "src/ch18-01-all-the-places-for-patterns.md",
+     "sha256": "c24ae69ac3b439ff30bfea9302cecd601c4d65fbfb56a698e77ee85aded14878",
+     "to": "inputs/prose/zh/ch18-01-all-the-places-for-patterns.md"
+    },
+    {
+     "path": "src/ch18-02-refutability.md",
+     "sha256": "4c01937aca7647c34e2b1b3c21c8fe4cc4bef2e8affdc3f46dfcdfdc33f30572",
+     "to": "inputs/prose/zh/ch18-02-refutability.md"
+    },
+    {
+     "path": "src/ch18-03-pattern-syntax.md",
+     "sha256": "78d4d204762dfc4d90ecd02f02cd40a39359e69b1a1e8df604346bc0a6dcd729",
+     "to": "inputs/prose/zh/ch18-03-pattern-syntax.md"
+    },
+    {
+     "path": "src/ch19-00-advanced-features.md",
+     "sha256": "8ce3bf321e99f39887ae678c44068d7bcfb77626759f069088304b5f2319552f",
+     "to": "inputs/prose/zh/ch19-00-advanced-features.md"
+    },
+    {
+     "path": "src/ch19-01-unsafe-rust.md",
+     "sha256": "3468475c1c5f7e2458a46d7b755ae9c04e115ea1c075f1ee52056531a08908db",
+     "to": "inputs/prose/zh/ch19-01-unsafe-rust.md"
+    },
+    {
+     "path": "src/ch19-03-advanced-traits.md",
+     "sha256": "435743a59685c844fd735484bd6384eeb2aa2ae767c1b4cac5b759dd61e8834a",
+     "to": "inputs/prose/zh/ch19-03-advanced-traits.md"
+    },
+    {
+     "path": "src/ch19-04-advanced-types.md",
+     "sha256": "9adf9bd9f4f6904102f4f544dfd850e5a570650a82cbd86f0e8e92540cf0e19a",
+     "to": "inputs/prose/zh/ch19-04-advanced-types.md"
+    },
+    {
+     "path": "src/ch19-05-advanced-functions-and-closures.md",
+     "sha256": "bb870959adaae59e2e3594c38ea08b46c59e621eeb30440282d60fafe9e7691f",
+     "to": "inputs/prose/zh/ch19-05-advanced-functions-and-closures.md"
+    },
+    {
+     "path": "src/ch19-06-macros.md",
+     "sha256": "5f0af383004c30dcf73522c8e0b29c4787a42354933a5d3f4d82486d84c7a2fa",
+     "to": "inputs/prose/zh/ch19-06-macros.md"
+    },
+    {
+     "path": "src/ch20-00-final-project-a-web-server.md",
+     "sha256": "91b9c8c7a7efe2e3711026d090049cb0a5f1b8b6bf9a0cec96e91d060362f117",
+     "to": "inputs/prose/zh/ch20-00-final-project-a-web-server.md"
+    },
+    {
+     "path": "src/ch20-01-single-threaded.md",
+     "sha256": "5b2833450a83758946131acc1f29bc7c527445feab949da36ec9af6c96b7f994",
+     "to": "inputs/prose/zh/ch20-01-single-threaded.md"
+    },
+    {
+     "path": "src/ch20-02-multithreaded.md",
+     "sha256": "a32e43cd2f3a5485b2fa97bdbb21c6b76f1856e550c61abb49c4376178f3b513",
+     "to": "inputs/prose/zh/ch20-02-multithreaded.md"
+    },
+    {
+     "path": "src/ch20-03-graceful-shutdown-and-cleanup.md",
+     "sha256": "7de5c6dbfde8a04f929e5d9a0642ae8e3a800178a38c915c47caeb3267f10fd9",
+     "to": "inputs/prose/zh/ch20-03-graceful-shutdown-and-cleanup.md"
+    }
+   ]
+  },
+  {
+   "name": "prose-ja",
+   "repository": "https://github.com/rust-lang-ja/book-ja",
+   "commit": "5092e5395bf32a65b277c3b1cc1a81ba288c7d46",
+   "license": "MIT OR Apache-2.0",
+   "files": [
+    {
+     "path": "src/ch00-00-introduction.md",
+     "sha256": "974b26a20b3f65d8fd1322547ad0232d41eeeaa73cc6b7ba262bf7bdd82b0589",
+     "to": "inputs/prose/ja/ch00-00-introduction.md"
+    },
+    {
+     "path": "src/ch01-00-getting-started.md",
+     "sha256": "5fce40286cff5d6b87af356b3914bde98901a56ab12696de3e089ced62a6c30b",
+     "to": "inputs/prose/ja/ch01-00-getting-started.md"
+    },
+    {
+     "path": "src/ch01-01-installation.md",
+     "sha256": "342724707ac5e638502b6d5a84a44aa1ad382f3d21a51a3012270bbec0b14161",
+     "to": "inputs/prose/ja/ch01-01-installation.md"
+    },
+    {
+     "path": "src/ch01-02-hello-world.md",
+     "sha256": "f454712de934eda82d75b0e90ed33dc77cbf7c25b5e61421fc8621ad392fbbce",
+     "to": "inputs/prose/ja/ch01-02-hello-world.md"
+    },
+    {
+     "path": "src/ch01-03-hello-cargo.md",
+     "sha256": "a2f802dad356856a10ea79f53ce69b8a8b9d66b2b7b04ff6c14e4cde59ecfc34",
+     "to": "inputs/prose/ja/ch01-03-hello-cargo.md"
+    },
+    {
+     "path": "src/ch02-00-guessing-game-tutorial.md",
+     "sha256": "d75643de89f16dcc3da3d43f7760acc733a750934d4cd1699fa665aad86b5c73",
+     "to": "inputs/prose/ja/ch02-00-guessing-game-tutorial.md"
+    },
+    {
+     "path": "src/ch03-00-common-programming-concepts.md",
+     "sha256": "defb62ca958a05828d912f38e77f243c8b302a49629771abc28e6ac70dcbb76e",
+     "to": "inputs/prose/ja/ch03-00-common-programming-concepts.md"
+    },
+    {
+     "path": "src/ch03-01-variables-and-mutability.md",
+     "sha256": "0f6536ddd484e3f220484cd7edcdede06311df39b5e719177e26be71eb91317a",
+     "to": "inputs/prose/ja/ch03-01-variables-and-mutability.md"
+    },
+    {
+     "path": "src/ch03-02-data-types.md",
+     "sha256": "5a8f33a6fa6ac28dd1a94d97c28ef2d93129ed15a409be46b3c234154e49584e",
+     "to": "inputs/prose/ja/ch03-02-data-types.md"
+    },
+    {
+     "path": "src/ch03-03-how-functions-work.md",
+     "sha256": "75a0b9fd3a7dead9cabf2c8e50e923921c3325aba6e0bab940070a7fc92c1f06",
+     "to": "inputs/prose/ja/ch03-03-how-functions-work.md"
+    },
+    {
+     "path": "src/ch03-04-comments.md",
+     "sha256": "dc0e5d5fd2836be378c3981d187b06fa51b55e5795ddc7ba9abeefc77641a8b1",
+     "to": "inputs/prose/ja/ch03-04-comments.md"
+    },
+    {
+     "path": "src/ch03-05-control-flow.md",
+     "sha256": "ebcbc89ba1d239ecf9cf4bdaba9fbf34bdabecdbcafcc5b56719a5598ef6f86d",
+     "to": "inputs/prose/ja/ch03-05-control-flow.md"
+    },
+    {
+     "path": "src/ch04-00-understanding-ownership.md",
+     "sha256": "03334e4202ef8474fd417f5d96c620531264c83e1d7b68d03c288b8b87996e7f",
+     "to": "inputs/prose/ja/ch04-00-understanding-ownership.md"
+    },
+    {
+     "path": "src/ch04-01-what-is-ownership.md",
+     "sha256": "1c66de044a5aa3a9d724140d958fd535b9b62a8aaae95229fb550db16251381b",
+     "to": "inputs/prose/ja/ch04-01-what-is-ownership.md"
+    },
+    {
+     "path": "src/ch04-02-references-and-borrowing.md",
+     "sha256": "79f04fb6c3f8d9eae764912898471a41f8f8000fb497d3f820c851d05c1016e7",
+     "to": "inputs/prose/ja/ch04-02-references-and-borrowing.md"
+    },
+    {
+     "path": "src/ch04-03-slices.md",
+     "sha256": "4eb266b3c305c61c0e5a05e3788bd61e06a3b35f8acc1b8f64977912850a8b07",
+     "to": "inputs/prose/ja/ch04-03-slices.md"
+    },
+    {
+     "path": "src/ch05-00-structs.md",
+     "sha256": "2808ba37efbaa152a257e858e351f1e0bcf22951cf38b90e9b5c4acdc046210f",
+     "to": "inputs/prose/ja/ch05-00-structs.md"
+    },
+    {
+     "path": "src/ch05-01-defining-structs.md",
+     "sha256": "9b79fb5344fa70b3739dd1fc52fca9f78a507c89b0b0d1126767234e7bfc6962",
+     "to": "inputs/prose/ja/ch05-01-defining-structs.md"
+    },
+    {
+     "path": "src/ch05-02-example-structs.md",
+     "sha256": "a4fdfc4370c8bd4008a7829cfd1d63d27e7de5f10bb322f48620bace9c53816f",
+     "to": "inputs/prose/ja/ch05-02-example-structs.md"
+    },
+    {
+     "path": "src/ch05-03-method-syntax.md",
+     "sha256": "f7030d58e527aa58058f6c38620d1bb0827638ed19c20e63b6774275069cb53e",
+     "to": "inputs/prose/ja/ch05-03-method-syntax.md"
+    },
+    {
+     "path": "src/ch06-00-enums.md",
+     "sha256": "06759744935729a60a512ca23b640a90910c0419a8399620be07ad25b9522300",
+     "to": "inputs/prose/ja/ch06-00-enums.md"
+    },
+    {
+     "path": "src/ch06-01-defining-an-enum.md",
+     "sha256": "efc848da1bf960ea5d77bbf53ea638f7185162750115c2ced083492be951947c",
+     "to": "inputs/prose/ja/ch06-01-defining-an-enum.md"
+    },
+    {
+     "path": "src/ch06-02-match.md",
+     "sha256": "3e045bbe340b55095fb5e6ad1eeb5b5e364c6f39e89d2c7b80457c59e1eef64a",
+     "to": "inputs/prose/ja/ch06-02-match.md"
+    },
+    {
+     "path": "src/ch06-03-if-let.md",
+     "sha256": "006167c13e0617a2311e992cd20b7087bba1594c217ab757f2b4ed5ca048732f",
+     "to": "inputs/prose/ja/ch06-03-if-let.md"
+    },
+    {
+     "path": "src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
+     "sha256": "7902f6d84b429afcbf5518ff883b426d0918257f9561eb20b294cd3f49ea534d",
+     "to": "inputs/prose/ja/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md"
+    },
+    {
+     "path": "src/ch07-01-packages-and-crates.md",
+     "sha256": "18c6004a2629d8a30d5075540274981156c84fee349f57efd7b915c28ff8d130",
+     "to": "inputs/prose/ja/ch07-01-packages-and-crates.md"
+    },
+    {
+     "path": "src/ch07-02-defining-modules-to-control-scope-and-privacy.md",
+     "sha256": "d8cc64ceeda2db5b3db206298fe28904227cc089d4fd0489e5bbf3098192d78e",
+     "to": "inputs/prose/ja/ch07-02-defining-modules-to-control-scope-and-privacy.md"
+    },
+    {
+     "path": "src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+     "sha256": "7f9463fef97c8fc18be2c9a0289cb8d3f70db6c3e67041e8cc2344e1d2417c85",
+     "to": "inputs/prose/ja/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+    },
+    {
+     "path": "src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+     "sha256": "b2af7d9f80ec5f248be7ee4f7c1c57185c8007a3cf1dbf04ce106ec2fb9af929",
+     "to": "inputs/prose/ja/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+    },
+    {
+     "path": "src/ch07-05-separating-modules-into-different-files.md",
+     "sha256": "2fdb8f7a410e7ffcc560e6c5cbc073b9c4512062d84645f99f286a706a228601",
+     "to": "inputs/prose/ja/ch07-05-separating-modules-into-different-files.md"
+    },
+    {
+     "path": "src/ch08-00-common-collections.md",
+     "sha256": "869ce290ff82183580f235fe191088949b535da55bc152c9a5957a5884e9a833",
+     "to": "inputs/prose/ja/ch08-00-common-collections.md"
+    },
+    {
+     "path": "src/ch08-01-vectors.md",
+     "sha256": "5a0e214ebb9ed53e745a789ef11107b18c58782afe09214a138294ba61870ed5",
+     "to": "inputs/prose/ja/ch08-01-vectors.md"
+    },
+    {
+     "path": "src/ch08-02-strings.md",
+     "sha256": "817d0fd2d6f02835f9fd46e2b0e628b554ded024273e6c4497928ab9136039e9",
+     "to": "inputs/prose/ja/ch08-02-strings.md"
+    },
+    {
+     "path": "src/ch08-03-hash-maps.md",
+     "sha256": "593c735859ffdcb33e8b2380e12b3dbc9ee379ae15d0d01453e7901b82928b11",
+     "to": "inputs/prose/ja/ch08-03-hash-maps.md"
+    },
+    {
+     "path": "src/ch09-00-error-handling.md",
+     "sha256": "3656aa2d04b605fdbccaccfd309e8138125e17c6505a4eb309231e558e8bbf3a",
+     "to": "inputs/prose/ja/ch09-00-error-handling.md"
+    },
+    {
+     "path": "src/ch09-01-unrecoverable-errors-with-panic.md",
+     "sha256": "6787cc3d5f688344526a34d10e762487e8ee3f9fd2f4a0d75788da1281fbab7a",
+     "to": "inputs/prose/ja/ch09-01-unrecoverable-errors-with-panic.md"
+    },
+    {
+     "path": "src/ch09-02-recoverable-errors-with-result.md",
+     "sha256": "d10974390ca26cb01ee1fc96bd34ba3d12964ae6361801c2e9ba0557a1d31c44",
+     "to": "inputs/prose/ja/ch09-02-recoverable-errors-with-result.md"
+    },
+    {
+     "path": "src/ch09-03-to-panic-or-not-to-panic.md",
+     "sha256": "947384d67a27af781b2a23ddcaa7454ccd064973d770a4844e3bad41f1221b80",
+     "to": "inputs/prose/ja/ch09-03-to-panic-or-not-to-panic.md"
+    },
+    {
+     "path": "src/ch10-00-generics.md",
+     "sha256": "24264c97e4d021ddd088ce574e1c961b793470a1edd20186fa56f47c06268573",
+     "to": "inputs/prose/ja/ch10-00-generics.md"
+    },
+    {
+     "path": "src/ch10-01-syntax.md",
+     "sha256": "1c34bc3bc3f6662efd89da3c5f1c90ac52bdec4dafb15a006b10ba30608476ea",
+     "to": "inputs/prose/ja/ch10-01-syntax.md"
+    },
+    {
+     "path": "src/ch10-02-traits.md",
+     "sha256": "3480f1f537c3fd9cc55e1368aaf5d8e5d427c9619f71c98d8ae0caf0d9caf242",
+     "to": "inputs/prose/ja/ch10-02-traits.md"
+    },
+    {
+     "path": "src/ch10-03-lifetime-syntax.md",
+     "sha256": "9367f64f59c1d453da5eb12e4d35f35167bdabf5da902a69b7999794ef69c104",
+     "to": "inputs/prose/ja/ch10-03-lifetime-syntax.md"
+    },
+    {
+     "path": "src/ch11-00-testing.md",
+     "sha256": "c3930b9f152321324914b343ba72a8963670343c10baf6503b11c48ac908f616",
+     "to": "inputs/prose/ja/ch11-00-testing.md"
+    },
+    {
+     "path": "src/ch11-01-writing-tests.md",
+     "sha256": "13902e07eeb55edabcc8358e3d16464f26658ecc92847dc94448b11722912c6c",
+     "to": "inputs/prose/ja/ch11-01-writing-tests.md"
+    },
+    {
+     "path": "src/ch11-02-running-tests.md",
+     "sha256": "e8f8e9a7ae8063c5794c36cccb2d2ff61b534b6db208eff3c2c967bc73728b31",
+     "to": "inputs/prose/ja/ch11-02-running-tests.md"
+    },
+    {
+     "path": "src/ch11-03-test-organization.md",
+     "sha256": "802e0a165c2f0afad9fb522be69fedf511c4c98af15a245432de69721d920ee2",
+     "to": "inputs/prose/ja/ch11-03-test-organization.md"
+    },
+    {
+     "path": "src/ch12-00-an-io-project.md",
+     "sha256": "1bde2fcf203b1fa8423b76b26e65fff1178ead6f1f7b062be1cdb5cc0578d3ba",
+     "to": "inputs/prose/ja/ch12-00-an-io-project.md"
+    },
+    {
+     "path": "src/ch12-01-accepting-command-line-arguments.md",
+     "sha256": "5d3f1147c1566fcfdafd40a2911598f18eef6260ccdeec243af9c5aed1f47219",
+     "to": "inputs/prose/ja/ch12-01-accepting-command-line-arguments.md"
+    },
+    {
+     "path": "src/ch12-02-reading-a-file.md",
+     "sha256": "a9cec11b25f196f28f298d4911c59304bea05ddc960c094d90b0d1460636fd5e",
+     "to": "inputs/prose/ja/ch12-02-reading-a-file.md"
+    },
+    {
+     "path": "src/ch12-03-improving-error-handling-and-modularity.md",
+     "sha256": "7ab077af20944f82e14e4c4124e0c3e2001493768e11fe20dc3cde703c13b3fd",
+     "to": "inputs/prose/ja/ch12-03-improving-error-handling-and-modularity.md"
+    },
+    {
+     "path": "src/ch12-04-testing-the-librarys-functionality.md",
+     "sha256": "bc61b1076f37bf23dc12235506cbef640d408c3d4ece202700907d6160137db0",
+     "to": "inputs/prose/ja/ch12-04-testing-the-librarys-functionality.md"
+    },
+    {
+     "path": "src/ch12-05-working-with-environment-variables.md",
+     "sha256": "f87809d80f3062e75e42c6a31cfe5a1c8f07d609e4b6539ee98c71f9d15bdb40",
+     "to": "inputs/prose/ja/ch12-05-working-with-environment-variables.md"
+    },
+    {
+     "path": "src/ch12-06-writing-to-stderr-instead-of-stdout.md",
+     "sha256": "c9f24c20dca61d3ea1aadcf0e70af8b628ca61944ecb9c4211e037a6b448bc09",
+     "to": "inputs/prose/ja/ch12-06-writing-to-stderr-instead-of-stdout.md"
+    },
+    {
+     "path": "src/ch13-00-functional-features.md",
+     "sha256": "6ee7293e5b6a8df90ecb9e0e1a501a38756e4540a95967465069bb4ba590b070",
+     "to": "inputs/prose/ja/ch13-00-functional-features.md"
+    },
+    {
+     "path": "src/ch13-01-closures.md",
+     "sha256": "66a8be2a067ce0bbd490dfd7963dfda5f21ac0cf6c85d9b7710d5463d7b76958",
+     "to": "inputs/prose/ja/ch13-01-closures.md"
+    },
+    {
+     "path": "src/ch13-02-iterators.md",
+     "sha256": "726856964cf2134d96672789129acf82fbc29b2614ca3e8db38eb15281215fff",
+     "to": "inputs/prose/ja/ch13-02-iterators.md"
+    },
+    {
+     "path": "src/ch13-03-improving-our-io-project.md",
+     "sha256": "f0a9b64d7f7ecf4065e48321ea3328a4a39ff525572075f0ea2df78d603ab02e",
+     "to": "inputs/prose/ja/ch13-03-improving-our-io-project.md"
+    },
+    {
+     "path": "src/ch13-04-performance.md",
+     "sha256": "515fd4848d2c7de5ee70169bf8a2b475c99cec390d43fbe1196deffd7f7fbba6",
+     "to": "inputs/prose/ja/ch13-04-performance.md"
+    },
+    {
+     "path": "src/ch14-00-more-about-cargo.md",
+     "sha256": "511dad2b28488f6a633e9fe150deb2de499a3ca528a34664d65db2dbbb9b975f",
+     "to": "inputs/prose/ja/ch14-00-more-about-cargo.md"
+    },
+    {
+     "path": "src/ch14-01-release-profiles.md",
+     "sha256": "41bb01471642819349e046cab3268e1b817b91527c14abc7e0670489d9af1e50",
+     "to": "inputs/prose/ja/ch14-01-release-profiles.md"
+    },
+    {
+     "path": "src/ch14-02-publishing-to-crates-io.md",
+     "sha256": "cc2b863b07dd9df431ab2d3074437d11839fb6a4f9e711135699eb6f97b4e9fd",
+     "to": "inputs/prose/ja/ch14-02-publishing-to-crates-io.md"
+    },
+    {
+     "path": "src/ch14-03-cargo-workspaces.md",
+     "sha256": "e5d32c37bc9be5e750a4538647fd3fee32e730f5feffcaf013e8b97766392283",
+     "to": "inputs/prose/ja/ch14-03-cargo-workspaces.md"
+    },
+    {
+     "path": "src/ch14-04-installing-binaries.md",
+     "sha256": "40d8f554ee1795d54277f0c781211373a36f51949f10cb8147da2c26a367a2aa",
+     "to": "inputs/prose/ja/ch14-04-installing-binaries.md"
+    },
+    {
+     "path": "src/ch14-05-extending-cargo.md",
+     "sha256": "fddaba7104715098f570934861ab0148b3bdb8668d1bb9340c793dff7ae67a24",
+     "to": "inputs/prose/ja/ch14-05-extending-cargo.md"
+    },
+    {
+     "path": "src/ch15-00-smart-pointers.md",
+     "sha256": "9f740fa74c6b968f47eb7223c0b703a8b94ab050af3c70a7138718b78b3117dc",
+     "to": "inputs/prose/ja/ch15-00-smart-pointers.md"
+    },
+    {
+     "path": "src/ch15-01-box.md",
+     "sha256": "1357c07f912c2f3686c931d3ff39d50ea5a9f04f3508d14ee69da8012aedc968",
+     "to": "inputs/prose/ja/ch15-01-box.md"
+    },
+    {
+     "path": "src/ch15-02-deref.md",
+     "sha256": "9f4c22b740bb6439d55b91f1a26c89f46c37409e15600cd9349b29bc728d95b5",
+     "to": "inputs/prose/ja/ch15-02-deref.md"
+    },
+    {
+     "path": "src/ch15-03-drop.md",
+     "sha256": "50b5a9a8f7acdbbd07330b6fd8e24fc515880a728060afd12a08045517106898",
+     "to": "inputs/prose/ja/ch15-03-drop.md"
+    },
+    {
+     "path": "src/ch15-04-rc.md",
+     "sha256": "039fb50d6bd3bcbd93c58457fb3f15091fc6c71b02cebd577cfe52fe9e3d6941",
+     "to": "inputs/prose/ja/ch15-04-rc.md"
+    },
+    {
+     "path": "src/ch15-05-interior-mutability.md",
+     "sha256": "ef9fa2843ea568dfe07308e294d8cc7e59c006c8cc946e566448927157650b81",
+     "to": "inputs/prose/ja/ch15-05-interior-mutability.md"
+    },
+    {
+     "path": "src/ch15-06-reference-cycles.md",
+     "sha256": "f0aeaf06d25304888c637a2b4ea50d23f73a75aa298f3f212b23b765d1e06a1b",
+     "to": "inputs/prose/ja/ch15-06-reference-cycles.md"
+    },
+    {
+     "path": "src/ch16-00-concurrency.md",
+     "sha256": "8737348d161ca7c22f954f1e107a366de2811f17acdec6182f4faf9edd278872",
+     "to": "inputs/prose/ja/ch16-00-concurrency.md"
+    },
+    {
+     "path": "src/ch16-01-threads.md",
+     "sha256": "9ecda4d767416fc12daf65cb8aedac4a70046089144f597187b7cca94d0b5b51",
+     "to": "inputs/prose/ja/ch16-01-threads.md"
+    },
+    {
+     "path": "src/ch16-02-message-passing.md",
+     "sha256": "5cede13260dd06d786f9f83c1499b2c1dbe217b3cbb66b30d151aa97eac57853",
+     "to": "inputs/prose/ja/ch16-02-message-passing.md"
+    },
+    {
+     "path": "src/ch16-03-shared-state.md",
+     "sha256": "171eaf30c0bdc2a5f62f088b1993c42b657a4c57a24d101525a8a9c80a864cde",
+     "to": "inputs/prose/ja/ch16-03-shared-state.md"
+    },
+    {
+     "path": "src/ch16-04-extensible-concurrency-sync-and-send.md",
+     "sha256": "63d11110c411466b322efc997bc754e0fac0c9e6a0866bc11d2e1fefc4e180c7",
+     "to": "inputs/prose/ja/ch16-04-extensible-concurrency-sync-and-send.md"
+    },
+    {
+     "path": "src/ch17-00-oop.md",
+     "sha256": "7c750270c1b04d3e54b5b7881c65071f886643162bb13bc8d739f12f044c033c",
+     "to": "inputs/prose/ja/ch17-00-oop.md"
+    },
+    {
+     "path": "src/ch17-01-what-is-oo.md",
+     "sha256": "058a676599d1081849632d9f976b2ec45f027953703d68f46db9c34c04dc5b15",
+     "to": "inputs/prose/ja/ch17-01-what-is-oo.md"
+    },
+    {
+     "path": "src/ch17-02-trait-objects.md",
+     "sha256": "14186764dae35a34def52f191e7f6c45304841a1d4ed854d5128edbe94cde9d5",
+     "to": "inputs/prose/ja/ch17-02-trait-objects.md"
+    },
+    {
+     "path": "src/ch17-03-oo-design-patterns.md",
+     "sha256": "b5acb3d5dc83cf7b921bcdab6f7abbcc151cda398addf45616e8c42b84a16a79",
+     "to": "inputs/prose/ja/ch17-03-oo-design-patterns.md"
+    },
+    {
+     "path": "src/ch18-00-patterns.md",
+     "sha256": "705917ac27005066b59bea5fcea24859ed0c9c10b7aa16cb23bfac17df0db322",
+     "to": "inputs/prose/ja/ch18-00-patterns.md"
+    },
+    {
+     "path": "src/ch18-01-all-the-places-for-patterns.md",
+     "sha256": "9cf55a7b96de4fa220863a8dc51898e3c0f199acdc60903ce3c5fdbba63d5b08",
+     "to": "inputs/prose/ja/ch18-01-all-the-places-for-patterns.md"
+    },
+    {
+     "path": "src/ch18-02-refutability.md",
+     "sha256": "436e6060893c3300d387bf935dbd2f74f90b33ad4aa7d1c854c991efb53110b2",
+     "to": "inputs/prose/ja/ch18-02-refutability.md"
+    },
+    {
+     "path": "src/ch18-03-pattern-syntax.md",
+     "sha256": "1c88a1321118e26278eebd88721f8262d8c0878571e7f4f4ffe17afc3e05af24",
+     "to": "inputs/prose/ja/ch18-03-pattern-syntax.md"
+    },
+    {
+     "path": "src/ch19-00-advanced-features.md",
+     "sha256": "4f58016b4c52f936df1766fdd5b7bb0d9843e8f5d265b765f992dc78c8fed235",
+     "to": "inputs/prose/ja/ch19-00-advanced-features.md"
+    },
+    {
+     "path": "src/ch19-01-unsafe-rust.md",
+     "sha256": "b29fdc1cb24ebe659f2a340a8592f5d2edb9cc04581a0e6450094ad6eb9aa888",
+     "to": "inputs/prose/ja/ch19-01-unsafe-rust.md"
+    },
+    {
+     "path": "src/ch19-03-advanced-traits.md",
+     "sha256": "1cde6b40ef998e6214896f3ba3656f594026ebf88e84c3a866ec13c586fe10b2",
+     "to": "inputs/prose/ja/ch19-03-advanced-traits.md"
+    },
+    {
+     "path": "src/ch19-04-advanced-types.md",
+     "sha256": "28f62f473988cc280ed8399ec72081a0c83eac756635463c87f9549ffb1cb058",
+     "to": "inputs/prose/ja/ch19-04-advanced-types.md"
+    },
+    {
+     "path": "src/ch19-05-advanced-functions-and-closures.md",
+     "sha256": "a8212a7ca7ed624e27649f3f976f232e2284f9b936526d6acf0faed97c90c42e",
+     "to": "inputs/prose/ja/ch19-05-advanced-functions-and-closures.md"
+    },
+    {
+     "path": "src/ch19-06-macros.md",
+     "sha256": "a5c2104487b31d863842948748e26c5d2e75a0327cb8b4fda5e72b60b246e7f4",
+     "to": "inputs/prose/ja/ch19-06-macros.md"
+    },
+    {
+     "path": "src/ch20-00-final-project-a-web-server.md",
+     "sha256": "7f64460dcb12d1ecaf9b6452a7d24d6f6317c825ea21ec3364b85c79120b74c6",
+     "to": "inputs/prose/ja/ch20-00-final-project-a-web-server.md"
+    },
+    {
+     "path": "src/ch20-01-single-threaded.md",
+     "sha256": "a901ca1f320a9cc5d37b9bb85d819ea482d93678d4fa28e6242fd877ecc6d2d3",
+     "to": "inputs/prose/ja/ch20-01-single-threaded.md"
+    },
+    {
+     "path": "src/ch20-02-multithreaded.md",
+     "sha256": "a84d2e8091a7074f5c4abab90e4872b0914be49b32a63324af58323683d9505e",
+     "to": "inputs/prose/ja/ch20-02-multithreaded.md"
+    },
+    {
+     "path": "src/ch20-03-graceful-shutdown-and-cleanup.md",
+     "sha256": "be8de36413662d525604090009dba5f81847f02b7038935d829755d693b3dbfe",
+     "to": "inputs/prose/ja/ch20-03-graceful-shutdown-and-cleanup.md"
+    }
+   ]
+  },
+  {
+   "name": "prose-ru",
+   "repository": "https://github.com/rust-lang-ru/book",
+   "commit": "1bec6512e7475b20919b6266dc8596ba71298ff9",
+   "license": "MIT OR Apache-2.0",
+   "files": [
+    {
+     "path": "rustbook-ru/src/ch00-00-introduction.md",
+     "sha256": "e725825cf72ad4aecbe8b28c1ed1df77c3f3501f9b55204c459a35088a02e5e5",
+     "to": "inputs/prose/ru/ch00-00-introduction.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch01-00-getting-started.md",
+     "sha256": "8060caf2bb4627e3bd925298eb1036b0f5f8b62972c97c234706b5ba1ed4f69f",
+     "to": "inputs/prose/ru/ch01-00-getting-started.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch01-01-installation.md",
+     "sha256": "bf53639f0ac3a66339a819ba042cc511c0987fbeca368e4effd437018d71a1c2",
+     "to": "inputs/prose/ru/ch01-01-installation.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch01-02-hello-world.md",
+     "sha256": "74122731598766efbb599960a8dd889b248ddeaf8e94a0bed58a2ed1e3e0c20f",
+     "to": "inputs/prose/ru/ch01-02-hello-world.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch01-03-hello-cargo.md",
+     "sha256": "b1fe57bc2231379c32be96ee15978d786d95fc4006eaa4f588988eae5d38da99",
+     "to": "inputs/prose/ru/ch01-03-hello-cargo.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch02-00-guessing-game-tutorial.md",
+     "sha256": "e3cd2d85e0c52acb7e3aafd43f9209b09c68ae9fadd697a0a933481669cc1b11",
+     "to": "inputs/prose/ru/ch02-00-guessing-game-tutorial.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch03-00-common-programming-concepts.md",
+     "sha256": "42add3f947c931f9f0620afe979718cce222d1da61ab13fb318d2ef61474e971",
+     "to": "inputs/prose/ru/ch03-00-common-programming-concepts.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch03-01-variables-and-mutability.md",
+     "sha256": "8f13c83a936477484b9ff542cbf1e11d7954d866e57268e812908303db965e2c",
+     "to": "inputs/prose/ru/ch03-01-variables-and-mutability.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch03-02-data-types.md",
+     "sha256": "dbbb1497790fd802995da4792bfa1b80a43aba4f900f611d0c482c35cd16c419",
+     "to": "inputs/prose/ru/ch03-02-data-types.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch03-03-how-functions-work.md",
+     "sha256": "f9329049a6577fb3de727df5edbd238190c3c88f081cc6ef64d12633b0b70022",
+     "to": "inputs/prose/ru/ch03-03-how-functions-work.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch03-04-comments.md",
+     "sha256": "ffe78db086bee3279a82f2989bb729fdf0c7c813ba8cdfb12b366ffb192e9203",
+     "to": "inputs/prose/ru/ch03-04-comments.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch03-05-control-flow.md",
+     "sha256": "386a6d3f890c5b33e24558a8b1570fca9cc02f3938217394512a5314ec8ee4df",
+     "to": "inputs/prose/ru/ch03-05-control-flow.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch04-00-understanding-ownership.md",
+     "sha256": "56b097de101f7d9fbe022df5966afb6e9d17f3f6439f482d66a0a6ca7d6eb755",
+     "to": "inputs/prose/ru/ch04-00-understanding-ownership.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch04-01-what-is-ownership.md",
+     "sha256": "4f4650162bae81af104d1c2341b4b38c73a1a2b6600d1a9225ea022c6037b9d7",
+     "to": "inputs/prose/ru/ch04-01-what-is-ownership.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch04-02-references-and-borrowing.md",
+     "sha256": "6ac4ef151ba51d4cd45ed0710736e7cacdaf1ff627bd8337c5fbd939e89aaadb",
+     "to": "inputs/prose/ru/ch04-02-references-and-borrowing.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch04-03-slices.md",
+     "sha256": "7d30052060e58d2da5ef138c09ff050817282b3aeeddc26ac9ecc88b8a0ed91e",
+     "to": "inputs/prose/ru/ch04-03-slices.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch05-00-structs.md",
+     "sha256": "ff2ac076d3a1785c63f1ad8b501f4873935b9ce3cf827cb501b36433709e7635",
+     "to": "inputs/prose/ru/ch05-00-structs.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch05-01-defining-structs.md",
+     "sha256": "e14b3e569278a9f68a37ead3c8822643bbbdf955d3774967231488dad2406fa8",
+     "to": "inputs/prose/ru/ch05-01-defining-structs.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch05-02-example-structs.md",
+     "sha256": "4accb470b886d0b2062bdaa1ebb2860cb1ce0ce8881557eaa83db0602cb015e8",
+     "to": "inputs/prose/ru/ch05-02-example-structs.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch05-03-method-syntax.md",
+     "sha256": "23ea7c9bfa6e4bf376f4151b2c8f5b00381180646e6e3b329f4774e8cfdc9969",
+     "to": "inputs/prose/ru/ch05-03-method-syntax.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch06-00-enums.md",
+     "sha256": "7518bf4df30f45ca976260e1a8584c0f6beac540577351b3c311db993e46195d",
+     "to": "inputs/prose/ru/ch06-00-enums.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch06-01-defining-an-enum.md",
+     "sha256": "98e39e5ce5ebb3e79a4efd694d2227a0749ae708cce1c633b6f7f562e0d21d42",
+     "to": "inputs/prose/ru/ch06-01-defining-an-enum.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch06-02-match.md",
+     "sha256": "eedf64ab5b8f7bee6a81e57364f6c2cdc9dc7f6a3ea0cd924859a8fcb7b83ec4",
+     "to": "inputs/prose/ru/ch06-02-match.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch06-03-if-let.md",
+     "sha256": "a6bcf4c7758faedc16dcebaeb11a2e25813e2e4b1a4023c3d8bc0d43eb2650a0",
+     "to": "inputs/prose/ru/ch06-03-if-let.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
+     "sha256": "a605cd85c027218015d70c373db31a2ff6a93a8cde93ffe9223ef0780f68a972",
+     "to": "inputs/prose/ru/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch07-01-packages-and-crates.md",
+     "sha256": "4a1a706ae44ac0044b1c87a09e78e53534aa995f2a1545950994aa503f616701",
+     "to": "inputs/prose/ru/ch07-01-packages-and-crates.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch07-02-defining-modules-to-control-scope-and-privacy.md",
+     "sha256": "b8c88fea17e69daef7a149c1f78fb9add87e034a0855d91c45b37ae3671f726c",
+     "to": "inputs/prose/ru/ch07-02-defining-modules-to-control-scope-and-privacy.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+     "sha256": "5abc5c1c768f807892d95061ee617890ba3f599e37770571bd136ecffb70ceeb",
+     "to": "inputs/prose/ru/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+     "sha256": "0a4425710685c3652305794d383da74ae6001ff4dc84b4e4156ebef3c0a866ed",
+     "to": "inputs/prose/ru/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch07-05-separating-modules-into-different-files.md",
+     "sha256": "bef2e82f268bb12c9ccb736d33d8fae75933f597977f5a55d1e380d1cc84b28e",
+     "to": "inputs/prose/ru/ch07-05-separating-modules-into-different-files.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch08-00-common-collections.md",
+     "sha256": "f15a49f1902c49103a56222a471956d42350b52902974891fd5d32107efdfac1",
+     "to": "inputs/prose/ru/ch08-00-common-collections.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch08-01-vectors.md",
+     "sha256": "0a8ce9bfd7fbc976356bf11a376f56423e37327be519c91085be98fb8b611c37",
+     "to": "inputs/prose/ru/ch08-01-vectors.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch08-02-strings.md",
+     "sha256": "cfe8d1c4dbba4ec9cbcb279bf0a4b86338fd746ec564d18f3735fff8f20e8fe7",
+     "to": "inputs/prose/ru/ch08-02-strings.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch08-03-hash-maps.md",
+     "sha256": "96d9b5de163f58aa2be778f88c3fc85272d9ffd6e7106dfc28f97746c80ce944",
+     "to": "inputs/prose/ru/ch08-03-hash-maps.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch09-00-error-handling.md",
+     "sha256": "864ceef2af09d89a0d18d335e2f275a67f5aa1d013990095957eb2378731bf9e",
+     "to": "inputs/prose/ru/ch09-00-error-handling.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch09-01-unrecoverable-errors-with-panic.md",
+     "sha256": "a57ad4b1e2f1db13a3d72d9ed07f43cdc279cded0ce5d848f9c96a43fab38fab",
+     "to": "inputs/prose/ru/ch09-01-unrecoverable-errors-with-panic.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch09-02-recoverable-errors-with-result.md",
+     "sha256": "d9c5670980251d53e523e373205003a952ba69fe5cf9fa99eacf18bf641eac86",
+     "to": "inputs/prose/ru/ch09-02-recoverable-errors-with-result.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch09-03-to-panic-or-not-to-panic.md",
+     "sha256": "e8c50917c2a7207a186f645a735bef2d5710d2d085959cd2e99d8006d6de6c60",
+     "to": "inputs/prose/ru/ch09-03-to-panic-or-not-to-panic.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch10-00-generics.md",
+     "sha256": "07a924877ff7e8254ad14a7ac4c2b19f7954f8ecd081587c81ac104bf994b385",
+     "to": "inputs/prose/ru/ch10-00-generics.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch10-01-syntax.md",
+     "sha256": "8b52786efce65fd016f8fe132aabaf44404b9cbbbe2d0bf9b0336d6068aa99f9",
+     "to": "inputs/prose/ru/ch10-01-syntax.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch10-02-traits.md",
+     "sha256": "791baf3d0d043383543b183005036514985a7a50f4404ec08d86a2fcdf337ed4",
+     "to": "inputs/prose/ru/ch10-02-traits.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch10-03-lifetime-syntax.md",
+     "sha256": "23055e158fd2ea90f32e95ea41ea16e1d3769e02ccdff7b19359df8ee7201f8a",
+     "to": "inputs/prose/ru/ch10-03-lifetime-syntax.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch11-00-testing.md",
+     "sha256": "e9c66b6d65d3dd4b901ee23fd8bee372e5c938962f17a8a6322a006f7c7e8a41",
+     "to": "inputs/prose/ru/ch11-00-testing.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch11-01-writing-tests.md",
+     "sha256": "ffe7153b33a263a2329323d50b9999484077015aa3837c926bb193ee88ffc3f4",
+     "to": "inputs/prose/ru/ch11-01-writing-tests.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch11-02-running-tests.md",
+     "sha256": "d2a7c4b3e0eefbb93cc1bb5e5268532887ffaf8130c44a1b9cecb29e646e377c",
+     "to": "inputs/prose/ru/ch11-02-running-tests.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch11-03-test-organization.md",
+     "sha256": "a17501beebc1b2cdb668c1d54ae7400993f4491f0a18a714ddc9411c784dd191",
+     "to": "inputs/prose/ru/ch11-03-test-organization.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch12-00-an-io-project.md",
+     "sha256": "593ae3016b29e1dc347f6d21757d99078e5208f674700a3992ce342a6c2567fd",
+     "to": "inputs/prose/ru/ch12-00-an-io-project.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch12-01-accepting-command-line-arguments.md",
+     "sha256": "0891ac61c03b96bd349b8684c0b643988f7a2816a12fcac10c658912375ba898",
+     "to": "inputs/prose/ru/ch12-01-accepting-command-line-arguments.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch12-02-reading-a-file.md",
+     "sha256": "b0982a9787bd87bbbe7fe366d318c111c8e00b01bd662a412557ccb2e05addd0",
+     "to": "inputs/prose/ru/ch12-02-reading-a-file.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch12-03-improving-error-handling-and-modularity.md",
+     "sha256": "c9996e5283fbee3c82f3eb7cad1b8a86e15da66c8ec186d1b961824ea19b5088",
+     "to": "inputs/prose/ru/ch12-03-improving-error-handling-and-modularity.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch12-04-testing-the-librarys-functionality.md",
+     "sha256": "9dfcbba26876420db3587efbb4c5031365584005827425b793c25b70149dab19",
+     "to": "inputs/prose/ru/ch12-04-testing-the-librarys-functionality.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch12-05-working-with-environment-variables.md",
+     "sha256": "02b48c69d20fa61c497f849383e523c5e97070e801b3f4704f10dfa57754f125",
+     "to": "inputs/prose/ru/ch12-05-working-with-environment-variables.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch12-06-writing-to-stderr-instead-of-stdout.md",
+     "sha256": "bf2427306790c7ab1db80bc98d79ff178d621b1c945a449b288a5abb884d96f7",
+     "to": "inputs/prose/ru/ch12-06-writing-to-stderr-instead-of-stdout.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch13-00-functional-features.md",
+     "sha256": "1649e901ef8ff1aa30af6b784e434d3649ebdea6afd9f31140d60486536020ff",
+     "to": "inputs/prose/ru/ch13-00-functional-features.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch13-01-closures.md",
+     "sha256": "25db99584ee33b596a71cb3d206195508f61ee2a0ea73cf1b8ae0e53b5554b70",
+     "to": "inputs/prose/ru/ch13-01-closures.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch13-02-iterators.md",
+     "sha256": "a4d54ed995b473477c4b49979e9be8518adf3d738a68b2032d8c3adbedb525b0",
+     "to": "inputs/prose/ru/ch13-02-iterators.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch13-03-improving-our-io-project.md",
+     "sha256": "41d34d2739218e37c3bb92ace110d81f93b46086c41b4adbb7f0775158df897f",
+     "to": "inputs/prose/ru/ch13-03-improving-our-io-project.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch13-04-performance.md",
+     "sha256": "1b1e99abd33f2ff8b0fba2f8ef52fdda048d7ea360a52cd8e02369821866a0be",
+     "to": "inputs/prose/ru/ch13-04-performance.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch14-00-more-about-cargo.md",
+     "sha256": "dfd212bdb96eebba803c34b1bae05c333c13bff93cfb298e0320b5c50f1cc4bd",
+     "to": "inputs/prose/ru/ch14-00-more-about-cargo.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch14-01-release-profiles.md",
+     "sha256": "64611f51dcaeaef126df091075d2ecaba0087d1eb3a6f04e79029fd59bcaf818",
+     "to": "inputs/prose/ru/ch14-01-release-profiles.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch14-02-publishing-to-crates-io.md",
+     "sha256": "fc3da0b135c080f068b4c89302684a2632b05a953adeed5fc918fbb55897b5c5",
+     "to": "inputs/prose/ru/ch14-02-publishing-to-crates-io.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch14-03-cargo-workspaces.md",
+     "sha256": "0b097cb48aaf81d9b6a8e8fbb056816b313bd6027791c781c3204387fc230bb9",
+     "to": "inputs/prose/ru/ch14-03-cargo-workspaces.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch14-04-installing-binaries.md",
+     "sha256": "80ec9dc528224787aa2a82a1529056b48be7a092b88c6e1bba80b490088b54e3",
+     "to": "inputs/prose/ru/ch14-04-installing-binaries.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch14-05-extending-cargo.md",
+     "sha256": "894956da531d2916ebd0013e68e206267a10507a478f6c5247c406b3bb36e235",
+     "to": "inputs/prose/ru/ch14-05-extending-cargo.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch15-00-smart-pointers.md",
+     "sha256": "645b0e3233b1bfa371152ec11a83bdc4572dff995f044774f2063e95f3caf280",
+     "to": "inputs/prose/ru/ch15-00-smart-pointers.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch15-01-box.md",
+     "sha256": "8d80830a047da442623ced9cf00db910d3b8ef3cdbba2ad803d90826d096e30a",
+     "to": "inputs/prose/ru/ch15-01-box.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch15-02-deref.md",
+     "sha256": "9eecc4f0dba4e6dda45e4c4421d7adcc8ca8089579c70c65039489adca43afc3",
+     "to": "inputs/prose/ru/ch15-02-deref.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch15-03-drop.md",
+     "sha256": "20ed96112b4fe369d38e4382176c030569d4546cb5be5789601318ed237f9e78",
+     "to": "inputs/prose/ru/ch15-03-drop.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch15-04-rc.md",
+     "sha256": "1c78ee3daf84649545c4ca1f8b47919dbfaccf6d918ce54a3cce2aacf163e16e",
+     "to": "inputs/prose/ru/ch15-04-rc.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch15-05-interior-mutability.md",
+     "sha256": "6bd74c55ba32eecf7ffc5f2c4afabda3f5cd9d582807ac440b91e9712ccc7646",
+     "to": "inputs/prose/ru/ch15-05-interior-mutability.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch15-06-reference-cycles.md",
+     "sha256": "0f9b71a7dfa67f38887830a582f4a730667d9ba613d1ee7f9e83f1405ff2d504",
+     "to": "inputs/prose/ru/ch15-06-reference-cycles.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch16-00-concurrency.md",
+     "sha256": "71a61478192a8c91afc0f692cd11e2e76522f67a576070b64cf9a053519e43f9",
+     "to": "inputs/prose/ru/ch16-00-concurrency.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch16-01-threads.md",
+     "sha256": "817a2618826a5a68130cb805bf214807798bb5d10cff5a49ac1fd03f5f32af8b",
+     "to": "inputs/prose/ru/ch16-01-threads.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch16-02-message-passing.md",
+     "sha256": "8c058e3524113db6b7cf7e2c312b94c0b0a6754b71ff214d1f15b95a5f6c9ab5",
+     "to": "inputs/prose/ru/ch16-02-message-passing.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch16-03-shared-state.md",
+     "sha256": "15af371d1db1fbabc062c2a4df06ac993ff00c4bc6ae395ad19f1c8cc287d94d",
+     "to": "inputs/prose/ru/ch16-03-shared-state.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch16-04-extensible-concurrency-sync-and-send.md",
+     "sha256": "0fe17eed6a5d0070eb7e392c15ec6edf2e803d1e6dbcd30837e3dd9e63506ef1",
+     "to": "inputs/prose/ru/ch16-04-extensible-concurrency-sync-and-send.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch17-00-oop.md",
+     "sha256": "fff0d1db1ea5d3500c93dfd4521a4fbe74b26f29565f4e1dae99fcfb62f45d81",
+     "to": "inputs/prose/ru/ch17-00-oop.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch17-01-what-is-oo.md",
+     "sha256": "b7b775ba824a081feb41a98d4024cfbdfebc56704172b7481e9109c224c785c5",
+     "to": "inputs/prose/ru/ch17-01-what-is-oo.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch17-02-trait-objects.md",
+     "sha256": "c92fb2f2ff34d342b6c47102e08757ad62aa1375884c71fb77032f7ae5783e13",
+     "to": "inputs/prose/ru/ch17-02-trait-objects.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch17-03-oo-design-patterns.md",
+     "sha256": "3406b25c27b08a896ee2148206abb1efc2d384b57a1104930231ebf02ecbef31",
+     "to": "inputs/prose/ru/ch17-03-oo-design-patterns.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch18-00-patterns.md",
+     "sha256": "344e1fdeae0ce62dfe5fbb4e2a211320c499fddf0fc457b4215e139178223eab",
+     "to": "inputs/prose/ru/ch18-00-patterns.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch18-01-all-the-places-for-patterns.md",
+     "sha256": "31362b1b6367401399f91b7dddf711f331560d87361158d46fd2d08f60e72d91",
+     "to": "inputs/prose/ru/ch18-01-all-the-places-for-patterns.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch18-02-refutability.md",
+     "sha256": "4f080a9fdb356ba45196479d21c0a0638bab9ae79a42079dbeb1570c90db7dcc",
+     "to": "inputs/prose/ru/ch18-02-refutability.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch18-03-pattern-syntax.md",
+     "sha256": "aba6599906a681b15ba42c6d44202fff97dd5e7f7734031c18ddc8bf9a559925",
+     "to": "inputs/prose/ru/ch18-03-pattern-syntax.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch19-00-advanced-features.md",
+     "sha256": "604723f240675902a73aee2775b61a9d561e22d571cd97fa66c8c3402ba08365",
+     "to": "inputs/prose/ru/ch19-00-advanced-features.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch19-01-unsafe-rust.md",
+     "sha256": "30b0c3e7fd3715dfff7b88308bb197d3984032106ca5af3cb9bece8564bbfb97",
+     "to": "inputs/prose/ru/ch19-01-unsafe-rust.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch19-03-advanced-traits.md",
+     "sha256": "598dff10fea5db5b024ba5d583ca59b45f22930488017b4d82c297185089fc41",
+     "to": "inputs/prose/ru/ch19-03-advanced-traits.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch19-04-advanced-types.md",
+     "sha256": "92667afb324134abf79c8440bc0651d3f198f1747279299ec410986ecc6d04de",
+     "to": "inputs/prose/ru/ch19-04-advanced-types.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch19-05-advanced-functions-and-closures.md",
+     "sha256": "4917bb9e9fb24243a407c9d5c8fd552e6670c5a2df5bb1b4fa2ff6d1f91107b4",
+     "to": "inputs/prose/ru/ch19-05-advanced-functions-and-closures.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch19-06-macros.md",
+     "sha256": "f41f68602bf9c5056de42ac3f73f468eb10dcb32182ba305c44084e88c2c07ce",
+     "to": "inputs/prose/ru/ch19-06-macros.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch20-00-final-project-a-web-server.md",
+     "sha256": "ff86ed8301cddb3f6d64c4f94749c2fe976f108bbee18f01e431b17dfbe2df01",
+     "to": "inputs/prose/ru/ch20-00-final-project-a-web-server.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch20-01-single-threaded.md",
+     "sha256": "907b01e60feb06c8514f6e87f22d6c563d1890d965299236416ad2e01e6cedbe",
+     "to": "inputs/prose/ru/ch20-01-single-threaded.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch20-02-multithreaded.md",
+     "sha256": "6e55d8c59676a75d20f63e1655ea05aa6cfa8eee718f11c6720c5721752d4731",
+     "to": "inputs/prose/ru/ch20-02-multithreaded.md"
+    },
+    {
+     "path": "rustbook-ru/src/ch20-03-graceful-shutdown-and-cleanup.md",
+     "sha256": "10892542eec4b5e54d0f1b77090376ae821ec27a268e6df7aa90770dfcdbf667",
+     "to": "inputs/prose/ru/ch20-03-graceful-shutdown-and-cleanup.md"
+    }
+   ]
+  }
+ ],
+ "downloads": [
+  {
+   "name": "pandoc",
+   "release": "3.9",
+   "license": "GPL-2.0-or-later",
+   "url": "https://github.com/jgm/pandoc/releases/download/3.9/pandoc-3.9-linux-amd64.tar.gz",
+   "sha256": "872a10c7ec29d5278831d855b11bd4ade0df4d5ec9a089a3197bc63a37eb4003",
+   "member": "pandoc-3.9/bin/pandoc",
+   "member_sha256": "decd3dd11a3fe0c16ce56443343ec53adde6fbed6f97d7f56f06b1c424248e7b",
+   "to": "engines/pandoc/pandoc"
+  }
+ ]
+}

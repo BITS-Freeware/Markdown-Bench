@@ -1,0 +1,22 @@
+# Fetched or generated. Rebuild with tools/fetch_sources.py, tools/fetch_real.py,
+# tools/fetch_heldout.py, engines/setup.sh, and tools/prepare.py.
+/dl/
+/inputs/
+/results/
+/logs/
+/engines/zmark-src/
+/engines/c/*-bench
+/engines/go/gobench
+/engines/dotnet/bin/
+/engines/dotnet/obj/
+/engines/dotnet/out/
+/engines/java/classes/
+/engines/java/lib/
+/engines/js/node_modules/
+/engines/pandoc/pandoc
+/engines/php/vendor/
+/engines/py/venv/
+/engines/ruby/gems/
+/engines/*/target/
+__pycache__/
+.ruff_cache/

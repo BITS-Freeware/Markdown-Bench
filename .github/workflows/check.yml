@@ -1,0 +1,43 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The same script a contributor runs before pushing: lint, the manifest
+  # check, and the tools' tests. It builds no engine.
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install ruff
+        run: pipx install ruff==0.16.9
+      - name: Run the checks
+        run: sh scripts/check.sh
+
+  # Builds the reference environment and, inside it, every engine, then runs
+  # the conformance phase end to end. Nothing is timed here: a shared runner
+  # cannot give timings that mean anything.
+  engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build the reference environment
+        run: docker build --tag markdown-bench .
+      - name: Fetch, build, and score every engine
+        run: docker run --rm --volume "$PWD":/bench --workdir /bench markdown-bench sh scripts/smoke.sh

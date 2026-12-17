@@ -1,0 +1,11 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+<groupId>bench</groupId><artifactId>battery</artifactId><version>1</version>
+<properties><cm>0.33.0</cm><maven.compiler.release>17</maven.compiler.release></properties>
+<dependencies>
+<dependency><groupId>org.commonmark</groupId><artifactId>commonmark</artifactId><version>${cm}</version></dependency>
+<dependency><groupId>org.commonmark</groupId><artifactId>commonmark-ext-gfm-tables</artifactId><version>${cm}</version></dependency>
+<dependency><groupId>org.commonmark</groupId><artifactId>commonmark-ext-gfm-strikethrough</artifactId><version>${cm}</version></dependency>
+<dependency><groupId>org.commonmark</groupId><artifactId>commonmark-ext-autolink</artifactId><version>${cm}</version></dependency>
+<dependency><groupId>org.commonmark</groupId><artifactId>commonmark-ext-task-list-items</artifactId><version>${cm}</version></dependency>
+<dependency><groupId>com.vladsch.flexmark</groupId><artifactId>flexmark-all</artifactId><version>0.64.8</version></dependency>
+</dependencies></project>

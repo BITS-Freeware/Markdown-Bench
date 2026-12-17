@@ -1,0 +1,24 @@
+{
+ "about": "The toolchain the published results were measured with. tools/check_env.py compares the installed tools against this file; results/versions.json records what a run really used. The Dockerfile builds this environment.",
+ "system": "Ubuntu 24.04, x86-64",
+ "tools": {
+  "rustc": "1.97.0",
+  "gcc": "13.3.0",
+  "go": "1.24.7",
+  "node": "22.23.5",
+  "dotnet": "8.0.134",
+  "java": "21.0.13.1",
+  "maven": "3.9.11",
+  "php": "8.3.6",
+  "composer": "2.8.12",
+  "python": "3.13.18",
+  "ruby": "3.3.6",
+  "valgrind": "3.22.0"
+ },
+ "notes": {
+  "python": "CPython as built by python-build-standalone (profile-guided, link-time, and BOLT optimization), installed with uv. A distribution's own build of the same version can be slower.",
+  "ruby": "Built from source with the default flags (-O3), without YJIT.",
+  "php": "With the opcache extension; the harness turns on the tracing JIT.",
+  "java": "OpenJDK from the system packages."
+ }
+}

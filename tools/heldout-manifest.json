@@ -1,0 +1,4202 @@
+[
+{
+"file": "changelog/addr2line.md",
+"crate": "addr2line",
+"version": "0.27.1",
+"path": "CHANGELOG.md",
+"sha256": "fb5d4d5ac551cac29ec29efc95793f16d3daf9daef9f60bbb2968204a1b2fe50"
+},
+{
+"file": "changelog/adler2.md",
+"crate": "adler2",
+"version": "2.0.1",
+"path": "CHANGELOG.md",
+"sha256": "04fa29ec6eb6b05b706247ecac2cbc7075792dbfcea0bf52715782cf42132e94"
+},
+{
+"file": "changelog/aead.md",
+"crate": "aead",
+"version": "0.6.1",
+"path": "CHANGELOG.md",
+"sha256": "449fbb0fbfbf401b5e1d4b8383d1938b981d2bb03940109993b9e1811cdbe4f3"
+},
+{
+"file": "changelog/aes.md",
+"crate": "aes",
+"version": "0.9.4",
+"path": "CHANGELOG.md",
+"sha256": "85a68adfa6d5e81238d5fc1b2a98a571440ad9ce19821d2cf9c6b796c3792108"
+},
+{
+"file": "changelog/arc-swap.md",
+"crate": "arc-swap",
+"version": "1.9.5",
+"path": "CHANGELOG.md",
+"sha256": "26f73126f8aca875fdc17ec1c417cedef0ccb3093e5a56e6d8ac88512a330625"
+},
+{
+"file": "changelog/arrayvec.md",
+"crate": "arrayvec",
+"version": "0.7.9",
+"path": "CHANGELOG.md",
+"sha256": "bb40c949cea501452942e4755af8bb1b0acc7407373ab892b7de9da692df5065"
+},
+{
+"file": "changelog/async-channel.md",
+"crate": "async-channel",
+"version": "2.5.0",
+"path": "CHANGELOG.md",
+"sha256": "cf0f1ed9633cb79eaae0eebba3d40430321a180522a3f9fdc2a1c2b89cf0c21d"
+},
+{
+"file": "changelog/async-compression.md",
+"crate": "async-compression",
+"version": "0.4.54",
+"path": "CHANGELOG.md",
+"sha256": "82c76228a296f02d5d5fdd38c3515656c5fd9313ec74d59da99e2656993993e2"
+},
+{
+"file": "changelog/async-lock.md",
+"crate": "async-lock",
+"version": "3.5.0",
+"path": "CHANGELOG.md",
+"sha256": "51a6917d9fcd848f44eab6948aba7a53ae36143bcfcdcfb1dbd24e0ff7d46cff"
+},
+{
+"file": "changelog/atty.md",
+"crate": "atty",
+"version": "0.2.14",
+"path": "CHANGELOG.md",
+"sha256": "70db121262d72acc472ad1a90b78c42de570820e65b566c6b9339b62e636d572"
+},
+{
+"file": "changelog/axum-core.md",
+"crate": "axum-core",
+"version": "0.5.6",
+"path": "CHANGELOG.md",
+"sha256": "346edcbb253fa2bdc3737392e66fbabd7eafb429a21e99c111b301e4cf5f16f2"
+},
+{
+"file": "changelog/axum.md",
+"crate": "axum",
+"version": "0.8.9",
+"path": "CHANGELOG.md",
+"sha256": "3226641ee081e76ef9d0591bc080f9b3881846354ffaaf2aad9018bd662df6b5"
+},
+{
+"file": "changelog/backtrace.md",
+"crate": "backtrace",
+"version": "0.3.77",
+"path": "CHANGELOG.md",
+"sha256": "55d279f7dd0ddca1fc12a57b23e3ebbe984bf0ff1f700d79a8852f4503e55991"
+},
+{
+"file": "changelog/base16ct.md",
+"crate": "base16ct",
+"version": "1.0.0",
+"path": "CHANGELOG.md",
+"sha256": "b2e1c87ae9da42e56f8c3870a60d04c16fab092c3b6da647c863cda01e18011a"
+},
+{
+"file": "changelog/base64ct.md",
+"crate": "base64ct",
+"version": "1.8.3",
+"path": "CHANGELOG.md",
+"sha256": "983a8a4b94fd02e47bb5413393240e8e7da2f5cf39907a501efb46b68e83e103"
+},
+{
+"file": "changelog/bit-set.md",
+"crate": "bit-set",
+"version": "0.11.1",
+"path": "RELEASES.md",
+"sha256": "b0b80e93bbfffd37f26b58ad76f37eb08c4cb80bb27fde689542913c2293b233"
+},
+{
+"file": "changelog/bitflags.md",
+"crate": "bitflags",
+"version": "2.13.2",
+"path": "CHANGELOG.md",
+"sha256": "56f3b2d0256fbd617d6a9565175f062b9c36ecf220cdbb3575f3e1110a73b3f7"
+},
+{
+"file": "changelog/block-buffer.md",
+"crate": "block-buffer",
+"version": "0.12.2",
+"path": "CHANGELOG.md",
+"sha256": "805f0c109c5625081ecea533a87e3e1e39d565ec4044fae3bc4e908d85be5b1c"
+},
+{
+"file": "changelog/bumpalo.md",
+"crate": "bumpalo",
+"version": "3.20.4",
+"path": "CHANGELOG.md",
+"sha256": "a43fb4c86fac30c156a4105a1e02fb4936d215295412d67db2e951cf876953ac"
+},
+{
+"file": "changelog/byteorder.md",
+"crate": "byteorder",
+"version": "1.5.1",
+"path": "CHANGELOG.md",
+"sha256": "c1cb69be6db5933c4bb4ebb6591e0fe3e7b97d491face3abcf947383c218bb31"
+},
+{
+"file": "changelog/bytes.md",
+"crate": "bytes",
+"version": "1.12.2",
+"path": "CHANGELOG.md",
+"sha256": "73f25a9cb41a649f80cab7d063b8f902ff9d10a33a7b4037713174deab052b1b"
+},
+{
+"file": "changelog/camino.md",
+"crate": "camino",
+"version": "1.2.6",
+"path": "CHANGELOG.md",
+"sha256": "2b2c8c182fe6b7a660b18ce19b0136ca1c8359a31d5b1541e26777842fd27abf"
+},
+{
+"file": "changelog/cargo_metadata.md",
+"crate": "cargo_metadata",
+"version": "0.23.1",
+"path": "CHANGELOG.md",
+"sha256": "2299f5639c1014e34cbbff8e09e54e5b784585e5db9f0f581d51f3bedf33a304"
+},
+{
+"file": "changelog/cast.md",
+"crate": "cast",
+"version": "0.3.0",
+"path": "CHANGELOG.md",
+"sha256": "6d46efd1132fccc4f659a6804030d7b54a1dd5ccbd8d24115128190e7e61d0ab"
+},
+{
+"file": "changelog/cc.md",
+"crate": "cc",
+"version": "1.14.0",
+"path": "CHANGELOG.md",
+"sha256": "1134689318fcd554c1f8cb41304b829f5fa10e99f8c5ce366afdb39290878f98"
+},
+{
+"file": "changelog/cfg-if.md",
+"crate": "cfg-if",
+"version": "1.0.5",
+"path": "CHANGELOG.md",
+"sha256": "6b441001a1f4c3c1bf54a1a52a37bfecfd235dfd79605c32d83ef99da2c5af7b"
+},
+{
+"file": "changelog/chacha20.md",
+"crate": "chacha20",
+"version": "0.10.2",
+"path": "CHANGELOG.md",
+"sha256": "62b490baa02637dc7810a52716a1b7c2cdbce591fab695df87d843857cdd47cd"
+},
+{
+"file": "changelog/cipher.md",
+"crate": "cipher",
+"version": "0.5.2",
+"path": "CHANGELOG.md",
+"sha256": "a8a99f9731115fa0eb271e2e687bfc580315648c5789b9559ad83e80e591db72"
+},
+{
+"file": "changelog/clang-sys.md",
+"crate": "clang-sys",
+"version": "1.9.1",
+"path": "CHANGELOG.md",
+"sha256": "d9d0654947196e04382ef854e749a9e9177a7d76edeff88b4c40127f3c35f229"
+},
+{
+"file": "changelog/cmake.md",
+"crate": "cmake",
+"version": "0.1.58",
+"path": "CHANGELOG.md",
+"sha256": "84f701d46a86fc011de877c416e020ff00771f46b07a5c323e7ff2081d27dac6"
+},
+{
+"file": "changelog/combine.md",
+"crate": "combine",
+"version": "4.6.10",
+"path": "CHANGELOG.md",
+"sha256": "609842cc44464adbdc96fb5bd7defdb16870ddfb46a63bc90b99c2f1b8b40970"
+},
+{
+"file": "changelog/concurrent-queue.md",
+"crate": "concurrent-queue",
+"version": "2.5.0",
+"path": "CHANGELOG.md",
+"sha256": "e9a4a11edce8b62146fdade24e1a74ee624601b2efcaa7035359c464a1ff7ff7"
+},
+{
+"file": "changelog/console.md",
+"crate": "console",
+"version": "0.16.8",
+"path": "CHANGELOG.md",
+"sha256": "38259591ad24ff6f6d37edd7ea27cfb53a38b8920ad62cd48a20ff79386ccf02"
+},
+{
+"file": "changelog/const-oid.md",
+"crate": "const-oid",
+"version": "0.10.3",
+"path": "CHANGELOG.md",
+"sha256": "3fbac91f1dfebd9df795628646ee3bf1d9aedff0159aa5c8f4358d4f7d442af8"
+},
+{
+"file": "changelog/convert_case.md",
+"crate": "convert_case",
+"version": "0.12.0",
+"path": "CHANGELOG.md",
+"sha256": "d38a1de6440b06a73ce12641570d1f0b664a25b8f47d6935993c7d2b8edf1081"
+},
+{
+"file": "changelog/cookie.md",
+"crate": "cookie",
+"version": "0.18.4",
+"path": "CHANGELOG.md",
+"sha256": "ef5863e7500abb7023d8b437a2447caae993d50783ae430b926ac30e25667acb"
+},
+{
+"file": "changelog/cpufeatures.md",
+"crate": "cpufeatures",
+"version": "0.3.2",
+"path": "CHANGELOG.md",
+"sha256": "8ae45eb0f391de90f271fae09277aa4241ceb3e6a45f34b918255614ba167f62"
+},
+{
+"file": "changelog/criterion.md",
+"crate": "criterion",
+"version": "0.8.2",
+"path": "CHANGELOG.md",
+"sha256": "f8eb13310388ac63913e9bec4c6aebe1903ef80cb9dd1bc0df18075c046f9a62"
+},
+{
+"file": "changelog/crossbeam-channel.md",
+"crate": "crossbeam-channel",
+"version": "0.5.17",
+"path": "CHANGELOG.md",
+"sha256": "3eca5343bb8104c303e7e9a6d10c387bc51eff23c6353ee0b2b7023cc004076c"
+},
+{
+"file": "changelog/crossbeam-deque.md",
+"crate": "crossbeam-deque",
+"version": "0.8.8",
+"path": "CHANGELOG.md",
+"sha256": "627e826d399d84c54e1a73c30ec497eb880cf16459f236b9cce88d8ac67952df"
+},
+{
+"file": "changelog/crossbeam-epoch.md",
+"crate": "crossbeam-epoch",
+"version": "0.9.21",
+"path": "CHANGELOG.md",
+"sha256": "ebe3570ade82a6e2f140d7765071314cfdb2981a020f46da8f8816beec321abe"
+},
+{
+"file": "changelog/crossbeam-queue.md",
+"crate": "crossbeam-queue",
+"version": "0.3.14",
+"path": "CHANGELOG.md",
+"sha256": "be0edfb738d816186fee8168dab8b9e4f5fb0fd87067baf758ebe793787a895c"
+},
+{
+"file": "changelog/crossbeam-utils.md",
+"crate": "crossbeam-utils",
+"version": "0.8.23",
+"path": "CHANGELOG.md",
+"sha256": "3babdb7c3069362445a23c0556019deb50438b1ebb404de85629b8dc7f05d0bb"
+},
+{
+"file": "changelog/crypto-bigint.md",
+"crate": "crypto-bigint",
+"version": "0.7.12",
+"path": "CHANGELOG.md",
+"sha256": "f18ee4ceecaca9827150eebb64df90ff15fdcf42b92d592e9133577a7c22c806"
+},
+{
+"file": "changelog/crypto-common.md",
+"crate": "crypto-common",
+"version": "0.2.2",
+"path": "CHANGELOG.md",
+"sha256": "b05d54e55e67fe15ebadce31b4e1562cdaf0c872456c300bf41cec8a4491e4db"
+},
+{
+"file": "changelog/ctr.md",
+"crate": "ctr",
+"version": "0.10.1",
+"path": "CHANGELOG.md",
+"sha256": "f12380dc69c96f2262d2bf8d01cd0a1dc2a43e3ccaa2cf08646a256fdb200abe"
+},
+{
+"file": "changelog/curve25519-dalek.md",
+"crate": "curve25519-dalek",
+"version": "5.1.0",
+"path": "CHANGELOG.md",
+"sha256": "9a1018572466968a091f64eb616610073fe5d72d141a64447c23b28fd81038f0"
+},
+{
+"file": "changelog/darling.md",
+"crate": "darling",
+"version": "0.24.1",
+"path": "CHANGELOG.md",
+"sha256": "bc40b058a7fa433ad5f08653c4e312714a714b93b05e0cc3d15fbcd1ba96eccd"
+},
+{
+"file": "changelog/der.md",
+"crate": "der",
+"version": "0.8.3",
+"path": "CHANGELOG.md",
+"sha256": "4daf8eab05a8fe4e90473483f0008676d8e5a5f881423d595af474e00697a969"
+},
+{
+"file": "changelog/derive_more.md",
+"crate": "derive_more",
+"version": "2.1.1",
+"path": "CHANGELOG.md",
+"sha256": "a10385c576c5627a2c31db831cfa33ae44518855f646012d77bfd014aab8eba1"
+},
+{
+"file": "changelog/digest.md",
+"crate": "digest",
+"version": "0.11.3",
+"path": "CHANGELOG.md",
+"sha256": "55c26d7bbd126aaf9eb82d621c0f41df14053209d70aebeafd772c9289ff1111"
+},
+{
+"file": "changelog/displaydoc.md",
+"crate": "displaydoc",
+"version": "0.2.7",
+"path": "CHANGELOG.md",
+"sha256": "0483b1c5ece90e1da5cf17d41775860d1405884129b4fb30b1aa10eb5b52810b"
+},
+{
+"file": "changelog/ecdsa.md",
+"crate": "ecdsa",
+"version": "0.17.1",
+"path": "CHANGELOG.md",
+"sha256": "bbe81062d3507d0c6c23ccf29bd94e7d813a97c519cf9b683ce8f98725021e44"
+},
+{
+"file": "changelog/ed25519-dalek.md",
+"crate": "ed25519-dalek",
+"version": "3.0.0",
+"path": "CHANGELOG.md",
+"sha256": "4efcff328d405f770cd5971480064d9d015af4f305e8b9cb800c57653f41053c"
+},
+{
+"file": "changelog/ed25519.md",
+"crate": "ed25519",
+"version": "3.0.0",
+"path": "CHANGELOG.md",
+"sha256": "abfd7581856a2d962c777ada2d298678e1ddfd151202853bedbf66694b3c12ab"
+},
+{
+"file": "changelog/either.md",
+"crate": "either",
+"version": "1.19.0",
+"path": "RELEASES.md",
+"sha256": "f1bc710d3a6f866e1c6e556f4433f87eee312e3ab3dda3f06d5c940f784ca303"
+},
+{
+"file": "changelog/elliptic-curve.md",
+"crate": "elliptic-curve",
+"version": "0.14.3",
+"path": "CHANGELOG.md",
+"sha256": "2706a82d5557d845065349b7db7b55ba1c7c7d11ce74601acfa1c122c68c07b8"
+},
+{
+"file": "changelog/errno.md",
+"crate": "errno",
+"version": "0.3.15",
+"path": "CHANGELOG.md",
+"sha256": "e37693c93533842eca5fde280bc71fbb190c917d254ce02e55432bd8ff2b6896"
+},
+{
+"file": "changelog/event-listener-strategy.md",
+"crate": "event-listener-strategy",
+"version": "0.5.4",
+"path": "CHANGELOG.md",
+"sha256": "3fbfc89860f733a54c5ccec504e45baebdf6d89b289780bccebda2e28c09c616"
+},
+{
+"file": "changelog/event-listener.md",
+"crate": "event-listener",
+"version": "5.4.2",
+"path": "CHANGELOG.md",
+"sha256": "b7dbce66c2e39922f0b6eb488e687067eba52ddf5b993d72ffec3172edcfe261"
+},
+{
+"file": "changelog/fallible-iterator.md",
+"crate": "fallible-iterator",
+"version": "0.3.0",
+"path": "CHANGELOG.md",
+"sha256": "ec998938be9e986d87f89f035b561045b9df6a014c889c1e09006e8a1f055504"
+},
+{
+"file": "changelog/fancy-regex.md",
+"crate": "fancy-regex",
+"version": "0.21.0",
+"path": "CHANGELOG.md",
+"sha256": "735124bc8d523a59e3411259f310d391e1f17e044624b3eb49f5544ffe746a03"
+},
+{
+"file": "changelog/fastrand.md",
+"crate": "fastrand",
+"version": "2.5.0",
+"path": "CHANGELOG.md",
+"sha256": "d0ecc653658392738be0daccc920a5c3ffe6996c328a9aa8f26ce897a5db7293"
+},
+{
+"file": "changelog/ff.md",
+"crate": "ff",
+"version": "0.14.0",
+"path": "CHANGELOG.md",
+"sha256": "4faafdf0a8a559933b44157947d1ec57b6ce18ab621448a817c9b197127484d0"
+},
+{
+"file": "changelog/find-msvc-tools.md",
+"crate": "find-msvc-tools",
+"version": "0.1.18",
+"path": "CHANGELOG.md",
+"sha256": "7b0e227d647c20ef761942ee0fa49a7efd477f8e61f847d1b6570bb7028a4ba9"
+},
+{
+"file": "changelog/flate2.md",
+"crate": "flate2",
+"version": "1.1.11",
+"path": "CHANGELOG.md",
+"sha256": "8069f57edbae8d4053e348ab764254d7f613cd5716fb79da8d311a278b7d0100"
+},
+{
+"file": "changelog/flume.md",
+"crate": "flume",
+"version": "0.12.0",
+"path": "CHANGELOG.md",
+"sha256": "0ad4458ab4158716e9cecf5f388663f84cd3a2f38493da4d794ff5a0fc7894fc"
+},
+{
+"file": "changelog/futures-lite.md",
+"crate": "futures-lite",
+"version": "2.7.0",
+"path": "CHANGELOG.md",
+"sha256": "178e37151b19875fc8439c0a8ecb8667c49d2306f4c1ed6a9ebfe999bc29d506"
+},
+{
+"file": "changelog/generic-array.md",
+"crate": "generic-array",
+"version": "1.4.5",
+"path": "CHANGELOG.md",
+"sha256": "78570a7766439a97ba4e6988f53e9bf75019b7deb5652197d0c2899828c5aa0a"
+},
+{
+"file": "changelog/getrandom.md",
+"crate": "getrandom",
+"version": "0.4.4",
+"path": "CHANGELOG.md",
+"sha256": "b65556fd40181b3648d61c174640e96f3a5bb1c946274a12c74f09f5118fe0e2"
+},
+{
+"file": "changelog/gimli.md",
+"crate": "gimli",
+"version": "0.34.1",
+"path": "CHANGELOG.md",
+"sha256": "ab6678e669b84b302ff5ed43c4558ed140c4e4580665ba3670879a97b33e6227"
+},
+{
+"file": "changelog/glob.md",
+"crate": "glob",
+"version": "0.3.4",
+"path": "CHANGELOG.md",
+"sha256": "5e3b6997b7d90ee7777702568a30c4c1681b422eff0e8b756e26c8a9f6a386e2"
+},
+{
+"file": "changelog/group.md",
+"crate": "group",
+"version": "0.14.0",
+"path": "CHANGELOG.md",
+"sha256": "af1ac54ba3463fbd49a5b8bda8c554f53990ae9045862d4ee6e704bfcf64dd4d"
+},
+{
+"file": "changelog/h2.md",
+"crate": "h2",
+"version": "0.4.21",
+"path": "CHANGELOG.md",
+"sha256": "1329e40c335ac5464345ba6e8183cd0bf0e7beb01003fc67107e7f48d6955f0d"
+},
+{
+"file": "changelog/half.md",
+"crate": "half",
+"version": "2.7.1",
+"path": "CHANGELOG.md",
+"sha256": "f5045a49d22c03a1fcf3ebe1009768fa053ab935af059f68ec2151ef2d04cf31"
+},
+{
+"file": "changelog/hashbrown.md",
+"crate": "hashbrown",
+"version": "0.17.2",
+"path": "CHANGELOG.md",
+"sha256": "0858961eaeb4feaeb642bde391c572895bfec15f408bdf69f4a198fc42371e3d"
+},
+{
+"file": "changelog/hashlink.md",
+"crate": "hashlink",
+"version": "0.12.3",
+"path": "CHANGELOG.md",
+"sha256": "a3b85f4904f679858753e00bb5bdd7604bfe7aff22dd06608026dd02502bd11d"
+},
+{
+"file": "changelog/hkdf.md",
+"crate": "hkdf",
+"version": "0.13.0",
+"path": "CHANGELOG.md",
+"sha256": "515a21a127e7fdd18a9b372c0b70c31b9694c732ed54fd223bca03250b1199a1"
+},
+{
+"file": "changelog/hmac.md",
+"crate": "hmac",
+"version": "0.13.0",
+"path": "CHANGELOG.md",
+"sha256": "c120ad2e86f637ea9f3715d8a666b5099d3e2dc583662da115b5f32d9abbe7c3"
+},
+{
+"file": "changelog/http-body-util.md",
+"crate": "http-body-util",
+"version": "0.1.5",
+"path": "CHANGELOG.md",
+"sha256": "9119bdbc2f656876f3bc6c46423d3a440df04ce89f67c4a47f8401ffb64f45ef"
+},
+{
+"file": "changelog/http-body.md",
+"crate": "http-body",
+"version": "1.1.0",
+"path": "CHANGELOG.md",
+"sha256": "aecfef73d7ab6406d1f4044511fb6acbdfb8d51b7ffcc9b57cd1f5b0ac2dae34"
+},
+{
+"file": "changelog/http.md",
+"crate": "http",
+"version": "1.6.0",
+"path": "CHANGELOG.md",
+"sha256": "6a3c0bbf1e6ac1179ade9e91c3de0bf81263ed4776e3615a8d2364c39b1db269"
+},
+{
+"file": "changelog/hybrid-array.md",
+"crate": "hybrid-array",
+"version": "0.4.16",
+"path": "CHANGELOG.md",
+"sha256": "e2f375d86b38098456200e4eff8bec91322da585cdfb6dd8d26b5e6140d0c7f0"
+},
+{
+"file": "changelog/hyper-util.md",
+"crate": "hyper-util",
+"version": "0.1.22",
+"path": "CHANGELOG.md",
+"sha256": "c5c72a8fc9d6a64cfc75dc0eab3da9bce2596167a59e9a9cf13d39ec873f6c52"
+},
+{
+"file": "changelog/iana-time-zone.md",
+"crate": "iana-time-zone",
+"version": "0.1.65",
+"path": "CHANGELOG.md",
+"sha256": "0786c7bb3568ad62b30894551223d6f119cc862d83c5781661b37c89219b5aae"
+},
+{
+"file": "changelog/image.md",
+"crate": "image",
+"version": "0.25.10",
+"path": "CHANGES.md",
+"sha256": "b0f0a1dd668c5073e3df9203144641f9c3b4652be9b7183df5447ec2afff491f"
+},
+{
+"file": "changelog/indexmap.md",
+"crate": "indexmap",
+"version": "2.15.0",
+"path": "RELEASES.md",
+"sha256": "b6499cb72ae948129f814a1c85ea7d279a1ae573e61b2d1876da6705eac411af"
+},
+{
+"file": "changelog/inout.md",
+"crate": "inout",
+"version": "0.2.6",
+"path": "CHANGELOG.md",
+"sha256": "39f4023d5adad86ef6d8e41aec27aaae4a6623b3cc9b9054c5d41051944844c8"
+},
+{
+"file": "changelog/ipnet.md",
+"crate": "ipnet",
+"version": "2.12.3",
+"path": "RELEASES.md",
+"sha256": "20a33411935b26d14c2f1e4ec3ce1654d9a2519f5e151a9d360fb4444bee8837"
+},
+{
+"file": "changelog/itertools.md",
+"crate": "itertools",
+"version": "0.16.0",
+"path": "CHANGELOG.md",
+"sha256": "4bb207eb42e962ecb549f8a9c66113113ee7fbd39b24a958d77c39ffaad56955"
+},
+{
+"file": "changelog/jiff.md",
+"crate": "jiff",
+"version": "1.1.1",
+"path": "CHANGELOG.md",
+"sha256": "f97d5669c262d7795cc1193eba9e56ddfd0521596dacf6b79ae9b80e44e2af03"
+},
+{
+"file": "changelog/jni-sys.md",
+"crate": "jni-sys",
+"version": "0.4.1",
+"path": "CHANGELOG.md",
+"sha256": "b5504c8ef9cd7094b727728c932201cbac162bd8fc36f301ddcee870fe1756df"
+},
+{
+"file": "changelog/libc.md",
+"crate": "libc",
+"version": "0.2.191",
+"path": "CHANGELOG.md",
+"sha256": "22151e87826e294499ac916de480f860b94a87c43f1b134f051649623d8ddc43"
+},
+{
+"file": "changelog/libm.md",
+"crate": "libm",
+"version": "0.2.16",
+"path": "CHANGELOG.md",
+"sha256": "c84ee59547a973f86a4bd5c695e99274ad69b8c0136f05c5b5a17033b8987f71"
+},
+{
+"file": "changelog/log.md",
+"crate": "log",
+"version": "0.4.35",
+"path": "CHANGELOG.md",
+"sha256": "95a2ad3bf035ce64b29208dbe79e8f81c19226a05c3e2348a52b10f7d967f56c"
+},
+{
+"file": "changelog/lru.md",
+"crate": "lru",
+"version": "0.19.2",
+"path": "CHANGELOG.md",
+"sha256": "ad1fc6af757d0950ff1189282410a5f58856d5c03b2c86848c7b718389b1d939"
+},
+{
+"file": "changelog/matchers.md",
+"crate": "matchers",
+"version": "0.2.0",
+"path": "CHANGELOG.md",
+"sha256": "1be0818a7713dc38a4bdba9c3e38fce238157972fc09621bf62dfd27699a842b"
+},
+{
+"file": "changelog/md-5.md",
+"crate": "md-5",
+"version": "0.11.0",
+"path": "CHANGELOG.md",
+"sha256": "09abb42328a372e22a28d6c410e8edc8b1c61a4a133c4281adf294f580baa175"
+},
+{
+"file": "changelog/memmap2.md",
+"crate": "memmap2",
+"version": "0.9.12",
+"path": "CHANGELOG.md",
+"sha256": "5802ec47ab864a087fa8fb417634fb55a0eac74c3155c849604f2a2003b5abe3"
+},
+{
+"file": "changelog/mio.md",
+"crate": "mio",
+"version": "1.2.6",
+"path": "CHANGELOG.md",
+"sha256": "2f3fb283f78df055bb472792a4bd4489b0af22a90922ee22140aadf034d8c827"
+},
+{
+"file": "changelog/nix.md",
+"crate": "nix",
+"version": "0.32.0",
+"path": "CHANGELOG.md",
+"sha256": "9e854995c24d6d61d02fc3d8fd2239af6775a5ef8007797ff513d325d2949c7c"
+},
+{
+"file": "changelog/nom.md",
+"crate": "nom",
+"version": "8.0.0",
+"path": "CHANGELOG.md",
+"sha256": "d526d20deb0dd12f2f6e528f786029f4e14c880cb75f2d82ec8807364c74be31"
+},
+{
+"file": "changelog/nu-ansi-term.md",
+"crate": "nu-ansi-term",
+"version": "0.50.3",
+"path": "CHANGELOG.md",
+"sha256": "2bb8b5954c5543b9169ee8abf7680144ef15f3eea403ba034efdb9b5e6b9f5b8"
+},
+{
+"file": "changelog/num-bigint.md",
+"crate": "num-bigint",
+"version": "0.5.1",
+"path": "RELEASES.md",
+"sha256": "a4a2b2767ae7d13ab1d6c562ac20a390dbe957fc0203a63ed9b868cfc130a110"
+},
+{
+"file": "changelog/num-complex.md",
+"crate": "num-complex",
+"version": "0.4.6",
+"path": "RELEASES.md",
+"sha256": "22d309094f0494d6f7eefbd228b97ecacad712894195a301e2a79c3437df3dc9"
+},
+{
+"file": "changelog/num-derive.md",
+"crate": "num-derive",
+"version": "0.5.1",
+"path": "RELEASES.md",
+"sha256": "9a78dd6b1f36770dbdb0f835d57be7a8eb3831e398e800a9c9ba4ff5c2142da2"
+},
+{
+"file": "changelog/num-integer.md",
+"crate": "num-integer",
+"version": "0.1.47",
+"path": "RELEASES.md",
+"sha256": "db70a0bef39effab1d46aca81f85d4e4d8d9b26694de617028f83a8e17914851"
+},
+{
+"file": "changelog/num-iter.md",
+"crate": "num-iter",
+"version": "0.1.46",
+"path": "RELEASES.md",
+"sha256": "176f9ab234d765fff04704f9ead73e5d7348e8734f9d743667ad421ca39c29ec"
+},
+{
+"file": "changelog/num-rational.md",
+"crate": "num-rational",
+"version": "0.4.2",
+"path": "RELEASES.md",
+"sha256": "4aa5ba49bb998ea864f796af0d5229d4c07b27f96d8c2d2eeddb69bc06a00cd3"
+},
+{
+"file": "changelog/num-traits.md",
+"crate": "num-traits",
+"version": "0.2.19",
+"path": "RELEASES.md",
+"sha256": "eb3298353c12e0cd48c79437199bd7f159c4250da06f8362afcf71004e98fde5"
+},
+{
+"file": "changelog/num.md",
+"crate": "num",
+"version": "0.4.3",
+"path": "RELEASES.md",
+"sha256": "5a41c12b50d42c1cf05f66faeffb4e344cd58018d3d12ef56cb235617bba2254"
+},
+{
+"file": "changelog/num_cpus.md",
+"crate": "num_cpus",
+"version": "1.17.0",
+"path": "CHANGELOG.md",
+"sha256": "f7666d32847ddd01ff72ab9926194b2d386ae35d5bcb7c80a9186a73603fe812"
+},
+{
+"file": "changelog/object.md",
+"crate": "object",
+"version": "0.41.1",
+"path": "CHANGELOG.md",
+"sha256": "a6e362ea06abd41943e1fa135be68a951265536a3849cbd6ae90c8dd3dc2c764"
+},
+{
+"file": "changelog/once_cell.md",
+"crate": "once_cell",
+"version": "1.21.4",
+"path": "CHANGELOG.md",
+"sha256": "c104a8ec44b9087539185006e8187a8412883b902318e0a0a807a23ac756a070"
+},
+{
+"file": "changelog/openssl-sys.md",
+"crate": "openssl-sys",
+"version": "0.9.118",
+"path": "CHANGELOG.md",
+"sha256": "0fe526948804d3ac64887e98dd44ab0e5c140045e55ae7da76321fde388374b9"
+},
+{
+"file": "changelog/openssl.md",
+"crate": "openssl",
+"version": "0.10.82",
+"path": "CHANGELOG.md",
+"sha256": "812007a645cb91f8bae1a66beca775adbac06e23ca89a8869e6efe26cdb0b8e8"
+},
+{
+"file": "changelog/opentelemetry.md",
+"crate": "opentelemetry",
+"version": "0.33.1",
+"path": "CHANGELOG.md",
+"sha256": "aad48e4b398bc36a1dee4311f2fb526e769eaec606b06aff91f37d33636b018e"
+},
+{
+"file": "changelog/opentelemetry_sdk.md",
+"crate": "opentelemetry_sdk",
+"version": "0.33.1",
+"path": "CHANGELOG.md",
+"sha256": "247ae380db38e251917ebb695e89aa67127c09c32c86bf79ed342389accf75b7"
+},
+{
+"file": "changelog/parking_lot.md",
+"crate": "parking_lot",
+"version": "0.13.0",
+"path": "CHANGELOG.md",
+"sha256": "ab81443f8089746f8617b0e55963f6e29f63a8050ad86f543c8e6e84a1310506"
+},
+{
+"file": "changelog/pbkdf2.md",
+"crate": "pbkdf2",
+"version": "0.13.0",
+"path": "CHANGELOG.md",
+"sha256": "fdcb3842c3d285a4deaf584539c8adfe2b8a4901da9d222d2fbb04fca02c5dc9"
+},
+{
+"file": "changelog/pem-rfc7468.md",
+"crate": "pem-rfc7468",
+"version": "1.0.0",
+"path": "CHANGELOG.md",
+"sha256": "2267ea2c21838f66d9b6777ff051147522e493956b52ccb40b92db5315e68cfa"
+},
+{
+"file": "changelog/pem.md",
+"crate": "pem",
+"version": "4.0.1",
+"path": "CHANGELOG.md",
+"sha256": "082b356e0c004b9f9511b39df7b06afaa7dffb61b069cb08496e226283c9843a"
+},
+{
+"file": "changelog/petgraph.md",
+"crate": "petgraph",
+"version": "0.8.3",
+"path": "CHANGELOG.md",
+"sha256": "e740341ebf251e9bbd9449617715f873834a8ca29b3319e8b3bd22c607eb3e2a"
+},
+{
+"file": "changelog/phf.md",
+"crate": "phf",
+"version": "0.14.0",
+"path": "CHANGELOG.md",
+"sha256": "711b2eeb01bc41f42cfa692f6eabdd5a349d3cabbc6cf825d0a2c7d860f9adf4"
+},
+{
+"file": "changelog/phf_codegen.md",
+"crate": "phf_codegen",
+"version": "0.14.0",
+"path": "CHANGELOG.md",
+"sha256": "ec34e2fb36117872c559faa2551b239a0dbc92b45cfe76341404d7506bb9d849"
+},
+{
+"file": "changelog/phf_generator.md",
+"crate": "phf_generator",
+"version": "0.14.0",
+"path": "CHANGELOG.md",
+"sha256": "5a28301199ed6c48dde453655e6a092f538156ce2e56b4f7c530d005fd441124"
+},
+{
+"file": "changelog/phf_macros.md",
+"crate": "phf_macros",
+"version": "0.14.0",
+"path": "CHANGELOG.md",
+"sha256": "d05572b6778a00e8d1600e0d5a73926d5132f522eaad96f7aa50e1252dc83a00"
+},
+{
+"file": "changelog/phf_shared.md",
+"crate": "phf_shared",
+"version": "0.14.0",
+"path": "CHANGELOG.md",
+"sha256": "8d87758885f55f81e3aafcd69c8a682695e97686254f63f1b9b24ab549da30ed"
+},
+{
+"file": "changelog/pin-project-lite.md",
+"crate": "pin-project-lite",
+"version": "0.2.19",
+"path": "CHANGELOG.md",
+"sha256": "6ea3ac9bfc0650321d14cd70a1d9a7b2bb5796debe84f7ce06689a221031c5c1"
+},
+{
+"file": "changelog/pin-project.md",
+"crate": "pin-project",
+"version": "1.2.0",
+"path": "CHANGELOG.md",
+"sha256": "287957d56298c5cd8546af94b64bf5b605de1265a96b9dba5254a07c202abd17"
+},
+{
+"file": "changelog/pkcs1.md",
+"crate": "pkcs1",
+"version": "0.8.0",
+"path": "CHANGELOG.md",
+"sha256": "3193fe1bd4dc158bfd1e124be99870d43b88bbc4f2efde158822ec5127ee48db"
+},
+{
+"file": "changelog/pkcs8.md",
+"crate": "pkcs8",
+"version": "0.11.0",
+"path": "CHANGELOG.md",
+"sha256": "7f6856eb7d6d9a2139092c1f511c5464e75a864834271dc788dd4a0e113a9888"
+},
+{
+"file": "changelog/pkg-config.md",
+"crate": "pkg-config",
+"version": "0.3.34",
+"path": "CHANGELOG.md",
+"sha256": "a3e021bda481da0eeacf4e7f905b79661e2e8c622ccc4a596cbda735f91e67e0"
+},
+{
+"file": "changelog/png.md",
+"crate": "png",
+"version": "0.18.1",
+"path": "CHANGES.md",
+"sha256": "28d2e4a7019e2c275c27c8626ef663f795e3ca8715356838ff0badcead09697b"
+},
+{
+"file": "changelog/polling.md",
+"crate": "polling",
+"version": "3.12.0",
+"path": "CHANGELOG.md",
+"sha256": "730f1e6503a334c110eea8ce805b107a1633f81d80a2bc2c39e868dd7e678d48"
+},
+{
+"file": "changelog/portable-atomic.md",
+"crate": "portable-atomic",
+"version": "1.15.0",
+"path": "CHANGELOG.md",
+"sha256": "71861d11d0f90b2e2ec64986d4f99aa813b84b34f955a4a5d34f51dd3c378204"
+},
+{
+"file": "changelog/proc-macro-error.md",
+"crate": "proc-macro-error",
+"version": "1.0.4",
+"path": "CHANGELOG.md",
+"sha256": "b84c4baa5fb093c6aaca44b98f9f28ef54d399ef6dd43c91f1dca618ab366b45"
+},
+{
+"file": "changelog/pyo3.md",
+"crate": "pyo3",
+"version": "0.30.1",
+"path": "CHANGELOG.md",
+"sha256": "03455c345d29086dfb13c2a4ad3eca8157e4c5d370df6372a7d2e7faa239b6c5"
+},
+{
+"file": "changelog/rand.md",
+"crate": "rand",
+"version": "0.10.5",
+"path": "CHANGELOG.md",
+"sha256": "a0cc33a81cce52a8d139f7405cc442eccd503a80c56e2d58e759d3395445b544"
+},
+{
+"file": "changelog/rand_chacha.md",
+"crate": "rand_chacha",
+"version": "0.10.0",
+"path": "CHANGELOG.md",
+"sha256": "cf8b239a1b057359c47ef45f442844b820cc89abc4f0c294fb904fec85327625"
+},
+{
+"file": "changelog/rand_core.md",
+"crate": "rand_core",
+"version": "0.10.1",
+"path": "CHANGELOG.md",
+"sha256": "c8c7ba5f1e50799fc838dec4ba295b87193f55dc81fb0cf0dedfa826ea825444"
+},
+{
+"file": "changelog/rand_pcg.md",
+"crate": "rand_pcg",
+"version": "0.10.3",
+"path": "CHANGELOG.md",
+"sha256": "345cd57df8ba3b88b0b092b4c559c99c5365d575aae6363e21bad3e246b8babc"
+},
+{
+"file": "changelog/rand_xorshift.md",
+"crate": "rand_xorshift",
+"version": "0.5.0",
+"path": "CHANGELOG.md",
+"sha256": "e0490fb0be9a88fa86cebda012c15c2e5ca43a7170084a6949e62208ac5d0f42"
+},
+{
+"file": "changelog/rayon.md",
+"crate": "rayon",
+"version": "1.12.0",
+"path": "RELEASES.md",
+"sha256": "3120f4b516120b1a6fd005916d914a639f21bbf3b66e524aa05339a4345a85e8"
+},
+{
+"file": "changelog/regex.md",
+"crate": "regex",
+"version": "1.13.2",
+"path": "CHANGELOG.md",
+"sha256": "6051e4e86ef44c1e58e9fe793b37d6708fd890bd03253ab51e5099b1d6ebd680"
+},
+{
+"file": "changelog/rfc6979.md",
+"crate": "rfc6979",
+"version": "0.6.0",
+"path": "CHANGELOG.md",
+"sha256": "7f1f77113faacd6f7295a2ecdc7d26597a83e010e200402734fa4fe518ea71e4"
+},
+{
+"file": "changelog/rsa.md",
+"crate": "rsa",
+"version": "0.10.0",
+"path": "CHANGELOG.md",
+"sha256": "09792d35446d0e36d1c410234a682d1756041a8851051fbd5bdbdef72d9038f7"
+},
+{
+"file": "changelog/rustc-demangle.md",
+"crate": "rustc-demangle",
+"version": "0.1.28",
+"path": "CHANGELOG.md",
+"sha256": "9d2068028e12d12ade702688734726fdd17f0311e7913975b0cf6eb4f9135b72"
+},
+{
+"file": "changelog/rustc-hash.md",
+"crate": "rustc-hash",
+"version": "2.1.5",
+"path": "CHANGELOG.md",
+"sha256": "011d1133bb71362fdea95965171ed4ad1cbd148da8f3d723874c8f793dfbc090"
+},
+{
+"file": "changelog/rustix.md",
+"crate": "rustix",
+"version": "1.1.6",
+"path": "CHANGES.md",
+"sha256": "cb41541f3476ea8d2f1755e7fd14fb06b97c7e591b8cdf8571bd2c62d345af0a"
+},
+{
+"file": "changelog/sec1.md",
+"crate": "sec1",
+"version": "0.8.1",
+"path": "CHANGELOG.md",
+"sha256": "bad5670765ae338d518671449b82068611613d373ff61ee1214a3f28cda773b8"
+},
+{
+"file": "changelog/serde_with.md",
+"crate": "serde_with",
+"version": "3.25.0",
+"path": "CHANGELOG.md",
+"sha256": "45ea726f535a4038544acc0d6775d604fcdc905883888c57d61744265302d547"
+},
+{
+"file": "changelog/serde_with_macros.md",
+"crate": "serde_with_macros",
+"version": "3.25.0",
+"path": "CHANGELOG.md",
+"sha256": "5b47601bc0ee2fa8aa3dfabea49e3544a9b65b4de3c0e64a9661f0d8ba7fd292"
+},
+{
+"file": "changelog/sha1.md",
+"crate": "sha1",
+"version": "0.11.0",
+"path": "CHANGELOG.md",
+"sha256": "fc094078f61f6e0c63e3dcb7f7c462d556bc0091f5212ce0f241436f00a4c84f"
+},
+{
+"file": "changelog/sha2.md",
+"crate": "sha2",
+"version": "0.11.3",
+"path": "CHANGELOG.md",
+"sha256": "3654617710435da40ea71a74b7f7c5ecc91ccb289cd81ba21291f0794176f9c8"
+},
+{
+"file": "changelog/sharded-slab.md",
+"crate": "sharded-slab",
+"version": "0.1.7",
+"path": "CHANGELOG.md",
+"sha256": "7e3afcfd86e5fb650b0193a4c6e5247bf8d82ca2162202883cdba2a55d1b1452"
+},
+{
+"file": "changelog/shlex.md",
+"crate": "shlex",
+"version": "2.0.1",
+"path": "CHANGELOG.md",
+"sha256": "9d36d8fe05063ed2f386dc430f8cc612df59f3bf0da2d5d27be4c97c4e08cd1c"
+},
+{
+"file": "changelog/signal-hook.md",
+"crate": "signal-hook",
+"version": "0.4.6",
+"path": "CHANGELOG.md",
+"sha256": "1263ed405f8ffc23fb357cf2f6eceb5964b653661f031de53628cfee3bdb7897"
+},
+{
+"file": "changelog/signature.md",
+"crate": "signature",
+"version": "3.0.0",
+"path": "CHANGELOG.md",
+"sha256": "4b9c39753a0435e2ea448e61076fa79fbccc19a422d6e15d07e7894f2d8d80df"
+},
+{
+"file": "changelog/simdutf8.md",
+"crate": "simdutf8",
+"version": "0.1.5",
+"path": "CHANGELOG.md",
+"sha256": "4d98971e8b2b655b84b103c1519dd8a857d13a635552cf1afb15dc57de3e8e17"
+},
+{
+"file": "changelog/slab.md",
+"crate": "slab",
+"version": "0.4.12",
+"path": "CHANGELOG.md",
+"sha256": "3e974e6231455105f64f5a29abad2d7be9d9daed42e069cd7f71c591e289cd11"
+},
+{
+"file": "changelog/spin.md",
+"crate": "spin",
+"version": "0.12.3",
+"path": "CHANGELOG.md",
+"sha256": "b66ffbb11ec70ee0829f0ad2d290ea6400a439bf69ec889cd4be29740d2ea44f"
+},
+{
+"file": "changelog/spki.md",
+"crate": "spki",
+"version": "0.8.1",
+"path": "CHANGELOG.md",
+"sha256": "99ed3b52a7ee73889171db523e5808f61b6c3d0017c0f8ea066a3557e7027c08"
+},
+{
+"file": "changelog/static_assertions.md",
+"crate": "static_assertions",
+"version": "1.1.0",
+"path": "CHANGELOG.md",
+"sha256": "750f74f3b520672a81dd2ede5c097cfe972c0da181dd8fd010e7131a3526d4fd"
+},
+{
+"file": "changelog/strsim.md",
+"crate": "strsim",
+"version": "0.11.1",
+"path": "CHANGELOG.md",
+"sha256": "fa5e48fab6b5642005fb5fa9f113b116d9da561a829cd773739350042e87e225"
+},
+{
+"file": "changelog/subtle.md",
+"crate": "subtle",
+"version": "2.6.1",
+"path": "CHANGELOG.md",
+"sha256": "02f92a31269311c965b1dfa705f22f341dc9cce73af08a8c9840c91b8ceb79df"
+},
+{
+"file": "changelog/tempfile.md",
+"crate": "tempfile",
+"version": "3.27.0",
+"path": "CHANGELOG.md",
+"sha256": "13b8730892c92c98a1ba1730f11d4c33b2a99d787c627ae630f7f756df2cd09e"
+},
+{
+"file": "changelog/textwrap.md",
+"crate": "textwrap",
+"version": "0.16.4",
+"path": "CHANGELOG.md",
+"sha256": "10c194e29a05aabefc4f2868f22cee38883966a545cf4cdcefca63e39b386fc7"
+},
+{
+"file": "changelog/thread_local.md",
+"crate": "thread_local",
+"version": "1.1.10",
+"path": "CHANGELOG.md",
+"sha256": "3ea662df56d539514f863c9ac2e6f6867fcf8e1a0f72440d35ed10043210be10"
+},
+{
+"file": "changelog/tinytemplate.md",
+"crate": "tinytemplate",
+"version": "1.2.1",
+"path": "CHANGELOG.md",
+"sha256": "59b98fa1a2681e85842dea1e7f6424e57322da775d90a49c4de18169b2551caf"
+},
+{
+"file": "changelog/tokio-macros.md",
+"crate": "tokio-macros",
+"version": "2.7.2",
+"path": "CHANGELOG.md",
+"sha256": "98fdcbea122a7f69ce411a7ffdc1c54099ee48a7d98ecb1a04b53a8aa2567cb6"
+},
+{
+"file": "changelog/tokio-stream.md",
+"crate": "tokio-stream",
+"version": "0.1.19",
+"path": "CHANGELOG.md",
+"sha256": "93accdf645bd90912c38cb74fc95a5abfe6d004fdc4c86034cdf704dea35bcb7"
+},
+{
+"file": "changelog/tokio-tungstenite.md",
+"crate": "tokio-tungstenite",
+"version": "0.30.0",
+"path": "CHANGELOG.md",
+"sha256": "e374356eacf72059d3a65ee08a6a41a171c0424d2a67735bae7ee59da50fcb43"
+},
+{
+"file": "changelog/tokio-util.md",
+"crate": "tokio-util",
+"version": "0.7.20",
+"path": "CHANGELOG.md",
+"sha256": "97058a6c2d6a1277864adc50c112a007ea2875f0ebc6fe98fef5376f5365da9b"
+},
+{
+"file": "changelog/tokio.md",
+"crate": "tokio",
+"version": "1.54.2",
+"path": "CHANGELOG.md",
+"sha256": "aba9265d74027471d8ec428e1f85d6572f426c9a1fd4647682dd35ffba8ba31e"
+},
+{
+"file": "changelog/tonic-build.md",
+"crate": "tonic-build",
+"version": "0.14.11",
+"path": "CHANGELOG.md",
+"sha256": "27e675363b5b055ca11ddaa86eefba45abb0bc3dd47f2858d9adcaeea74f147c"
+},
+{
+"file": "changelog/tonic.md",
+"crate": "tonic",
+"version": "0.14.11",
+"path": "CHANGELOG.md",
+"sha256": "b0333ab067eb9b76e2f81966aabd3284271a958f91ba693762d355faed898e11"
+},
+{
+"file": "changelog/tower-http.md",
+"crate": "tower-http",
+"version": "0.7.1",
+"path": "CHANGELOG.md",
+"sha256": "5a6dd7b71de7277dc99d20a3e62c32670ca671b552e7f2a81b8c36762afe12e9"
+},
+{
+"file": "changelog/tower-layer.md",
+"crate": "tower-layer",
+"version": "0.3.3",
+"path": "CHANGELOG.md",
+"sha256": "8e388c285cf1f52b986862cde65a188002d1d223ffa04ce28fb669fe935f61a9"
+},
+{
+"file": "changelog/tower-service.md",
+"crate": "tower-service",
+"version": "0.3.3",
+"path": "CHANGELOG.md",
+"sha256": "5a068d8fccbc19c60c88392e6de284b9cbb9c2d2596a476ca5ff9300381cd85c"
+},
+{
+"file": "changelog/tower.md",
+"crate": "tower",
+"version": "0.5.3",
+"path": "CHANGELOG.md",
+"sha256": "1a9b6cd0f70c3d696301d91e3e67d749dcb0b1e9cddaa92ccc01b78c3e0d348e"
+},
+{
+"file": "changelog/tracing-attributes.md",
+"crate": "tracing-attributes",
+"version": "0.1.32",
+"path": "CHANGELOG.md",
+"sha256": "82739648e84a73fcbd49ec26c94302322ddeb7f3eac862e6f2ef0fb51abf4f9e"
+},
+{
+"file": "changelog/tracing-core.md",
+"crate": "tracing-core",
+"version": "0.1.37",
+"path": "CHANGELOG.md",
+"sha256": "e2bb99809d5fc95e5b532256895e73d7a569dfded0c1bfa415afa3949a992598"
+},
+{
+"file": "changelog/tracing-log.md",
+"crate": "tracing-log",
+"version": "0.2.0",
+"path": "CHANGELOG.md",
+"sha256": "cfe37d5721203d44066829fc75e6d97183b23cd936489cdb22bd89cdf3e4a1bc"
+},
+{
+"file": "changelog/tracing-serde.md",
+"crate": "tracing-serde",
+"version": "0.2.1",
+"path": "CHANGELOG.md",
+"sha256": "7122c9c9e7323c5234f62f581c3774ec500409f68e8e7f9ce7c619ead96bf187"
+},
+{
+"file": "changelog/tracing-subscriber.md",
+"crate": "tracing-subscriber",
+"version": "0.3.24",
+"path": "CHANGELOG.md",
+"sha256": "2cff082d088ec8f3788c1b76d543d86957c0ca5e79cea93a60d144723ecd7d83"
+},
+{
+"file": "changelog/tracing.md",
+"crate": "tracing",
+"version": "0.1.45",
+"path": "CHANGELOG.md",
+"sha256": "fb30551a2d704b9800d8312d6c802b710cf3b24512411bf3aa408a84463301af"
+},
+{
+"file": "changelog/tungstenite.md",
+"crate": "tungstenite",
+"version": "0.30.0",
+"path": "CHANGELOG.md",
+"sha256": "7e416d40b723071c0b44f9647de19e18a1180fdddabbb6bea8aca11e3c60427e"
+},
+{
+"file": "changelog/twox-hash.md",
+"crate": "twox-hash",
+"version": "2.1.5",
+"path": "CHANGELOG.md",
+"sha256": "f01d8c78e1b31de84abe740525ce78334bc5e273d5332c882e3307588d8ad70c"
+},
+{
+"file": "changelog/typenum.md",
+"crate": "typenum",
+"version": "1.20.1",
+"path": "CHANGELOG.md",
+"sha256": "6b10d1fb0f0e3c400880b2023bf43a10789e447ee32ee372a1a660a786f8dea5"
+},
+{
+"file": "changelog/universal-hash.md",
+"crate": "universal-hash",
+"version": "0.6.1",
+"path": "CHANGELOG.md",
+"sha256": "0570bd7e37315c09bc7b492de3b000ae9e3a11f2956523e9ee717481ddd3ac19"
+},
+{
+"file": "changelog/ureq.md",
+"crate": "ureq",
+"version": "3.6.0",
+"path": "CHANGELOG.md",
+"sha256": "fa7954e708746791507272c518575907b2568cc21a163ccf967959d764cdeacf"
+},
+{
+"file": "changelog/vcpkg.md",
+"crate": "vcpkg",
+"version": "0.2.15",
+"path": "CHANGELOG.md",
+"sha256": "96d702cc02f3fb7dfffbaff7dc3da7b1e647188b57164f8eddd468fd8ef3b1de"
+},
+{
+"file": "changelog/walkdir.md",
+"crate": "walkdir",
+"version": "3.1.1",
+"path": "CHANGELOG.md",
+"sha256": "38180a19962a448e5a97100023834e5e69740443f592c7d714c7918781aa20ac"
+},
+{
+"file": "changelog/web-time.md",
+"crate": "web-time",
+"version": "1.1.0",
+"path": "CHANGELOG.md",
+"sha256": "7f05140dd8c3a99a6a8f05a8a707038a424eb3e3e9c048b037e45a5fb03b4bdf"
+},
+{
+"file": "changelog/which.md",
+"crate": "which",
+"version": "8.0.7",
+"path": "CHANGELOG.md",
+"sha256": "8db6eea406a62913c9ef1b62e61d531c8f7657ab65613129a64bf0be1a929fe8"
+},
+{
+"file": "changelog/zerocopy.md",
+"crate": "zerocopy",
+"version": "0.8.66",
+"path": "CHANGELOG.md",
+"sha256": "876e5a74db78bdc53677ec4d489ce7b2fc87840f2dc094423cef406138082708"
+},
+{
+"file": "changelog/zeroize.md",
+"crate": "zeroize",
+"version": "1.9.2",
+"path": "CHANGELOG.md",
+"sha256": "e088f887597f155bbd573bbd17bb77af89fea25c70034d6d9ff1f3d044962b0f"
+},
+{
+"file": "changelog/zeroize_derive.md",
+"crate": "zeroize_derive",
+"version": "1.5.0",
+"path": "CHANGELOG.md",
+"sha256": "4ee21583c9eb2d0940ad1c193a813a8a092e7786a4ba57376b9374056700f376"
+},
+{
+"file": "changelog/zip.md",
+"crate": "zip",
+"version": "9.9.0",
+"path": "CHANGELOG.md",
+"sha256": "bbdad766609520d4bb37b3365747f78f97bd1f0ef7a7e73aecfdfe3c36634986"
+},
+{
+"file": "readme/addr2line.md",
+"crate": "addr2line",
+"version": "0.27.1",
+"path": "README.md",
+"sha256": "26732c033f4dfc18be2f8f07f67436a33f08166806857cd0415ac7ad78f1654b"
+},
+{
+"file": "readme/adler.md",
+"crate": "adler",
+"version": "1.0.2",
+"path": "README.md",
+"sha256": "308c50cdb42b9573743068158339570b45ca3f895015ca3b87ba983edb0a21e6"
+},
+{
+"file": "readme/adler2.md",
+"crate": "adler2",
+"version": "2.0.1",
+"path": "README.md",
+"sha256": "cd955d5d6a49161e6f7a04df4a5963581b66ed43fd5096b2dedca8e295efe4f9"
+},
+{
+"file": "readme/aead.md",
+"crate": "aead",
+"version": "0.6.1",
+"path": "README.md",
+"sha256": "9b68d9e33e8b1ee904455d7e834b2a0a01a1d9eba4ae2ee279ca98941b8e2a28"
+},
+{
+"file": "readme/aes.md",
+"crate": "aes",
+"version": "0.9.4",
+"path": "README.md",
+"sha256": "3148df24a219a256d5406e1cc0501ed3d99775ef390fd8315a977221dd945472"
+},
+{
+"file": "readme/ahash.md",
+"crate": "ahash",
+"version": "0.8.17",
+"path": "README.md",
+"sha256": "477f3fd0a02410db15dcba1740ad2ac19dba6a63c614a89d0546418b8c4a2d12"
+},
+{
+"file": "readme/aho-corasick.md",
+"crate": "aho-corasick",
+"version": "1.1.5",
+"path": "README.md",
+"sha256": "afc4d559a98cf190029af0bf320fc0022725e349cd2a303aac860254e28f3c53"
+},
+{
+"file": "readme/alloc-no-stdlib.md",
+"crate": "alloc-no-stdlib",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "7e4d03fa10860aa7eb697bad9a62bc9588bb17ec2ad6533c0cef23673b01b1c5"
+},
+{
+"file": "readme/alloc-stdlib.md",
+"crate": "alloc-stdlib",
+"version": "0.3.0",
+"path": "README.md",
+"sha256": "ce091cc5c95ad5c2c7f9a7db0edb42703db5b9c7db9f7118850d46727144ea3f"
+},
+{
+"file": "readme/allocator-api2.md",
+"crate": "allocator-api2",
+"version": "0.4.0",
+"path": "README.md",
+"sha256": "7516f76f35648d079427b0280844451fa24eda528b3bde3f7a5808f58bac9c02"
+},
+{
+"file": "readme/android_system_properties.md",
+"crate": "android_system_properties",
+"version": "0.1.7",
+"path": "README.md",
+"sha256": "001ce8a7909ddcfba3bb03bc98d2824d23a598e184cb9e1bc69dd1983f38a8ac"
+},
+{
+"file": "readme/anes.md",
+"crate": "anes",
+"version": "0.2.1",
+"path": "README.md",
+"sha256": "b62c8554d456263c75b49d19bf668360789a1275d6bdd7cbe0364cb45427e711"
+},
+{
+"file": "readme/anstream.md",
+"crate": "anstream",
+"version": "1.0.1",
+"path": "README.md",
+"sha256": "689e97e0cc22e42241637187919d80a53d7af2d87b76a7c447bcf0a1508d509d"
+},
+{
+"file": "readme/anstyle-parse.md",
+"crate": "anstyle-parse",
+"version": "1.0.1",
+"path": "README.md",
+"sha256": "8398fc33b7f0440145bc5eaef2a8133d8657e17401ea84c2e7261f545dbae737"
+},
+{
+"file": "readme/anstyle-query.md",
+"crate": "anstyle-query",
+"version": "1.1.6",
+"path": "README.md",
+"sha256": "d6bc75a848bdbd1e4e46bcd1acd15d541bddf84689db0b6fb1fc97093a296fa7"
+},
+{
+"file": "readme/anstyle-wincon.md",
+"crate": "anstyle-wincon",
+"version": "3.0.12",
+"path": "README.md",
+"sha256": "85908fb76ccfc3860f6ba72f88663af0d418d64c3931ec0b9cdbee9afd070292"
+},
+{
+"file": "readme/anstyle.md",
+"crate": "anstyle",
+"version": "1.0.15",
+"path": "README.md",
+"sha256": "f7eff0466590751393ed75c3ca88774147870de9667d1d4e2b901308a5762898"
+},
+{
+"file": "readme/anyhow.md",
+"crate": "anyhow",
+"version": "1.0.105",
+"path": "README.md",
+"sha256": "86f5b88c45b2b9b7eefa0ad66c11918a607319cad683f01123ff38db68b4a49b"
+},
+{
+"file": "readme/arc-swap.md",
+"crate": "arc-swap",
+"version": "1.9.5",
+"path": "README.md",
+"sha256": "ac6a84fa980c519da19dee679a728e4c34b2f9ff938de99452e797a464bfdd24"
+},
+{
+"file": "readme/arrayref.md",
+"crate": "arrayref",
+"version": "0.3.9",
+"path": "README.md",
+"sha256": "039b4028d39ba4ec049041dbbf949555bcc42aa7bced920725c5573d2b6cad24"
+},
+{
+"file": "readme/arrayvec.md",
+"crate": "arrayvec",
+"version": "0.7.9",
+"path": "README.md",
+"sha256": "886f969c267e8f759bf4e3568a03bf89aa705402854457b36b7a7eb8807476cd"
+},
+{
+"file": "readme/async-channel.md",
+"crate": "async-channel",
+"version": "2.5.0",
+"path": "README.md",
+"sha256": "a9ae50c2a6df06ff476c369d23553a7bbcb4c47f25a3353d168e05289acbb4ed"
+},
+{
+"file": "readme/async-compression.md",
+"crate": "async-compression",
+"version": "0.4.54",
+"path": "README.md",
+"sha256": "5a7f048730d9cadc4d3ba7d4e635a28b4681e8e7bee276d914cc088855fdc4e0"
+},
+{
+"file": "readme/async-lock.md",
+"crate": "async-lock",
+"version": "3.5.0",
+"path": "README.md",
+"sha256": "317f77e81d51a1a5ca777c00b40e4b4c5837ea4a8c39b73e134cd3cba4844fe2"
+},
+{
+"file": "readme/async-stream.md",
+"crate": "async-stream",
+"version": "0.3.6",
+"path": "README.md",
+"sha256": "1aa663e5f6ae78fb012916bb89e53cba3d4a040aadd1aee71135c2008cb7ae6f"
+},
+{
+"file": "readme/async-trait.md",
+"crate": "async-trait",
+"version": "0.1.92",
+"path": "README.md",
+"sha256": "14f782ff6a20c3eae705b59f8c04f0e9a5d2e096ab47d20b28b315d7cbbbcd3b"
+},
+{
+"file": "readme/atomic-waker.md",
+"crate": "atomic-waker",
+"version": "1.1.2",
+"path": "README.md",
+"sha256": "59f887c1f6ed5f5b29fbf2b8b24fa57e9d9e48aee263afba44d2a662701409c7"
+},
+{
+"file": "readme/atty.md",
+"crate": "atty",
+"version": "0.2.14",
+"path": "README.md",
+"sha256": "e559a69c0b2bd20bffcede64fd548df6c671b0d1504613c5e3e5d884d759caea"
+},
+{
+"file": "readme/autocfg.md",
+"crate": "autocfg",
+"version": "1.5.2",
+"path": "README.md",
+"sha256": "fd63c87e46aa24281cdcda4130af50df6de4eee8d780df69feed647022a0921f"
+},
+{
+"file": "readme/aws-lc-rs.md",
+"crate": "aws-lc-rs",
+"version": "1.20.0",
+"path": "README.md",
+"sha256": "87ee883528069b795edef6d36876a5455c58e319b0f370e8435eb3a44351c290"
+},
+{
+"file": "readme/aws-lc-sys.md",
+"crate": "aws-lc-sys",
+"version": "0.48.0",
+"path": "README.md",
+"sha256": "0de72a05f8e3f9657fb2ab123bff5e7933a18d7005934082af95294dcbe934dc"
+},
+{
+"file": "readme/axum-core.md",
+"crate": "axum-core",
+"version": "0.5.6",
+"path": "README.md",
+"sha256": "7cdbf181d88f894f16c587d2611fb7cef18a04df836f70af6ef5bd68ae8fc00d"
+},
+{
+"file": "readme/axum.md",
+"crate": "axum",
+"version": "0.8.9",
+"path": "README.md",
+"sha256": "0e8950436ad984d610e7cf1db354b634767f698b8352de247ad9156594c44218"
+},
+{
+"file": "readme/backtrace.md",
+"crate": "backtrace",
+"version": "0.3.77",
+"path": "README.md",
+"sha256": "66627f6723d9c702276ae529aaf52fc2ed0fd13204ad510d0c9a2d63e6d7d68d"
+},
+{
+"file": "readme/base16ct.md",
+"crate": "base16ct",
+"version": "1.0.0",
+"path": "README.md",
+"sha256": "e84a0d385575ff9e54c3b89265c8da316b9a8673a0a7c11c3a728e76a557cdb5"
+},
+{
+"file": "readme/base64.md",
+"crate": "base64",
+"version": "0.23.1",
+"path": "README.md",
+"sha256": "e215f222008381c7e16c7616aea20c03e091f68f995699ca319e7f016463d905"
+},
+{
+"file": "readme/base64ct.md",
+"crate": "base64ct",
+"version": "1.8.3",
+"path": "README.md",
+"sha256": "538b431a4ffd2fc83538a0d49d7da5b6d10a9c7d9319af9733ad8d69d12a5e1b"
+},
+{
+"file": "readme/bincode.md",
+"crate": "bincode",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "109d9de8f8740589171568b26f5722342f50f5697f55d562f133bbc16577524d"
+},
+{
+"file": "readme/bindgen.md",
+"crate": "bindgen",
+"version": "0.73.2",
+"path": "README.md",
+"sha256": "2fa1698873a461f25a04a7e78d931d57c50219b51363e9ae4d555a79b23f8922"
+},
+{
+"file": "readme/bit-set.md",
+"crate": "bit-set",
+"version": "0.11.1",
+"path": "README.md",
+"sha256": "b2d64d934d9feba634360ba8061f8ebf815961a4a961b6855b73c743256695d4"
+},
+{
+"file": "readme/bit-vec.md",
+"crate": "bit-vec",
+"version": "0.10.2",
+"path": "README.md",
+"sha256": "44e01df8f46600a8fad6482f75940b89ec063792681a9ebcf224ad9731489e89"
+},
+{
+"file": "readme/bitflags.md",
+"crate": "bitflags",
+"version": "2.13.2",
+"path": "README.md",
+"sha256": "1d3819b03f783a3e311f6df7753d74a3329a6461591bbb9dbbf91a899c5eeaf6"
+},
+{
+"file": "readme/bitvec.md",
+"crate": "bitvec",
+"version": "1.1.1",
+"path": "README.md",
+"sha256": "ca8cee434819e34e7bf3dfdb6758e6c3e0d97ee410ae576f56c960a8127e7678"
+},
+{
+"file": "readme/block-buffer.md",
+"crate": "block-buffer",
+"version": "0.12.2",
+"path": "README.md",
+"sha256": "eeeb12190848c365dd8c1e21d191d25af39d3d864ff89af41d7cb78b286e46f9"
+},
+{
+"file": "readme/brotli-decompressor.md",
+"crate": "brotli-decompressor",
+"version": "6.4.2",
+"path": "README.md",
+"sha256": "992755c46fc762e8b26eb1c97ae14d4b0064b60dbb16ffc2ea11c605df1b789b"
+},
+{
+"file": "readme/brotli.md",
+"crate": "brotli",
+"version": "9.1.6",
+"path": "README.md",
+"sha256": "640bfdcc8caf47cf41bb8b153e587c6093461711768619e86437c9f98571871a"
+},
+{
+"file": "readme/bstr.md",
+"crate": "bstr",
+"version": "1.14.0",
+"path": "README.md",
+"sha256": "e3833d78fffa45662201f1d5bc563859ee434d2a77d9959f393c46674866a5ee"
+},
+{
+"file": "readme/bumpalo.md",
+"crate": "bumpalo",
+"version": "3.20.4",
+"path": "README.md",
+"sha256": "050b1853333be74aa06088e47f5d53bc18840319d4dd256760d3d860e5e52879"
+},
+{
+"file": "readme/bytemuck.md",
+"crate": "bytemuck",
+"version": "1.25.2",
+"path": "README.md",
+"sha256": "23799f000c1e48b9a09179cee8a9f0a63f456893d959d3ebae3b34c8133beb8e"
+},
+{
+"file": "readme/byteorder.md",
+"crate": "byteorder",
+"version": "1.5.1",
+"path": "README.md",
+"sha256": "2f2d64924c35b7203e3e3f3d136fcb714281762d145ca3513246da5547b1d014"
+},
+{
+"file": "readme/bytes.md",
+"crate": "bytes",
+"version": "1.12.2",
+"path": "README.md",
+"sha256": "275ac7bc295e3cc659d28f05261645ac5bd6286476afe2ee3c1ed719f7b6df02"
+},
+{
+"file": "readme/camino.md",
+"crate": "camino",
+"version": "1.2.6",
+"path": "README.md",
+"sha256": "abbdf9952bf63241cabd641b513231cb7ed31ecae2367398a527775587a5b7a7"
+},
+{
+"file": "readme/cast.md",
+"crate": "cast",
+"version": "0.3.0",
+"path": "README.md",
+"sha256": "006ae145ee89fa14a9d755b206ec2011a3687408e9d5fe3943f2448767b01d62"
+},
+{
+"file": "readme/cc.md",
+"crate": "cc",
+"version": "1.14.0",
+"path": "README.md",
+"sha256": "cc952a506dc726eed3e128d47d62defbac4470bbb0e465f6a043ae8bf0c96d19"
+},
+{
+"file": "readme/cfg-if.md",
+"crate": "cfg-if",
+"version": "1.0.5",
+"path": "README.md",
+"sha256": "d16553c2dc0028d196c2ceb82e1685932061daacd3e0240339d9e393695c1e71"
+},
+{
+"file": "readme/cfg_aliases.md",
+"crate": "cfg_aliases",
+"version": "0.2.2",
+"path": "README.md",
+"sha256": "7b3f0d56499100913b03e8fd9b81040c2176e6d08f0080a51139b46b42db879e"
+},
+{
+"file": "readme/chacha20.md",
+"crate": "chacha20",
+"version": "0.10.2",
+"path": "README.md",
+"sha256": "e5495c78bf5270bcca880e0f68c552d435dabd92764c9cc2f62b574b2d75588d"
+},
+{
+"file": "readme/chrono.md",
+"crate": "chrono",
+"version": "0.4.46",
+"path": "README.md",
+"sha256": "5b0150f7eb969792bf02720e06bfd58a2b5f9cc0c4b0e49944cf0271b226728e"
+},
+{
+"file": "readme/ciborium-io.md",
+"crate": "ciborium-io",
+"version": "0.2.2",
+"path": "README.md",
+"sha256": "005ef797bef5dc4441d977a8dcca9783a36e3f9c0a0573a492c055080cdff6d5"
+},
+{
+"file": "readme/ciborium-ll.md",
+"crate": "ciborium-ll",
+"version": "0.2.2",
+"path": "README.md",
+"sha256": "b79803cccd55d24fc81e47aa3fac77461caa78c80799b9115e283ac0bc805c3a"
+},
+{
+"file": "readme/ciborium.md",
+"crate": "ciborium",
+"version": "0.2.2",
+"path": "README.md",
+"sha256": "3ed22336e9c4f8c537588fda015009ad31259876fbfa4a427d10563cc82e0058"
+},
+{
+"file": "readme/cipher.md",
+"crate": "cipher",
+"version": "0.5.2",
+"path": "README.md",
+"sha256": "274b6472f637fdc8211b7396716016b9a91b5cbc59a7a3d59552355db785b11a"
+},
+{
+"file": "readme/clang-sys.md",
+"crate": "clang-sys",
+"version": "1.9.1",
+"path": "README.md",
+"sha256": "d9e22655429bb8aaa14bcf589635b59ddffe35625d3b3db53c87c31a2b366b81"
+},
+{
+"file": "readme/clap.md",
+"crate": "clap",
+"version": "4.6.10",
+"path": "README.md",
+"sha256": "803041260cb12bb14ae91ebb115eadd3212373cde5a969d81f7c02b0817b7fdf"
+},
+{
+"file": "readme/clap_derive.md",
+"crate": "clap_derive",
+"version": "4.6.9",
+"path": "README.md",
+"sha256": "c7e86ee3235f6db632c6b6666508c0db60f3572a83fe69b2b920bf4e6f98e11e"
+},
+{
+"file": "readme/clap_lex.md",
+"crate": "clap_lex",
+"version": "1.1.2",
+"path": "README.md",
+"sha256": "28478ddde496136feb9b91153f5d2e86908418ae7b471e58f99e1c99cf0735fc"
+},
+{
+"file": "readme/cmake.md",
+"crate": "cmake",
+"version": "0.1.58",
+"path": "README.md",
+"sha256": "7bdc22c92fda3b54f01aab154e4897e441816ff7473127ab5ddeb203f870aa7a"
+},
+{
+"file": "readme/colorchoice.md",
+"crate": "colorchoice",
+"version": "1.0.6",
+"path": "README.md",
+"sha256": "34861f1e12240ff8f5e98f123517652890d29184501bef00f5b278b2804a38f7"
+},
+{
+"file": "readme/combine.md",
+"crate": "combine",
+"version": "4.6.10",
+"path": "README.md",
+"sha256": "202dd71f445f576ef1e41c894afa72c34f5c995751e629954bcb6b4ee52660a5"
+},
+{
+"file": "readme/concurrent-queue.md",
+"crate": "concurrent-queue",
+"version": "2.5.0",
+"path": "README.md",
+"sha256": "d7a326783ef72b063a5a237b8c64e209e80fe61b9dda20e4686b5d8b19b16fb1"
+},
+{
+"file": "readme/console.md",
+"crate": "console",
+"version": "0.16.8",
+"path": "README.md",
+"sha256": "1e63da96ef7031371c4eeddabed863a657f15e03543c5c4186c918e254c3f64c"
+},
+{
+"file": "readme/const-oid.md",
+"crate": "const-oid",
+"version": "0.10.3",
+"path": "README.md",
+"sha256": "3c7340c13efec58e2cd06e5be3f09e2340e88e702db0aa50fce5ca9427385985"
+},
+{
+"file": "readme/convert_case.md",
+"crate": "convert_case",
+"version": "0.12.0",
+"path": "README.md",
+"sha256": "acf682602fc13e8e53ee60dbe6110322a9091dd57f1c48a62482779688cf5223"
+},
+{
+"file": "readme/cookie.md",
+"crate": "cookie",
+"version": "0.18.4",
+"path": "README.md",
+"sha256": "07cb9b30d45eb5cb94d8bdbba9711755b89b2d7a7d847fda156462be71ed2003"
+},
+{
+"file": "readme/cpufeatures.md",
+"crate": "cpufeatures",
+"version": "0.3.2",
+"path": "README.md",
+"sha256": "60bb400e102de403b5417144963eada69cc83702ba18dc12019955f97e95f04d"
+},
+{
+"file": "readme/crc.md",
+"crate": "crc",
+"version": "3.4.0",
+"path": "README.md",
+"sha256": "7acfe4229e5c624ccaf211bb5d8c887da10bb78c551b689bda85bce93ae1ffc8"
+},
+{
+"file": "readme/crc32fast.md",
+"crate": "crc32fast",
+"version": "1.5.6",
+"path": "README.md",
+"sha256": "4fe16bff332c3c450bbad7147ba886ef664385e66b289b27c804693e239584fd"
+},
+{
+"file": "readme/criterion-plot.md",
+"crate": "criterion-plot",
+"version": "0.8.2",
+"path": "README.md",
+"sha256": "41db992bbba2dff9139d4e7a2c987c98239a5799278f7468018fe0ab93d10089"
+},
+{
+"file": "readme/criterion.md",
+"crate": "criterion",
+"version": "0.8.2",
+"path": "README.md",
+"sha256": "c3cd50c84cd846fda13c04b2dc71d30ea619330b8265bdeea7fd132de95be78f"
+},
+{
+"file": "readme/crossbeam-channel.md",
+"crate": "crossbeam-channel",
+"version": "0.5.17",
+"path": "README.md",
+"sha256": "fd8411bf6b2c65e39cf5fae69e2cfc820bc05c38e3409685dbc6246cec367ac2"
+},
+{
+"file": "readme/crossbeam-deque.md",
+"crate": "crossbeam-deque",
+"version": "0.8.8",
+"path": "README.md",
+"sha256": "1bc790535c86510b2344630667f81e11dea70c3b38a7df76b8c425808e7dfac2"
+},
+{
+"file": "readme/crossbeam-epoch.md",
+"crate": "crossbeam-epoch",
+"version": "0.9.21",
+"path": "README.md",
+"sha256": "20b4b274397d2694db1254764b2cf266a33b3ce68918140f6a95b97a3653f99a"
+},
+{
+"file": "readme/crossbeam-queue.md",
+"crate": "crossbeam-queue",
+"version": "0.3.14",
+"path": "README.md",
+"sha256": "60414201d58b5e9d04737d1e968d8d185940ef239213dcc354f59496980aba14"
+},
+{
+"file": "readme/crossbeam-utils.md",
+"crate": "crossbeam-utils",
+"version": "0.8.23",
+"path": "README.md",
+"sha256": "37f4c7784b12ca6056d97f897c4157c5e034d3c833281f2ccf7c35dbd1ab176b"
+},
+{
+"file": "readme/crunchy.md",
+"crate": "crunchy",
+"version": "0.2.4",
+"path": "README.md",
+"sha256": "93b3f5c468e2d326f59c5882a758500ca96dcef81521f7c20fa7d6f89e2870f1"
+},
+{
+"file": "readme/crypto-bigint.md",
+"crate": "crypto-bigint",
+"version": "0.7.12",
+"path": "README.md",
+"sha256": "1117304231d27e23ed018aade1f7f30adb5e16a4d22850ec529960fa71ac30b2"
+},
+{
+"file": "readme/crypto-common.md",
+"crate": "crypto-common",
+"version": "0.2.2",
+"path": "README.md",
+"sha256": "9c64886cdfe000aa140834716989af95a591cfe4c62e041fc0002587f92fee01"
+},
+{
+"file": "readme/csv-core.md",
+"crate": "csv-core",
+"version": "0.1.13",
+"path": "README.md",
+"sha256": "a825a649e366e6e18a59a6fa038f698b3535025d1949f18966b84e3971628030"
+},
+{
+"file": "readme/csv.md",
+"crate": "csv",
+"version": "1.4.0",
+"path": "README.md",
+"sha256": "d9b838c5fc5d0519bac4dc4d7d2ed433d1baa73812f6e4eba080f4395407a1aa"
+},
+{
+"file": "readme/ctr.md",
+"crate": "ctr",
+"version": "0.10.1",
+"path": "README.md",
+"sha256": "b71f33a787134e533be256d0629e1ed4672135f22562451356e9836cfc9906ce"
+},
+{
+"file": "readme/curve25519-dalek.md",
+"crate": "curve25519-dalek",
+"version": "5.1.0",
+"path": "README.md",
+"sha256": "0b0b2a3a7383afcd9dd086e488a51409400daef330502a96b2de37c834f357f8"
+},
+{
+"file": "readme/darling.md",
+"crate": "darling",
+"version": "0.24.1",
+"path": "README.md",
+"sha256": "97972027b08df398615d814fcdac17214207788fa14662759cc30fdb72566421"
+},
+{
+"file": "readme/dashmap.md",
+"crate": "dashmap",
+"version": "6.2.1",
+"path": "README.md",
+"sha256": "b16e318aa1a951dfe65d83c1766e23a51f58d4796e1197fdd6cb6096ad326409"
+},
+{
+"file": "readme/data-encoding.md",
+"crate": "data-encoding",
+"version": "2.11.1",
+"path": "README.md",
+"sha256": "0f4a8b503e1f90b594840f55ffb38d33e8fa5b52184f4b72033248ee8a2232b8"
+},
+{
+"file": "readme/der.md",
+"crate": "der",
+"version": "0.8.3",
+"path": "README.md",
+"sha256": "46e242f7618802d70c48d97ab8addd2e29c8538165c9516cefd819111d673f62"
+},
+{
+"file": "readme/derive_more.md",
+"crate": "derive_more",
+"version": "2.1.1",
+"path": "README.md",
+"sha256": "568ed8c1b3658336da383cf8590e352a51a8d947f854471c6c4d073549c569d2"
+},
+{
+"file": "readme/digest.md",
+"crate": "digest",
+"version": "0.11.3",
+"path": "README.md",
+"sha256": "6851af58941d9dae05ff816bb91026fd087b551b164201ac452523f11fbb3b33"
+},
+{
+"file": "readme/dirs-sys.md",
+"crate": "dirs-sys",
+"version": "0.5.0",
+"path": "README.md",
+"sha256": "0b15d135ff8743513430d0861954a271c38c0ac3e3e025eb25b59cc7d0437278"
+},
+{
+"file": "readme/dirs.md",
+"crate": "dirs",
+"version": "7.0.0",
+"path": "README.md",
+"sha256": "1fa1a518506712848943798864e9d3fceedf949c32e4709dd96328d99a6bcda3"
+},
+{
+"file": "readme/displaydoc.md",
+"crate": "displaydoc",
+"version": "0.2.7",
+"path": "README.md",
+"sha256": "aaa74904643bb65ca8e4ef5170134eb5c4916e7844a84713dc2fd1efd7377287"
+},
+{
+"file": "readme/dunce.md",
+"crate": "dunce",
+"version": "1.0.5",
+"path": "README.md",
+"sha256": "e52284cb0da023e63b6639bf313c6c9f287c398d73930b84b32e5d5901ad3b72"
+},
+{
+"file": "readme/dyn-clone.md",
+"crate": "dyn-clone",
+"version": "1.0.20",
+"path": "README.md",
+"sha256": "864fd84ec0dae30bc664133709c37a43f37a6af8912b756c6cb9663f5b38a082"
+},
+{
+"file": "readme/ecdsa.md",
+"crate": "ecdsa",
+"version": "0.17.1",
+"path": "README.md",
+"sha256": "6afa2eba7212caed4e0bb7aad7f1b12dae82250c0dfd719d1c3bf203063d78d4"
+},
+{
+"file": "readme/ed25519-dalek.md",
+"crate": "ed25519-dalek",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "c5ae11bf86091a1d52940c2c0f9e8cf1c5ec79960d21256a1f426d5a96acc45c"
+},
+{
+"file": "readme/ed25519.md",
+"crate": "ed25519",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "0f88a6d502a88b14799f754c1348a4526843f4dffe2e33fb740dbe14e862cd3d"
+},
+{
+"file": "readme/either.md",
+"crate": "either",
+"version": "1.19.0",
+"path": "README.md",
+"sha256": "fe79cedceeedfd86b02616831905d119166277e00311ebc78412223e5c5059dc"
+},
+{
+"file": "readme/elliptic-curve.md",
+"crate": "elliptic-curve",
+"version": "0.14.3",
+"path": "README.md",
+"sha256": "9d9e0bb5e5769624798b34dba2e63f09e11d714e253eecfc814a9b995cb2877b"
+},
+{
+"file": "readme/encoding_rs.md",
+"crate": "encoding_rs",
+"version": "0.8.44",
+"path": "README.md",
+"sha256": "a05287b32364f0f7944ed4aa542a12f1bfc98ef0ae03d53fd479ed87eb1716f3"
+},
+{
+"file": "readme/env_logger.md",
+"crate": "env_logger",
+"version": "0.11.13",
+"path": "README.md",
+"sha256": "4f9c5ed6e0853708cb1466af64deb019451cb7c9ac500a839b991a2cc08ec77e"
+},
+{
+"file": "readme/equivalent.md",
+"crate": "equivalent",
+"version": "1.0.3",
+"path": "README.md",
+"sha256": "bbcbb8419f9bb01a51d3d5e808fe35651d423014992a72be3e7acd518485f190"
+},
+{
+"file": "readme/erased-serde.md",
+"crate": "erased-serde",
+"version": "0.4.12",
+"path": "README.md",
+"sha256": "a1cb529cbebaea0cfd4258796e7723e00eb8c6f3f8d5b2c47a49dc4febde7f36"
+},
+{
+"file": "readme/errno.md",
+"crate": "errno",
+"version": "0.3.15",
+"path": "README.md",
+"sha256": "c3054b1c0013a44cefdfce77d86308fc14d26b5b17feea831a0fedb2ac940b37"
+},
+{
+"file": "readme/event-listener-strategy.md",
+"crate": "event-listener-strategy",
+"version": "0.5.4",
+"path": "README.md",
+"sha256": "df6555ffb5946bbaf931b71be241ec638b54a614ffd808185407b5071f348b28"
+},
+{
+"file": "readme/event-listener.md",
+"crate": "event-listener",
+"version": "5.4.2",
+"path": "README.md",
+"sha256": "c4841996b25d1389632a8309214e03482f1bd2ce32040c15d559baf599429393"
+},
+{
+"file": "readme/fancy-regex.md",
+"crate": "fancy-regex",
+"version": "0.21.0",
+"path": "README.md",
+"sha256": "d50c9cd097a4c094f686e3463c2e59f2fe109b612d29a04e519e94d610d22698"
+},
+{
+"file": "readme/fastrand.md",
+"crate": "fastrand",
+"version": "2.5.0",
+"path": "README.md",
+"sha256": "5f3d251d8bc1c793284f4cc720453b280c1c04f968a70b7b36b78d6c1e5c9973"
+},
+{
+"file": "readme/ff.md",
+"crate": "ff",
+"version": "0.14.0",
+"path": "README.md",
+"sha256": "3ec2748d60866637af6c72e997375666c43e12c48b842e0cf8587c49bfeb9409"
+},
+{
+"file": "readme/filetime.md",
+"crate": "filetime",
+"version": "0.2.30",
+"path": "README.md",
+"sha256": "bba1ec4ad40cf224d9d4c9c8215347c159db150f987b788c73a5b7c1322f0a14"
+},
+{
+"file": "readme/find-msvc-tools.md",
+"crate": "find-msvc-tools",
+"version": "0.1.18",
+"path": "README.md",
+"sha256": "5e7b2b1f5ffc1da7695d3e151a2d4d0b8f681e65a24ddf85a353d4bcfa81967a"
+},
+{
+"file": "readme/fixedbitset.md",
+"crate": "fixedbitset",
+"version": "0.5.9",
+"path": "README.md",
+"sha256": "d49e8345d71c21fa0e674864a997daf0477eb56f7717515255e63c721dde1a19"
+},
+{
+"file": "readme/flate2.md",
+"crate": "flate2",
+"version": "1.1.11",
+"path": "README.md",
+"sha256": "1ed47204b4f775c17bf02d2caf21194792b1d3d54025f05edbc0f33293f68381"
+},
+{
+"file": "readme/flume.md",
+"crate": "flume",
+"version": "0.12.0",
+"path": "README.md",
+"sha256": "84bd3ddff0ded8622857a9452cf920b547936d7d79d38fe4fdb4d989da92f97e"
+},
+{
+"file": "readme/fnv.md",
+"crate": "fnv",
+"version": "1.0.7",
+"path": "README.md",
+"sha256": "7653d488c5bdf93a3069bf41770650897b85815521f67f69a4a90d0fefb4fa1f"
+},
+{
+"file": "readme/foldhash.md",
+"crate": "foldhash",
+"version": "0.2.0",
+"path": "README.md",
+"sha256": "e96613be984ff637c725f3f9abba366eb2d03a772695bed2d49dc61d330027ac"
+},
+{
+"file": "readme/fs_extra.md",
+"crate": "fs_extra",
+"version": "1.3.0",
+"path": "README.md",
+"sha256": "6c72565b5c7e12dcdb4dbaca0034fd5c9721f38bf5952fd96c3947571df26db0"
+},
+{
+"file": "readme/futures-lite.md",
+"crate": "futures-lite",
+"version": "2.7.0",
+"path": "README.md",
+"sha256": "d50eca768ba3ff23c623330418277eb014760e86add61ff331a46bf2bf814012"
+},
+{
+"file": "readme/futures.md",
+"crate": "futures",
+"version": "0.3.34",
+"path": "README.md",
+"sha256": "260fb7aba3cb6a6410da78f717172a96ab7b03ddc99beb8d78b107ffc3e5a6ae"
+},
+{
+"file": "readme/generic-array.md",
+"crate": "generic-array",
+"version": "1.4.5",
+"path": "README.md",
+"sha256": "0ddd7d9c23e5d69739df2affb77ecbba1bbdd29e1cba9197b992f6744cc9b9d5"
+},
+{
+"file": "readme/getrandom.md",
+"crate": "getrandom",
+"version": "0.4.4",
+"path": "README.md",
+"sha256": "9dc7ffa0fe2268e4516d5ed1c4e673b012c6d886c3ebc0267db1cfe0669e2785"
+},
+{
+"file": "readme/gimli.md",
+"crate": "gimli",
+"version": "0.34.1",
+"path": "README.md",
+"sha256": "d8305de205cdc5bbadba49bf213f7408fde9ab91943a6d0dfa15ecf8c75e2b76"
+},
+{
+"file": "readme/globset.md",
+"crate": "globset",
+"version": "0.4.22",
+"path": "README.md",
+"sha256": "f521ea13d4b8622f86998487e6a00ec12663dbe0a59a6c9e13ef44ece0284332"
+},
+{
+"file": "readme/group.md",
+"crate": "group",
+"version": "0.14.0",
+"path": "README.md",
+"sha256": "9fec31778792da618941758c51dc92ef11db157997949dae7c94df8c75fccf1d"
+},
+{
+"file": "readme/h2.md",
+"crate": "h2",
+"version": "0.4.21",
+"path": "README.md",
+"sha256": "5981f9df0b61ed7e098fb802b154f892401ceea00fd83cf43fc55b11a4dee303"
+},
+{
+"file": "readme/half.md",
+"crate": "half",
+"version": "2.7.1",
+"path": "README.md",
+"sha256": "4e94b1b26742b14959c73c70a379e0af63e09a0763e21eb7bdfc5c2b8cd26cf3"
+},
+{
+"file": "readme/hashbrown.md",
+"crate": "hashbrown",
+"version": "0.17.2",
+"path": "README.md",
+"sha256": "d58265d24271a49876da9c77eaaa00093e01e41011e7e603da1f738ecdec4f47"
+},
+{
+"file": "readme/hashlink.md",
+"crate": "hashlink",
+"version": "0.12.3",
+"path": "README.md",
+"sha256": "a10e24e898c17b3139767a1339a670f5b4c196459f4965691dbf42d9049938e9"
+},
+{
+"file": "readme/heck.md",
+"crate": "heck",
+"version": "0.5.0",
+"path": "README.md",
+"sha256": "c3c627aa49e64826aaf4914e5a3bd0aa2d1b304464c3e99cb6507190d3620a85"
+},
+{
+"file": "readme/hermit-abi.md",
+"crate": "hermit-abi",
+"version": "0.5.3",
+"path": "README.md",
+"sha256": "c370484c6aad4d751c771cba9fb7ccce6497df43b50487f62e5f4feaff1b0b5d"
+},
+{
+"file": "readme/hex.md",
+"crate": "hex",
+"version": "0.4.3",
+"path": "README.md",
+"sha256": "ec487a539f41489876f5f2143e6f2071754ad96b1ca74092bdeab8135f6a819e"
+},
+{
+"file": "readme/hkdf.md",
+"crate": "hkdf",
+"version": "0.13.0",
+"path": "README.md",
+"sha256": "888ed3a0087a6307c119cbf1517edb07b510a69600431e0376f2652d50a70644"
+},
+{
+"file": "readme/hmac.md",
+"crate": "hmac",
+"version": "0.13.0",
+"path": "README.md",
+"sha256": "00220f466dfde55fcb7679fe94547f896e30ace951dfedd4d8d64ae34cecce77"
+},
+{
+"file": "readme/home.md",
+"crate": "home",
+"version": "0.5.12",
+"path": "README.md",
+"sha256": "5aa3fbedac990b9c4ea5365b3581c6d07b1ac9e95eebda51bdebe6c137aa5243"
+},
+{
+"file": "readme/http-body.md",
+"crate": "http-body",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "0f90f61ee419eefd4104005ef6900445fafce9a710dd1989463f3cebaf0fafe8"
+},
+{
+"file": "readme/http.md",
+"crate": "http",
+"version": "1.6.0",
+"path": "README.md",
+"sha256": "b5bf3d27deab5741b4563ea0c42e34c86a35ae1a67cf1f0c771c80d3b0725118"
+},
+{
+"file": "readme/httparse.md",
+"crate": "httparse",
+"version": "1.10.1",
+"path": "README.md",
+"sha256": "eb23916ad2e4e904ee31e2af02e71ffd8f2d0c97f9e529f3e02f300a120e2c8b"
+},
+{
+"file": "readme/httpdate.md",
+"crate": "httpdate",
+"version": "1.0.4",
+"path": "README.md",
+"sha256": "276cab7dac6cc74706b2aec34e649ef09c5b0149dbf15329020781161bb13673"
+},
+{
+"file": "readme/humantime.md",
+"crate": "humantime",
+"version": "2.4.0",
+"path": "README.md",
+"sha256": "e4bb65f28ddffb11d7eb337e9585947651f2fc11a5e4290f0ca126e21c582c1e"
+},
+{
+"file": "readme/hybrid-array.md",
+"crate": "hybrid-array",
+"version": "0.4.16",
+"path": "README.md",
+"sha256": "996d3083351fd991cffe72622470e7530eec31e2a0da32a322d6902c0b9c6aa9"
+},
+{
+"file": "readme/hyper-rustls.md",
+"crate": "hyper-rustls",
+"version": "0.27.11",
+"path": "README.md",
+"sha256": "9124a22136f3b0fa82f22896a25989b120bf05be197e0f110cdf408f63aaf5fd"
+},
+{
+"file": "readme/hyper-timeout.md",
+"crate": "hyper-timeout",
+"version": "0.5.2",
+"path": "README.md",
+"sha256": "826087d8c32b336e8ef7f3b42ed890ff7645289ada675a12c17b807dbe031641"
+},
+{
+"file": "readme/hyper.md",
+"crate": "hyper",
+"version": "1.13.1",
+"path": "README.md",
+"sha256": "9f8d9269b8bfb0cfb17d119c65cebcc33f67310bcec7fbf06b8527def78c1502"
+},
+{
+"file": "readme/iana-time-zone.md",
+"crate": "iana-time-zone",
+"version": "0.1.65",
+"path": "README.md",
+"sha256": "22f9a823adec27aca10eb6dfb5e4e1e9d485e1d5f78348f788bfc81dbee2787f"
+},
+{
+"file": "readme/icu_collections.md",
+"crate": "icu_collections",
+"version": "2.4.0",
+"path": "README.md",
+"sha256": "b1a0b37b61d42026996dda3b7d524d42888181f3e7eaf940c9b2e5f561c449e3"
+},
+{
+"file": "readme/icu_locale_core.md",
+"crate": "icu_locale_core",
+"version": "2.4.0",
+"path": "README.md",
+"sha256": "3e30d773b84c9682a0f03fbfae067edca276b16a2ed0f0ab99c31f6a53aa68b2"
+},
+{
+"file": "readme/icu_normalizer.md",
+"crate": "icu_normalizer",
+"version": "2.4.0",
+"path": "README.md",
+"sha256": "339c9afe82b2a4b6e429edcd27a9d48021e8c920d658b204c9966a12f9b64a6b"
+},
+{
+"file": "readme/icu_properties.md",
+"crate": "icu_properties",
+"version": "2.4.0",
+"path": "README.md",
+"sha256": "56a1c8cc2beac7c08aa3c9c7053ab27f54d4faaf264e0c61f3f34527ed1cc5aa"
+},
+{
+"file": "readme/icu_provider.md",
+"crate": "icu_provider",
+"version": "2.4.0",
+"path": "README.md",
+"sha256": "ad48d613d1d5e9eb96583dc996b733b7fd270b11a99fea52e45d05d9e64b07c7"
+},
+{
+"file": "readme/idna.md",
+"crate": "idna",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "f6154ca8c00570260dc1ecfb758d0b606b320b07a7b5f30edaf689dbaf846e8a"
+},
+{
+"file": "readme/idna_adapter.md",
+"crate": "idna_adapter",
+"version": "1.2.2",
+"path": "README.md",
+"sha256": "eb15a240a1a5713f78ba7c9ab684633c030ea3fdce620adc7ebfc80b3a04a8d6"
+},
+{
+"file": "readme/image.md",
+"crate": "image",
+"version": "0.25.10",
+"path": "README.md",
+"sha256": "0a4736ce72b0b42d56c07a02fe92ce61911031889638b986692da60c0e594607"
+},
+{
+"file": "readme/indexmap.md",
+"crate": "indexmap",
+"version": "2.15.0",
+"path": "README.md",
+"sha256": "0cb876171631e21296d3622ad4123c919c2e04f001c49ada3a3c580187d3c7b9"
+},
+{
+"file": "readme/indoc.md",
+"crate": "indoc",
+"version": "2.0.9",
+"path": "README.md",
+"sha256": "f53323da347a01e08a50592f01a2ded8cded515455edc2d0c8cfb7eb880bd972"
+},
+{
+"file": "readme/inout.md",
+"crate": "inout",
+"version": "0.2.6",
+"path": "README.md",
+"sha256": "8a0d31460aca51513a49ccaf074127e711ac43e7fbc66f15b26dce820880fb31"
+},
+{
+"file": "readme/instant.md",
+"crate": "instant",
+"version": "0.1.13",
+"path": "README.md",
+"sha256": "1d2f0bd8f8caf7b692b67959aa94f5708ddc1250d777929816d54c9a226ba079"
+},
+{
+"file": "readme/ipnet.md",
+"crate": "ipnet",
+"version": "2.12.3",
+"path": "README.md",
+"sha256": "c02e7c13a7186f37e6c4afc36a78a26270dd8ce65da085bd2bd79c6bcae88421"
+},
+{
+"file": "readme/is-terminal.md",
+"crate": "is-terminal",
+"version": "0.4.17",
+"path": "README.md",
+"sha256": "144ede7d2e02bae955556ba940e05d75c2e0f8398944ad585bd3e7c4ac55f612"
+},
+{
+"file": "readme/is_terminal_polyfill.md",
+"crate": "is_terminal_polyfill",
+"version": "1.70.2",
+"path": "README.md",
+"sha256": "edcbd294340511763ef2f1d7b96434e822afa48fcb6dd712aaf9498afe06ea3f"
+},
+{
+"file": "readme/itertools.md",
+"crate": "itertools",
+"version": "0.16.0",
+"path": "README.md",
+"sha256": "b05ce16c04a2e8ad346540e4c3b2ffa5c6b6795797ebc27adfeca8c0f5a1f969"
+},
+{
+"file": "readme/itoa.md",
+"crate": "itoa",
+"version": "1.0.19",
+"path": "README.md",
+"sha256": "1305bd79675db0194915d9bc91bd0b3cf9487bc1126e05bf46b48ab43edce44b"
+},
+{
+"file": "readme/jiff.md",
+"crate": "jiff",
+"version": "1.1.1",
+"path": "README.md",
+"sha256": "e5aca16a471e21e72d9ff5ccbcd1f90c1ccc9a95ebd0f8d4ffdc7910c5dba4f9"
+},
+{
+"file": "readme/jni.md",
+"crate": "jni",
+"version": "0.22.5",
+"path": "README.md",
+"sha256": "1bca3c013019e523686966a36fe6f74d7436331547d202a8f042c5fa4c39226c"
+},
+{
+"file": "readme/jobserver.md",
+"crate": "jobserver",
+"version": "0.1.36",
+"path": "README.md",
+"sha256": "de412b60535de63bd312ab0df197f72b89d6aaeab166ed090f58a26dcda72bcf"
+},
+{
+"file": "readme/lazy_static.md",
+"crate": "lazy_static",
+"version": "1.5.1",
+"path": "README.md",
+"sha256": "2459269e035183e2655939d18f46c2c7a2d997628c24532919a83bb5c0bb0cd9"
+},
+{
+"file": "readme/libc.md",
+"crate": "libc",
+"version": "0.2.191",
+"path": "README.md",
+"sha256": "5af805465cb8cfa4186cb75df07f4aebd35a3d88f497ed71d189b74ecf8cbcdc"
+},
+{
+"file": "readme/libm.md",
+"crate": "libm",
+"version": "0.2.16",
+"path": "README.md",
+"sha256": "fa3f1ab09e50179c981d6373624d5e363ae429f75f1c6103db39db143057a4c4"
+},
+{
+"file": "readme/libsqlite3-sys.md",
+"crate": "libsqlite3-sys",
+"version": "0.41.0",
+"path": "README.md",
+"sha256": "f0d158b4a28917ae1ce9d356c2cedb0f50447bf3b909602376c01f3644411168"
+},
+{
+"file": "readme/linked-hash-map.md",
+"crate": "linked-hash-map",
+"version": "0.5.6",
+"path": "README.md",
+"sha256": "0ef6bf3177d05afa719184a0a0e9db4028a774921de50123a5c6de7531b1e965"
+},
+{
+"file": "readme/linux-raw-sys.md",
+"crate": "linux-raw-sys",
+"version": "0.12.1",
+"path": "README.md",
+"sha256": "3d4ae2ec9429adfd329b4506f7ca6faa84dca30d1c3b416f8f4e6f57bdb3aa96"
+},
+{
+"file": "readme/litemap.md",
+"crate": "litemap",
+"version": "0.8.3",
+"path": "README.md",
+"sha256": "34cd913e9410be17d4f8ada19fb1d3660d8415e2e92b59ad2bd38e30f18b1de3"
+},
+{
+"file": "readme/log.md",
+"crate": "log",
+"version": "0.4.35",
+"path": "README.md",
+"sha256": "f969603d6f5633d21e1299c06fc3f7dbebec517ae1a711ce6473728bbf766b33"
+},
+{
+"file": "readme/lru-slab.md",
+"crate": "lru-slab",
+"version": "0.1.3",
+"path": "README.md",
+"sha256": "4823b5ca0be2f7576325906566eab98ee69940c0276b1013b046ba493c4102a6"
+},
+{
+"file": "readme/lru.md",
+"crate": "lru",
+"version": "0.19.2",
+"path": "README.md",
+"sha256": "2b2de17fdd9c5da775b0b7e6934b46b4675f9036afd5712a485cdd3ffe4b515e"
+},
+{
+"file": "readme/matchers.md",
+"crate": "matchers",
+"version": "0.2.0",
+"path": "README.md",
+"sha256": "d9802d23a54317defb7d312f077179c40634bc6b07dfb66a75df74611f6ed257"
+},
+{
+"file": "readme/matchit.md",
+"crate": "matchit",
+"version": "0.9.2",
+"path": "README.md",
+"sha256": "7e2b3d6e3ecf0c45136db66324980da5acb773e8a30e9c5325bd2375e60586dc"
+},
+{
+"file": "readme/md-5.md",
+"crate": "md-5",
+"version": "0.11.0",
+"path": "README.md",
+"sha256": "edd3c4cd60f4f043ed6a745d9a71da427e2d1e9a65149066e72b40af512f191b"
+},
+{
+"file": "readme/memchr.md",
+"crate": "memchr",
+"version": "2.8.4",
+"path": "README.md",
+"sha256": "92a74aaffe011bdaa06fbc34a01686a6eba58ca1322e976759417a547fddf734"
+},
+{
+"file": "readme/memmap2.md",
+"crate": "memmap2",
+"version": "0.9.12",
+"path": "README.md",
+"sha256": "dba1761183cb709af13bda229b802ee268797e0d6401f83d9b2c4753b7ae2146"
+},
+{
+"file": "readme/memoffset.md",
+"crate": "memoffset",
+"version": "0.9.1",
+"path": "README.md",
+"sha256": "c04d939e7dc8bc21010cae6d22bf7f16e019960c0adbae4f894f47c24c54e109"
+},
+{
+"file": "readme/mime_guess.md",
+"crate": "mime_guess",
+"version": "2.0.5",
+"path": "README.md",
+"sha256": "32663b3f4530e71cfec689576cca62911c83e504232963c65da82ebed26e2aa7"
+},
+{
+"file": "readme/minimal-lexical.md",
+"crate": "minimal-lexical",
+"version": "0.2.1",
+"path": "README.md",
+"sha256": "00d521d93124e88edf58d42b3114786c0daaf437e73118eed27b3c716b7514ad"
+},
+{
+"file": "readme/miniz_oxide.md",
+"crate": "miniz_oxide",
+"version": "0.9.1",
+"path": "Readme.md",
+"sha256": "223adc19e791c521f7cbc160c6f77959c74a86c58450855fead310461839fdd9"
+},
+{
+"file": "readme/mio.md",
+"crate": "mio",
+"version": "1.2.6",
+"path": "README.md",
+"sha256": "3b1ddb7c071aa87f5ce7633ea772fae217249dc8dd0a219d1ed475a801480f28"
+},
+{
+"file": "readme/multimap.md",
+"crate": "multimap",
+"version": "0.10.1",
+"path": "README.md",
+"sha256": "e389f7a05574cf84bcab6080ce1e056be3d50e48b8388594d3d91c88a0975754"
+},
+{
+"file": "readme/native-tls.md",
+"crate": "native-tls",
+"version": "0.2.18",
+"path": "README.md",
+"sha256": "a59a63c13dd923321256b18e2417d6c34b8e4bdd3d824955ef52ed56e854e76c"
+},
+{
+"file": "readme/nix.md",
+"crate": "nix",
+"version": "0.32.0",
+"path": "README.md",
+"sha256": "a6691ce3dc5aee19a3cfef369b76dc3bef53365e0eda59c5c21f583fd77a6199"
+},
+{
+"file": "readme/nom.md",
+"crate": "nom",
+"version": "8.0.0",
+"path": "README.md",
+"sha256": "f0f855c2c2e4b5a69c7e901440665ee85aca748c6d73ea14f1ca952318a61fbe"
+},
+{
+"file": "readme/nu-ansi-term.md",
+"crate": "nu-ansi-term",
+"version": "0.50.3",
+"path": "README.md",
+"sha256": "74db2a9c27cc6cc5f8b4291f07987752ccfeaa82dd7798ebbdc0c06b576d5a0a"
+},
+{
+"file": "readme/num-bigint.md",
+"crate": "num-bigint",
+"version": "0.5.1",
+"path": "README.md",
+"sha256": "89bd777524aea829cfa02333c8cc1302d3c64534a3f9c858b3d9b7c5146bbc89"
+},
+{
+"file": "readme/num-complex.md",
+"crate": "num-complex",
+"version": "0.4.6",
+"path": "README.md",
+"sha256": "5af0f53c28c05ad0e340c11a0aa00bde8bdd4942abe544ba0549c0e94635cdf2"
+},
+{
+"file": "readme/num-derive.md",
+"crate": "num-derive",
+"version": "0.5.1",
+"path": "README.md",
+"sha256": "308f66d5cd8f9f75e75333493f0c10a3a2ecf09d641986c5867f3798d7d2764b"
+},
+{
+"file": "readme/num-integer.md",
+"crate": "num-integer",
+"version": "0.1.47",
+"path": "README.md",
+"sha256": "e9b99281883186f9159e93dd921715de18347c409024432ac151abbe6e8eb15b"
+},
+{
+"file": "readme/num-iter.md",
+"crate": "num-iter",
+"version": "0.1.46",
+"path": "README.md",
+"sha256": "c131a435c84a4f545841b7ae28d19a4e34d44229245b1b9fc229af982cb8ceda"
+},
+{
+"file": "readme/num-rational.md",
+"crate": "num-rational",
+"version": "0.4.2",
+"path": "README.md",
+"sha256": "5607898a0a862be3e6ab042d126f0b7888aeb98eac0251c328f4ae0c3bc3c83e"
+},
+{
+"file": "readme/num-traits.md",
+"crate": "num-traits",
+"version": "0.2.19",
+"path": "README.md",
+"sha256": "3fa9b7a124e7bc011758919f6d13fbdce58027852abc6c0851ddf6addfedabd5"
+},
+{
+"file": "readme/num.md",
+"crate": "num",
+"version": "0.4.3",
+"path": "README.md",
+"sha256": "d3819dc286fd7ce24a46612df0b886509d6a1d1ee623d54e6df0150a26e24d5a"
+},
+{
+"file": "readme/num_enum.md",
+"crate": "num_enum",
+"version": "0.7.6",
+"path": "README.md",
+"sha256": "36662db2377825f0305b7ab9944cedc72844809f2dfbcb38806a6a0e6f6b84ad"
+},
+{
+"file": "readme/object.md",
+"crate": "object",
+"version": "0.41.1",
+"path": "README.md",
+"sha256": "9b8889d600f3cd61cebbb75d160148f55133b3dc62ecedf1cc5543c57224a440"
+},
+{
+"file": "readme/once_cell.md",
+"crate": "once_cell",
+"version": "1.21.4",
+"path": "README.md",
+"sha256": "2331182c8b5a6971fd0d04a0ca711d5839e93b3de6b2003108940a8c93850aaf"
+},
+{
+"file": "readme/once_cell_polyfill.md",
+"crate": "once_cell_polyfill",
+"version": "1.70.2",
+"path": "README.md",
+"sha256": "e37bd89789ba9f0624e3a9c06595d6f45f3c87bfc69c5a1a32af91cdbfd0b456"
+},
+{
+"file": "readme/oorandom.md",
+"crate": "oorandom",
+"version": "11.1.5",
+"path": "README.md",
+"sha256": "f89a2b834b4f7efba27e5f96c98d533dd617a74295264ba18ac26d5d2eb7ebca"
+},
+{
+"file": "readme/openssl-probe.md",
+"crate": "openssl-probe",
+"version": "0.2.2",
+"path": "README.md",
+"sha256": "51e39819d4ff1e9207d75bac3941a5ab28d726522c044526fa4be145eb58876c"
+},
+{
+"file": "readme/openssl-sys.md",
+"crate": "openssl-sys",
+"version": "0.9.118",
+"path": "README.md",
+"sha256": "c5ddde25c2756a1115daaa671fb4297cdc83bf23009c8356ba65b5311d0dd30d"
+},
+{
+"file": "readme/opentelemetry.md",
+"crate": "opentelemetry",
+"version": "0.33.1",
+"path": "README.md",
+"sha256": "8d41f5a96938489b15ec6fcf9604e678945dde8be1c74dece0a50fcd23462b17"
+},
+{
+"file": "readme/opentelemetry_sdk.md",
+"crate": "opentelemetry_sdk",
+"version": "0.33.1",
+"path": "README.md",
+"sha256": "1d6a80825d27300ec1a9a6e643da029a93e04c1b13e9ea1adff6d661c7c3e22a"
+},
+{
+"file": "readme/option-ext.md",
+"crate": "option-ext",
+"version": "0.2.0",
+"path": "README.md",
+"sha256": "4778f769203e879f816c7b8538f427dd542755fe2efde9ee2193815b199c8648"
+},
+{
+"file": "readme/ordered-float.md",
+"crate": "ordered-float",
+"version": "5.5.1",
+"path": "README.md",
+"sha256": "785b86753fc95d2d0a6613fe59768e77d285ea02226e9c1690f0841c0d3e628a"
+},
+{
+"file": "readme/parking.md",
+"crate": "parking",
+"version": "2.2.1",
+"path": "README.md",
+"sha256": "c2d29c2e898bc73cfece19b7ce7fe1763f6e1f1471f89376ae28043ad4c0bd3f"
+},
+{
+"file": "readme/parking_lot.md",
+"crate": "parking_lot",
+"version": "0.13.0",
+"path": "README.md",
+"sha256": "d8fa3308689b12a5bf6e1fa716ee02ee334692d4a58f8453e7206d1d317c98d7"
+},
+{
+"file": "readme/paste.md",
+"crate": "paste",
+"version": "1.0.15",
+"path": "README.md",
+"sha256": "cd8f304fa9cca9566dff0bb3492beae55f47f3972ddfb8f1fa38c3da1068b4a8"
+},
+{
+"file": "readme/pbkdf2.md",
+"crate": "pbkdf2",
+"version": "0.13.0",
+"path": "README.md",
+"sha256": "b72826ff69cc55dcb5cecff120efa517b3abad48e54c59eee74da3aa50dc9284"
+},
+{
+"file": "readme/pem-rfc7468.md",
+"crate": "pem-rfc7468",
+"version": "1.0.0",
+"path": "README.md",
+"sha256": "ee3ffe59eb14ac62f08a75869e20993c4ee6be74a63be83f85665e7274392f3c"
+},
+{
+"file": "readme/pem.md",
+"crate": "pem",
+"version": "4.0.1",
+"path": "README.md",
+"sha256": "0f96e3ccaadcaa6b59c2947e7148e12c762865db05802ba2d2f5e7edf3a7fc30"
+},
+{
+"file": "readme/petgraph.md",
+"crate": "petgraph",
+"version": "0.8.3",
+"path": "README.md",
+"sha256": "5cfa07aceaf68bcb229ac82143e74321621ed270594f105697e5d9ff4ad7a919"
+},
+{
+"file": "readme/phf.md",
+"crate": "phf",
+"version": "0.14.0",
+"path": "README.md",
+"sha256": "145446243da24c9c902982be559dabf5d2358eb7aeba34586a16d20bda3f6eb5"
+},
+{
+"file": "readme/pin-project-lite.md",
+"crate": "pin-project-lite",
+"version": "0.2.19",
+"path": "README.md",
+"sha256": "a6221fce50cc09c13b03a7973fb1d4dbf59ce7f46ca06830bbd46d201ed3b2d8"
+},
+{
+"file": "readme/pin-project.md",
+"crate": "pin-project",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "e2674588db0791af5620047f10ca5c5dead5f800b3035b05a4fbdd6055e54180"
+},
+{
+"file": "readme/pin-utils.md",
+"crate": "pin-utils",
+"version": "0.1.1",
+"path": "README.md",
+"sha256": "361793938bd863e0940017cd95509189a79044ade13d26eb28657632a84c1edd"
+},
+{
+"file": "readme/pkcs1.md",
+"crate": "pkcs1",
+"version": "0.8.0",
+"path": "README.md",
+"sha256": "3783c48e0aef89370ead7e94504685a64cd4f1643187fe9071d990963afecd32"
+},
+{
+"file": "readme/pkcs8.md",
+"crate": "pkcs8",
+"version": "0.11.0",
+"path": "README.md",
+"sha256": "f9f9d417d43005bd0aedf10cc391fbd6db9f120e433bdc969c0a6fdb5afa2cde"
+},
+{
+"file": "readme/pkg-config.md",
+"crate": "pkg-config",
+"version": "0.3.34",
+"path": "README.md",
+"sha256": "5b3fdbfa293ccbd5fda46c37faa1d3a96dca5d23cec5af83253599277b70d3ed"
+},
+{
+"file": "readme/png.md",
+"crate": "png",
+"version": "0.18.1",
+"path": "README.md",
+"sha256": "2a69e61783cf6433b712acfe5b32ba1c539f947ccd00b1c07312d5eec3445b46"
+},
+{
+"file": "readme/polling.md",
+"crate": "polling",
+"version": "3.12.0",
+"path": "README.md",
+"sha256": "fa7ac320dbb9a346204de4cb36f555402ea641f9dd4ab9c0cf6adece806b5148"
+},
+{
+"file": "readme/portable-atomic.md",
+"crate": "portable-atomic",
+"version": "1.15.0",
+"path": "README.md",
+"sha256": "a66e02c23633b74d19013225a52fe26742b59b9575a5cb0451f53e8e7468b622"
+},
+{
+"file": "readme/powerfmt.md",
+"crate": "powerfmt",
+"version": "0.2.1",
+"path": "README.md",
+"sha256": "188fa8a1323086828b9eeaf5a2031d66f066b617fc7dec318835a685d7c2e3c7"
+},
+{
+"file": "readme/prettyplease.md",
+"crate": "prettyplease",
+"version": "0.3.0",
+"path": "README.md",
+"sha256": "f586de4251ca5a441ec4c01b2c042a9cd8d4117a59c925f788ec5fcbf079fd1b"
+},
+{
+"file": "readme/proc-macro-crate.md",
+"crate": "proc-macro-crate",
+"version": "3.5.0",
+"path": "README.md",
+"sha256": "bf71b469e066c36321488ff63927863e13ed35dd2f433a06db930055d4720b65"
+},
+{
+"file": "readme/proc-macro-error.md",
+"crate": "proc-macro-error",
+"version": "1.0.4",
+"path": "README.md",
+"sha256": "72d59787d0a1f7bf161e292d0bc1bc25fdfb08cd6ad379a34cc3ed1b388d11fa"
+},
+{
+"file": "readme/proc-macro2.md",
+"crate": "proc-macro2",
+"version": "1.0.107",
+"path": "README.md",
+"sha256": "8eebdcf2f9a5034693589a9982adf06c2aac5c9f078c07a44400d293ed5b4a8e"
+},
+{
+"file": "readme/prost.md",
+"crate": "prost",
+"version": "0.14.6",
+"path": "README.md",
+"sha256": "0bd1e39fbfead24a1b4f6610984ac84c423d348b45786d80d1cc04695f2f0e25"
+},
+{
+"file": "readme/pyo3-ffi.md",
+"crate": "pyo3-ffi",
+"version": "0.30.1",
+"path": "README.md",
+"sha256": "3bbf19c30aab2f220a41404a7aa13fd058610c537aed2f4744112cd2acdda9fe"
+},
+{
+"file": "readme/pyo3.md",
+"crate": "pyo3",
+"version": "0.30.1",
+"path": "README.md",
+"sha256": "57d8a238a3728a09a2e2ac19c204a530187dc3401e8c34ed24e12095f8277627"
+},
+{
+"file": "readme/quick-xml.md",
+"crate": "quick-xml",
+"version": "0.42.0",
+"path": "README.md",
+"sha256": "e4fc292ee49408bdbd1309eef77cb4b691b7d8050a38e2776925d98b99ae166e"
+},
+{
+"file": "readme/quinn.md",
+"crate": "quinn",
+"version": "0.11.12",
+"path": "README.md",
+"sha256": "fe91320a0fe085ef8806cd10dcfee01f67406fe20f3df8db6bfa70e434f38d3c"
+},
+{
+"file": "readme/quote.md",
+"crate": "quote",
+"version": "1.0.47",
+"path": "README.md",
+"sha256": "9d6af721967088b8263c0544c0c3c459206998252dd5632a3bdf87cb27ec92be"
+},
+{
+"file": "readme/r-efi.md",
+"crate": "r-efi",
+"version": "7.2.0",
+"path": "README.md",
+"sha256": "420f65fec3ba2e89d49da51b222d2881d26959037a7b7d3794143db4bd4627b1"
+},
+{
+"file": "readme/radium.md",
+"crate": "radium",
+"version": "1.1.1",
+"path": "README.md",
+"sha256": "3ca30d4d8d796c2ecf3652091334c857bddc5e0b1a15246c301fd1911812e549"
+},
+{
+"file": "readme/rand.md",
+"crate": "rand",
+"version": "0.10.5",
+"path": "README.md",
+"sha256": "0395168e32e8ffc2de95d8e0e8ed42ee32480960667e1c59a3e8d2302c5ba58f"
+},
+{
+"file": "readme/rand_chacha.md",
+"crate": "rand_chacha",
+"version": "0.10.0",
+"path": "README.md",
+"sha256": "c653903b67835861aa28a80821aab124950bb83badb7796486d5180485e01865"
+},
+{
+"file": "readme/rand_core.md",
+"crate": "rand_core",
+"version": "0.10.1",
+"path": "README.md",
+"sha256": "5337aa07d8ff993a96479ea9af969e9d95feaca79ecdcdc479051883fd3befca"
+},
+{
+"file": "readme/rand_pcg.md",
+"crate": "rand_pcg",
+"version": "0.10.3",
+"path": "README.md",
+"sha256": "c843dd7d6b5fecbd72d826845cc553dfd743ab260507dfedceb3eba5818e80bd"
+},
+{
+"file": "readme/rand_xorshift.md",
+"crate": "rand_xorshift",
+"version": "0.5.0",
+"path": "README.md",
+"sha256": "a9c188e2d76f76e1aee4aa3f7344f7f2b52aaca97ec140c27c229d167ec30689"
+},
+{
+"file": "readme/rayon.md",
+"crate": "rayon",
+"version": "1.12.0",
+"path": "README.md",
+"sha256": "9bd7b1a9b53023afc7220db62f6b7f580f56f2d2d98b521b07569749bfea6329"
+},
+{
+"file": "readme/redox_users.md",
+"crate": "redox_users",
+"version": "0.5.3",
+"path": "README.md",
+"sha256": "9c3a6fd2a798bd1e105c5ee72f7b475471e3a9abec89b5be2b5263d654085d22"
+},
+{
+"file": "readme/ref-cast.md",
+"crate": "ref-cast",
+"version": "1.0.27",
+"path": "README.md",
+"sha256": "7892537462b658c038403cb1829476bd3d643e37c7997c52240329c9ccda50a7"
+},
+{
+"file": "readme/regex-automata.md",
+"crate": "regex-automata",
+"version": "0.4.19",
+"path": "README.md",
+"sha256": "a7cfb89cd6d4de6b6e8b18e872227e5f1e47d91345e377aa1a75affc18c53aa1"
+},
+{
+"file": "readme/regex-syntax.md",
+"crate": "regex-syntax",
+"version": "0.8.12",
+"path": "README.md",
+"sha256": "b2484aa7e66fb92d1378e9a7ce7605af18f77cb12c179866eaf92ba28cfec1d9"
+},
+{
+"file": "readme/regex.md",
+"crate": "regex",
+"version": "1.13.2",
+"path": "README.md",
+"sha256": "ce1a8faf72cf8f0e28a28658c59033b02726e3caecd9a3d358b4c6f6cd3e6c24"
+},
+{
+"file": "readme/reqwest.md",
+"crate": "reqwest",
+"version": "0.13.5",
+"path": "README.md",
+"sha256": "d353552b3feae9e57c7a8ce10be9b6d22bd6df5268602cd2e01f21c345a8cd5c"
+},
+{
+"file": "readme/rfc6979.md",
+"crate": "rfc6979",
+"version": "0.6.0",
+"path": "README.md",
+"sha256": "b563bdcfa71d436257e1930f172494e90960a4c3fdaf75751ccd201c3fef246b"
+},
+{
+"file": "readme/ring.md",
+"crate": "ring",
+"version": "0.17.14",
+"path": "README.md",
+"sha256": "4c291847f83f138b087d2c7a4474cbdc6298ed9f04d32b65d3e222c7d10a2188"
+},
+{
+"file": "readme/rsa.md",
+"crate": "rsa",
+"version": "0.10.0",
+"path": "README.md",
+"sha256": "7f2ab97d4ac97dfad3254a9ca16f4ca7e68f3e244c38fea2f86d6b201a054b59"
+},
+{
+"file": "readme/rustc-demangle.md",
+"crate": "rustc-demangle",
+"version": "0.1.28",
+"path": "README.md",
+"sha256": "80516de273102806427d87f02043b657ba0b327a7c651b0c33a94c0cd395f3de"
+},
+{
+"file": "readme/rustc-hash.md",
+"crate": "rustc-hash",
+"version": "2.1.5",
+"path": "README.md",
+"sha256": "ccd7a15a2e2021dbbfd5b7f99a10666a64ac50f8d5d6926a858efdde724fb424"
+},
+{
+"file": "readme/rustc_version.md",
+"crate": "rustc_version",
+"version": "0.4.1",
+"path": "README.md",
+"sha256": "36d55c32ba7174f7e705faf42eab21fd6e76e9b69093715f403ba9c48e4f9f2e"
+},
+{
+"file": "readme/rustix.md",
+"crate": "rustix",
+"version": "1.1.6",
+"path": "README.md",
+"sha256": "85cc3e1acc8af785b0becb2289af510bbb158ccefdeefa5e390990d44b47d52e"
+},
+{
+"file": "readme/rustls-native-certs.md",
+"crate": "rustls-native-certs",
+"version": "0.8.5",
+"path": "README.md",
+"sha256": "bc2eeef83a1a980fb66df13822b0c24a04ed908b522deeee2d8903fe59e35de8"
+},
+{
+"file": "readme/rustls-pemfile.md",
+"crate": "rustls-pemfile",
+"version": "2.2.0",
+"path": "README.md",
+"sha256": "ad9198813ea190dced136dce2617be7e3f13f636e356b71b0902c7a8448e527b"
+},
+{
+"file": "readme/rustls-pki-types.md",
+"crate": "rustls-pki-types",
+"version": "1.16.0",
+"path": "README.md",
+"sha256": "52ab92f5b204b89f9ad02b778ca2b6ad6d32c7f94916e1917dae4e95569d0b92"
+},
+{
+"file": "readme/rustls-webpki.md",
+"crate": "rustls-webpki",
+"version": "0.103.17",
+"path": "README.md",
+"sha256": "084c37ee4b35887c813373cb98f3712e20d42e238cd16b59bd90dd8ae870dbf2"
+},
+{
+"file": "readme/rustls.md",
+"crate": "rustls",
+"version": "0.23.49",
+"path": "README.md",
+"sha256": "8908158d30b2641561f3d8b76f6cfeb95bc3e4c9ea2686e594f9867200423f2d"
+},
+{
+"file": "readme/rustversion.md",
+"crate": "rustversion",
+"version": "1.0.23",
+"path": "README.md",
+"sha256": "913d04d158843566991845cc9d76e24610bf31f5a99e55115023ccc0b16ff1e7"
+},
+{
+"file": "readme/ryu.md",
+"crate": "ryu",
+"version": "1.0.23",
+"path": "README.md",
+"sha256": "e9eb0ceb34ff12f11acaab161d374f585543bbe6a9e827b34ace5c1b41844821"
+},
+{
+"file": "readme/same-file.md",
+"crate": "same-file",
+"version": "1.0.6",
+"path": "README.md",
+"sha256": "70c109d9c89b4479016142f2a4ad6963b6fe5793bcdd997add3d3af3d2baf36b"
+},
+{
+"file": "readme/schemars.md",
+"crate": "schemars",
+"version": "1.2.3",
+"path": "README.md",
+"sha256": "190f330e6f50c71acd60502d5fb37643d9720e878677c24d1b5d2cb6c7412efd"
+},
+{
+"file": "readme/scopeguard.md",
+"crate": "scopeguard",
+"version": "1.2.0",
+"path": "README.md",
+"sha256": "68d5a7beebf814cffaaf6fe5758984fd06554b3bb5a49b2e13fc101522909b91"
+},
+{
+"file": "readme/sct.md",
+"crate": "sct",
+"version": "0.7.1",
+"path": "README.md",
+"sha256": "7ca96c6dd095a714ce15b2e5e46d6a1158965e7936332f4dc5ad676f1da5625f"
+},
+{
+"file": "readme/sec1.md",
+"crate": "sec1",
+"version": "0.8.1",
+"path": "README.md",
+"sha256": "d04bebcc21493563211ea03084957436ce15b30e446e3374967c552675001cae"
+},
+{
+"file": "readme/semver.md",
+"crate": "semver",
+"version": "1.0.28",
+"path": "README.md",
+"sha256": "f1f736262db1f11353bca2fbdde906bfbb1d54e5eb7497dd110984f5eebb801e"
+},
+{
+"file": "readme/serde.md",
+"crate": "serde",
+"version": "1.0.230",
+"path": "README.md",
+"sha256": "e17048dc4d1a702fdd9b66be0f3ef76260dcfe94ddf56554981643accac242bb"
+},
+{
+"file": "readme/serde_core.md",
+"crate": "serde_core",
+"version": "1.0.230",
+"path": "README.md",
+"sha256": "d9ca174c5818d7885265f0242d3193dd2963c2ee1da84aed8b938ec6a6990e58"
+},
+{
+"file": "readme/serde_json.md",
+"crate": "serde_json",
+"version": "1.0.157",
+"path": "README.md",
+"sha256": "10cb8c14d9d29f29a031329747b352fc149a689b449ee5a8abb43712695aed72"
+},
+{
+"file": "readme/serde_path_to_error.md",
+"crate": "serde_path_to_error",
+"version": "0.1.20",
+"path": "README.md",
+"sha256": "a85a795381a723c0cc19c2a75a62b309b0a01a12618da605d6166a7a5e207201"
+},
+{
+"file": "readme/serde_repr.md",
+"crate": "serde_repr",
+"version": "0.1.21",
+"path": "README.md",
+"sha256": "eeaecee94e896222307c54e647a2ca546e3f7a778f5a37f9a33300c9a3260324"
+},
+{
+"file": "readme/serde_spanned.md",
+"crate": "serde_spanned",
+"version": "1.1.3",
+"path": "README.md",
+"sha256": "758b1dad1956b7268008cc74aeedb18163c46e2f7a59b68570855b7df49dfc48"
+},
+{
+"file": "readme/serde_urlencoded.md",
+"crate": "serde_urlencoded",
+"version": "0.7.1",
+"path": "README.md",
+"sha256": "0adc2e76e529922436075eddeaaf8decf04f1a642f0e6d9c513b634e72c00699"
+},
+{
+"file": "readme/serde_with.md",
+"crate": "serde_with",
+"version": "3.25.0",
+"path": "README.md",
+"sha256": "f0f5781324d20c494a145f55138df1dd5699b93a08e786653f8957812dc3aea6"
+},
+{
+"file": "readme/serde_yaml.md",
+"crate": "serde_yaml",
+"version": "0.9.34+deprecated",
+"path": "README.md",
+"sha256": "b348939f67d0992b0c02e2caae54492dd15777c1e210d2fad6fc780f2dcbb9ee"
+},
+{
+"file": "readme/sha1.md",
+"crate": "sha1",
+"version": "0.11.0",
+"path": "README.md",
+"sha256": "d83027244ad1fe1bad02e18dd65179774f3256f82905217fc6943c0170da74e5"
+},
+{
+"file": "readme/sha2.md",
+"crate": "sha2",
+"version": "0.11.3",
+"path": "README.md",
+"sha256": "66571a0f0670551fbc9510a8a516da87f08d50abdc591476f0453ad314d639b5"
+},
+{
+"file": "readme/sharded-slab.md",
+"crate": "sharded-slab",
+"version": "0.1.7",
+"path": "README.md",
+"sha256": "51409ab641f970e4bb7e04286344f38ba6b12b6d676e1e26211234b717e60da9"
+},
+{
+"file": "readme/shlex.md",
+"crate": "shlex",
+"version": "2.0.1",
+"path": "README.md",
+"sha256": "082e505bba5dffc5904af5602b45d01129173e617db62c81e6c11d71c964ea71"
+},
+{
+"file": "readme/signal-hook-registry.md",
+"crate": "signal-hook-registry",
+"version": "1.4.9",
+"path": "README.md",
+"sha256": "83d150c85e80ef98abc9a9cd4ffd0ce3d83734f5b332208e611ba1a20cc6e1f3"
+},
+{
+"file": "readme/signal-hook.md",
+"crate": "signal-hook",
+"version": "0.4.6",
+"path": "README.md",
+"sha256": "82a955ba4d3db4b1529886705e2e4b208d579b51a6457c2b48892660ac0d682b"
+},
+{
+"file": "readme/signature.md",
+"crate": "signature",
+"version": "3.0.0",
+"path": "README.md",
+"sha256": "69e6b59b0c960b96c35654420053d17eefa959dc5dff8a2cb5c252d2c2a566ba"
+},
+{
+"file": "readme/simd-adler32.md",
+"crate": "simd-adler32",
+"version": "0.3.10",
+"path": "README.md",
+"sha256": "a26b02ad90c989bc5c2c8a7155bd6f47c9542060cdbf5812097b9cf8c82c6b5a"
+},
+{
+"file": "readme/simdutf8.md",
+"crate": "simdutf8",
+"version": "0.1.5",
+"path": "README.md",
+"sha256": "b18ebf5fe19bbf67999aebac62f7498c033090873136314c20696340621d8e6d"
+},
+{
+"file": "readme/siphasher.md",
+"crate": "siphasher",
+"version": "1.0.5",
+"path": "README.md",
+"sha256": "af6d54563bbcc675b002349cd883e44d607e45cbdd640ed452804533fef00bab"
+},
+{
+"file": "readme/slab.md",
+"crate": "slab",
+"version": "0.4.12",
+"path": "README.md",
+"sha256": "6e8d6d493aec6526593ae9b05e3b21d3f878c5816a94af9d372598e03406b35f"
+},
+{
+"file": "readme/socket2.md",
+"crate": "socket2",
+"version": "0.6.7",
+"path": "README.md",
+"sha256": "444031b783070ac056bd95abc4b2f4a72fd98ab11270268d8ba4c4ca53dade68"
+},
+{
+"file": "readme/spin.md",
+"crate": "spin",
+"version": "0.12.3",
+"path": "README.md",
+"sha256": "1b1efd1300b68f34c712ddf52332e89dbbccfa363d541044bdf6d590cf0139c6"
+},
+{
+"file": "readme/spki.md",
+"crate": "spki",
+"version": "0.8.1",
+"path": "README.md",
+"sha256": "954e577615770c3f13230a6c2af28697812c3d53023781f42433f8d7d490b29b"
+},
+{
+"file": "readme/stable_deref_trait.md",
+"crate": "stable_deref_trait",
+"version": "1.2.1",
+"path": "README.md",
+"sha256": "750fc2d57412de57566289e567b5674a666cc7a8a054f8c7129b8553f9003de7"
+},
+{
+"file": "readme/static_assertions.md",
+"crate": "static_assertions",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "88cc779ada8c6e1362c2d095c179284ec2755797729946ebccfe8264fcff0f8e"
+},
+{
+"file": "readme/strsim.md",
+"crate": "strsim",
+"version": "0.11.1",
+"path": "README.md",
+"sha256": "599d424147dfbf88943bb6d78cebca346488fd246611917b586d73502a684c3a"
+},
+{
+"file": "readme/strum_macros.md",
+"crate": "strum_macros",
+"version": "0.28.0",
+"path": "README.md",
+"sha256": "89d6285990242856794ecf7cc8f280482780bef97f766f0050edb615221dfa28"
+},
+{
+"file": "readme/subtle.md",
+"crate": "subtle",
+"version": "2.6.1",
+"path": "README.md",
+"sha256": "3c538225aea51d063002e1b9732904053061914993f7ec880a18bd597d9df49b"
+},
+{
+"file": "readme/syn.md",
+"crate": "syn",
+"version": "3.0.10",
+"path": "README.md",
+"sha256": "a00f270c7f468863f28b9984547872efb57c7db1b9beb6e685852dc24de6846e"
+},
+{
+"file": "readme/synstructure.md",
+"crate": "synstructure",
+"version": "0.14.0",
+"path": "README.md",
+"sha256": "9244fa75a45ddbf7ff88761bf7388a72eb7283c3b6c65247901d25500280b9b4"
+},
+{
+"file": "readme/tap.md",
+"crate": "tap",
+"version": "1.0.1",
+"path": "README.md",
+"sha256": "3a5f65cba4a285afee207a17ef158bd1348345e990ce02b14973774f5119c66f"
+},
+{
+"file": "readme/tar.md",
+"crate": "tar",
+"version": "0.4.47",
+"path": "README.md",
+"sha256": "3599fc8b9f0574c9018f718940f763344ee70613f14b9f37fc26af16f6f4f260"
+},
+{
+"file": "readme/target-lexicon.md",
+"crate": "target-lexicon",
+"version": "0.13.6",
+"path": "README.md",
+"sha256": "608a98115ed2846984e68cbbea120473f9803c04297898c06435336a24bf4c32"
+},
+{
+"file": "readme/tempfile.md",
+"crate": "tempfile",
+"version": "3.27.0",
+"path": "README.md",
+"sha256": "a93451b4eacda559547754cbd0c7dbfe56930278801c3e04d1cb7e17d6ccc33a"
+},
+{
+"file": "readme/termcolor.md",
+"crate": "termcolor",
+"version": "1.4.1",
+"path": "README.md",
+"sha256": "b07f32791ef31fdc347d1d4a62a0bf0979ab825a361ca9079f31908a0b78ea96"
+},
+{
+"file": "readme/textwrap.md",
+"crate": "textwrap",
+"version": "0.16.4",
+"path": "README.md",
+"sha256": "93e53a0dc961edcffa14fcd118236a672dc66f3747c4ab35e2cfae4b06770f56"
+},
+{
+"file": "readme/thiserror.md",
+"crate": "thiserror",
+"version": "2.0.21",
+"path": "README.md",
+"sha256": "96da8e4001dbd51bdc135de6deb4c954889624beb9f0c177ed0fdcd7e9ff41a2"
+},
+{
+"file": "readme/thread_local.md",
+"crate": "thread_local",
+"version": "1.1.10",
+"path": "README.md",
+"sha256": "120dfd9b10dbf5f1c20f0be6943c9bec6543cebcebaf9d8ec4cf69bb52153e81"
+},
+{
+"file": "readme/time.md",
+"crate": "time",
+"version": "0.3.55",
+"path": "README.md",
+"sha256": "0a55c228b30c4e7ea7e2d8eee09f6524bc19b6cee63d3b571faf2f1332526750"
+},
+{
+"file": "readme/tiny-keccak.md",
+"crate": "tiny-keccak",
+"version": "2.0.2",
+"path": "README.md",
+"sha256": "44668b11e891dfdb78974e86ec42eefd45d44499715a3d83bd4a2200b892bc7d"
+},
+{
+"file": "readme/tinystr.md",
+"crate": "tinystr",
+"version": "0.8.5",
+"path": "README.md",
+"sha256": "b7b7a33a29865bc653a6696b079c1527ba61cd58a815fc792ed6fa5bfc680ad5"
+},
+{
+"file": "readme/tinytemplate.md",
+"crate": "tinytemplate",
+"version": "1.2.1",
+"path": "README.md",
+"sha256": "46a42e03b08a4d9910650bdeb4dd708f80c97000066fab4b3eac0ee14f5c7f9b"
+},
+{
+"file": "readme/tinyvec.md",
+"crate": "tinyvec",
+"version": "1.13.3",
+"path": "README.md",
+"sha256": "3e1fb710657302adceca0f3a5ca37670503fa376fdc60f1abfd441a023d1489b"
+},
+{
+"file": "readme/tokio-rustls.md",
+"crate": "tokio-rustls",
+"version": "0.26.6",
+"path": "README.md",
+"sha256": "08397ee5ac2ad1cf6f35ab72f3a7f57cacba5d026dcb58a96a2ba8f62314730e"
+},
+{
+"file": "readme/tokio-tungstenite.md",
+"crate": "tokio-tungstenite",
+"version": "0.30.0",
+"path": "README.md",
+"sha256": "ff6376adb37c3f09445aaa97cfc356e35ba0e4fcfee3452fdd1fa791cdbd97da"
+},
+{
+"file": "readme/tokio.md",
+"crate": "tokio",
+"version": "1.54.2",
+"path": "README.md",
+"sha256": "10e919e7232041697831bd44984813c299d173b4ead6d496aa87685e7feef46d"
+},
+{
+"file": "readme/toml.md",
+"crate": "toml",
+"version": "1.2.3+spec-1.1.0",
+"path": "README.md",
+"sha256": "bedd976eae4199210a00613eefc52737e8694dc9721edf9dfd0acc224fea3efb"
+},
+{
+"file": "readme/toml_edit.md",
+"crate": "toml_edit",
+"version": "0.25.22+spec-1.1.0",
+"path": "README.md",
+"sha256": "d8254b85a52b5c5967a67f287d634eea352ec42cc7296b5dcc62230460ba1b7f"
+},
+{
+"file": "readme/toml_parser.md",
+"crate": "toml_parser",
+"version": "1.1.7+spec-1.1.0",
+"path": "README.md",
+"sha256": "7fd2ecd4079f236e6d25f3550ff65048006ff08a13bd389aab5d28f02888e40d"
+},
+{
+"file": "readme/toml_writer.md",
+"crate": "toml_writer",
+"version": "1.2.0+spec-1.1.0",
+"path": "README.md",
+"sha256": "3484b82dba303e05bb8bc1470f9ea598f598097c7d76e1c236655120901af577"
+},
+{
+"file": "readme/tonic-build.md",
+"crate": "tonic-build",
+"version": "0.14.11",
+"path": "README.md",
+"sha256": "c2167d712138959c256df6a7fbec3a51c26114291c7d65ed27f86943c16bf777"
+},
+{
+"file": "readme/tonic.md",
+"crate": "tonic",
+"version": "0.14.11",
+"path": "README.md",
+"sha256": "0a0469275634840c346288a19803b0a155a8ade54b0243dbd37588c113a2fc87"
+},
+{
+"file": "readme/tower-http.md",
+"crate": "tower-http",
+"version": "0.7.1",
+"path": "README.md",
+"sha256": "7d6ac8f1d0756408e01d9f805bc291c0304990dc5d82059f10668ac4036998ee"
+},
+{
+"file": "readme/tower-layer.md",
+"crate": "tower-layer",
+"version": "0.3.3",
+"path": "README.md",
+"sha256": "224c67c67c5cbdbfd6f46a0ef4833a09798c4edb7faffaf3c549bec7f4780173"
+},
+{
+"file": "readme/tower-service.md",
+"crate": "tower-service",
+"version": "0.3.3",
+"path": "README.md",
+"sha256": "da9cb4815bf06e0991df6bf4e9f46272e26115dcc4e2c8f9ffc05e11d486179e"
+},
+{
+"file": "readme/tower.md",
+"crate": "tower",
+"version": "0.5.3",
+"path": "README.md",
+"sha256": "f8cd5239719594b9157fce747eb09255f848017aabed2848d210aa377b39ca98"
+},
+{
+"file": "readme/tracing-attributes.md",
+"crate": "tracing-attributes",
+"version": "0.1.32",
+"path": "README.md",
+"sha256": "cc1a0aa5cf23a754f15e7b5299dd82d23c485bb0f56777f6c554334be7fd46cc"
+},
+{
+"file": "readme/tracing-core.md",
+"crate": "tracing-core",
+"version": "0.1.37",
+"path": "README.md",
+"sha256": "af0113852cdf399f007fbf19818297cd2dade88c2026909bdc580c5b80c1b685"
+},
+{
+"file": "readme/tracing-log.md",
+"crate": "tracing-log",
+"version": "0.2.0",
+"path": "README.md",
+"sha256": "521c718a9badf8b2cc14389b207d71fad1a1eb5386d06e5936aa82295b83424b"
+},
+{
+"file": "readme/tracing-serde.md",
+"crate": "tracing-serde",
+"version": "0.2.1",
+"path": "README.md",
+"sha256": "5544cd6a65b7184c9aeab03640a49733d5bab8ce6f7e7a236da808df03c21a50"
+},
+{
+"file": "readme/tracing-subscriber.md",
+"crate": "tracing-subscriber",
+"version": "0.3.24",
+"path": "README.md",
+"sha256": "065232bdf0774c733175e62dbf0946d23f0bd63672748ec19aead2b4afd202cd"
+},
+{
+"file": "readme/tracing.md",
+"crate": "tracing",
+"version": "0.1.45",
+"path": "README.md",
+"sha256": "8a0c6a5884ced2cd259887c892688910710f4839a87a6837c9384fe81d077103"
+},
+{
+"file": "readme/try-lock.md",
+"crate": "try-lock",
+"version": "0.2.5",
+"path": "README.md",
+"sha256": "976bf116dd8794213bd242a61f819811a5c5a0fd4372acdbd21308863c05cfb6"
+},
+{
+"file": "readme/tungstenite.md",
+"crate": "tungstenite",
+"version": "0.30.0",
+"path": "README.md",
+"sha256": "39e59dbbfd67127ad101be692fb5f04babdd80eeffeb2ea97b6327fec5ace9b4"
+},
+{
+"file": "readme/twox-hash.md",
+"crate": "twox-hash",
+"version": "2.1.5",
+"path": "README.md",
+"sha256": "3ffe5651d979af5e1642a693597dd0a4a64e20319030ccffb52f1dcffc840a8c"
+},
+{
+"file": "readme/typenum.md",
+"crate": "typenum",
+"version": "1.20.1",
+"path": "README.md",
+"sha256": "a0226a558788e7552b098e9781cce07e0fc87055d04a16c6c68866ad2e2c9c19"
+},
+{
+"file": "readme/unicase.md",
+"crate": "unicase",
+"version": "2.10.0",
+"path": "README.md",
+"sha256": "876c5834083a40883903b17ab8769ccd228d4b112eda7bc006d9f0175f1e9019"
+},
+{
+"file": "readme/unicode-ident.md",
+"crate": "unicode-ident",
+"version": "1.0.27",
+"path": "README.md",
+"sha256": "46d3b1dce1874b2f5dae6bc40d0133bc4e377eb682fffb6cee2a8a605ee93f6f"
+},
+{
+"file": "readme/unicode-normalization.md",
+"crate": "unicode-normalization",
+"version": "0.1.26",
+"path": "README.md",
+"sha256": "91ee30b7c76b5a7dc2cd19252f5dda5a12d2855ea8a218c1ce05e4cc32f62138"
+},
+{
+"file": "readme/unicode-segmentation.md",
+"crate": "unicode-segmentation",
+"version": "1.14.0",
+"path": "README.md",
+"sha256": "07caaad76a308821eee35087521f9c6d980657aec374db8e3e231fa548825d81"
+},
+{
+"file": "readme/unicode-width.md",
+"crate": "unicode-width",
+"version": "0.2.3",
+"path": "README.md",
+"sha256": "dfa01289d67d1c12e44bb4d388501f2c58e386a3a34cac52b558957c7a25dae9"
+},
+{
+"file": "readme/unicode-xid.md",
+"crate": "unicode-xid",
+"version": "0.2.6",
+"path": "README.md",
+"sha256": "651a08ce6a8967dfd5eaa7de96f527c59d3ca2cac2754b8a5ff7a014b7551700"
+},
+{
+"file": "readme/universal-hash.md",
+"crate": "universal-hash",
+"version": "0.6.1",
+"path": "README.md",
+"sha256": "6290e8f2a30b29750f6b8ef2d10b82f48488a4d8bdb4d61dabba78738bb01628"
+},
+{
+"file": "readme/unsafe-libyaml.md",
+"crate": "unsafe-libyaml",
+"version": "0.2.11",
+"path": "README.md",
+"sha256": "ad60144882a003bb1f20a3bf286e518c8335f0301e7d06c101ef1bd5668e11dd"
+},
+{
+"file": "readme/untrusted.md",
+"crate": "untrusted",
+"version": "0.9.0",
+"path": "README.md",
+"sha256": "8ec7954c78b7bceecc1757f2af855045969c3197ad306c9a5d3a6e0c43a8a9cd"
+},
+{
+"file": "readme/ureq.md",
+"crate": "ureq",
+"version": "3.6.0",
+"path": "README.md",
+"sha256": "3e92f340e30fef0a44c73fe1d4c3e99a1129f44ad38634b406130b88fb042b01"
+},
+{
+"file": "readme/url.md",
+"crate": "url",
+"version": "2.5.9",
+"path": "README.md",
+"sha256": "141354cfa79fe3a7e739834bf6e001ff1293169e1809cf9eb6d5c8af0b7a191f"
+},
+{
+"file": "readme/urlencoding.md",
+"crate": "urlencoding",
+"version": "2.1.3",
+"path": "README.md",
+"sha256": "aef1306cb06344947dfb4e5e0d980303f31500fe95c7526c8bd3247f9cfcc78f"
+},
+{
+"file": "readme/utf8_iter.md",
+"crate": "utf8_iter",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "1d22772821205f148e78a8a102700b5b5e43fe0c44e83988ef0a8fd030c7bce0"
+},
+{
+"file": "readme/uuid.md",
+"crate": "uuid",
+"version": "1.29.3",
+"path": "README.md",
+"sha256": "827744546b4dcca223ec04a723f969b17262fe0b407bfdad2775ebb57a8641ba"
+},
+{
+"file": "readme/vcpkg.md",
+"crate": "vcpkg",
+"version": "0.2.15",
+"path": "README.md",
+"sha256": "37fae13061c8ba97d4d24210da4de4b50f4c7591170314b01e84947f00a1842d"
+},
+{
+"file": "readme/version_check.md",
+"crate": "version_check",
+"version": "0.9.5",
+"path": "README.md",
+"sha256": "ac2a0a360812436bd5798f5fe2affe7d6ed9eb7f15d6e4d73931e95b437560f2"
+},
+{
+"file": "readme/walkdir.md",
+"crate": "walkdir",
+"version": "3.1.1",
+"path": "README.md",
+"sha256": "c3622259b1290dc215e745c3a61996c931ec69b9e10048d9cb5e6144362808e9"
+},
+{
+"file": "readme/want.md",
+"crate": "want",
+"version": "0.3.2",
+"path": "README.md",
+"sha256": "316ed49131b031a3b323a3d4eab8327e4207ff2728c661c3c72556b63457038b"
+},
+{
+"file": "readme/wasi.md",
+"crate": "wasi",
+"version": "0.14.7+wasi-0.2.4",
+"path": "README.md",
+"sha256": "7a2f20fc21d361d9380431499267f3c65581ddf64214d4333a6a0ad67fd7e52e"
+},
+{
+"file": "readme/wasip2.md",
+"crate": "wasip2",
+"version": "2.0.2+wasi-0.2.12",
+"path": "README.md",
+"sha256": "a1728680d45922d434e910078fccbea1ef436af46e1c85c67a1c65925aa08d9e"
+},
+{
+"file": "readme/wasm-bindgen-futures.md",
+"crate": "wasm-bindgen-futures",
+"version": "0.4.80",
+"path": "README.md",
+"sha256": "50f666d37ef7ac81f125c72e0687ce7e64aafbb00c85fb5576354886c4f61fdd"
+},
+{
+"file": "readme/wasm-bindgen-macro.md",
+"crate": "wasm-bindgen-macro",
+"version": "0.2.130",
+"path": "README.md",
+"sha256": "0ce0dd7dcff5e62f2d63db403b6421a2b5f632f5b2457e1f4e7996782b845c42"
+},
+{
+"file": "readme/wasm-bindgen.md",
+"crate": "wasm-bindgen",
+"version": "0.2.130",
+"path": "README.md",
+"sha256": "e88c60961da4fa313efa49752e4ffc659d2654c2e4be0dc1d4e9e8f0b961929a"
+},
+{
+"file": "readme/wasmparser.md",
+"crate": "wasmparser",
+"version": "0.264.0",
+"path": "README.md",
+"sha256": "aabf3b5930893b2a89d0114d8cd97e9b980f3c6f758b960484e06b69a504b823"
+},
+{
+"file": "readme/web-sys.md",
+"crate": "web-sys",
+"version": "0.3.107",
+"path": "README.md",
+"sha256": "c888e287963554399d5dfccda4198adf7d2066378bf3a66911f54bc143d22164"
+},
+{
+"file": "readme/web-time.md",
+"crate": "web-time",
+"version": "1.1.0",
+"path": "README.md",
+"sha256": "a097c46f254121cb860554e83ea6b5b5f110890260c56feb44b2c870e774715e"
+},
+{
+"file": "readme/webpki-roots.md",
+"crate": "webpki-roots",
+"version": "1.0.12",
+"path": "README.md",
+"sha256": "3f785bbd28b6628dadc4203a9368b729453aaa65df454e54a0c2f8a7a42395f5"
+},
+{
+"file": "readme/which.md",
+"crate": "which",
+"version": "8.0.7",
+"path": "README.md",
+"sha256": "b5bb9c9e9f5b7fcd563d1272121a77a036f749f3695cd209a51838add31980b0"
+},
+{
+"file": "readme/whoami.md",
+"crate": "whoami",
+"version": "2.1.3",
+"path": "README.md",
+"sha256": "d6e2c856d79310245758f0058e91c785007c2a82529543301181d10c9d37dba4"
+},
+{
+"file": "readme/winapi-util.md",
+"crate": "winapi-util",
+"version": "0.1.11",
+"path": "README.md",
+"sha256": "a7f54a0abf91365baa51097afe72f4ed0156ef2152cf22800c280af24357dd9a"
+},
+{
+"file": "readme/winapi.md",
+"crate": "winapi",
+"version": "0.3.9",
+"path": "README.md",
+"sha256": "00b1b016c128806ebf40e8648cbbf984baffc2eb90160fa47293fb4d4835c3f0"
+},
+{
+"file": "readme/windows-core.md",
+"crate": "windows-core",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "1e847834f1d3578607d58456230e845504e9ff5b6c5f93e9aefa8c2360f1407c"
+},
+{
+"file": "readme/windows-implement.md",
+"crate": "windows-implement",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "844d65362e0b17da57abce599a0c4c52af32acedead30851505fe1e0bf091a86"
+},
+{
+"file": "readme/windows-interface.md",
+"crate": "windows-interface",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "3c03e0b4ad1e65d1fe94805329f61334df9a1a12a7f16d1f87a7166e1bab075f"
+},
+{
+"file": "readme/windows-link.md",
+"crate": "windows-link",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "1fcc5ebf40a0a5834a4d11566c371a777d81be5af18922021f00badb5cff80f5"
+},
+{
+"file": "readme/windows-result.md",
+"crate": "windows-result",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "7c3f5568b5add6fca2890c64732bc236fb355cae144ecebabeda1c02c5a949c1"
+},
+{
+"file": "readme/windows-strings.md",
+"crate": "windows-strings",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "3dfebfe2bc5a2b233119d1ef05ad2cb82340f8dce81f2eb80c25c13f86e69614"
+},
+{
+"file": "readme/windows-sys.md",
+"crate": "windows-sys",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "d804835b796f42428edccd313b6838fdb778fb127d1ff1407f675efc0d21c58b"
+},
+{
+"file": "readme/windows-targets.md",
+"crate": "windows-targets",
+"version": "0.53.5",
+"path": "readme.md",
+"sha256": "c618b0a46b966e56a150dd2316cea0e1f84175e60639320bc5029f54cf09aed3"
+},
+{
+"file": "readme/windows.md",
+"crate": "windows",
+"version": "0.101.0",
+"path": "readme.md",
+"sha256": "1a664cb3fd93f1233b4ba911d6045990e2ea94b19815cb6ae347232a4f3772f0"
+},
+{
+"file": "readme/winnow.md",
+"crate": "winnow",
+"version": "1.0.5",
+"path": "README.md",
+"sha256": "589c0c83344fad178dafd45e05d87e463e12cbe5b3602352b8d524fb376dff6b"
+},
+{
+"file": "readme/wit-bindgen.md",
+"crate": "wit-bindgen",
+"version": "0.64.1",
+"path": "README.md",
+"sha256": "4473d64adb6b173923f3acfd525b81aab1912dc0bc625a3643c132d7a8be3079"
+},
+{
+"file": "readme/writeable.md",
+"crate": "writeable",
+"version": "0.6.4",
+"path": "README.md",
+"sha256": "e7e1bb1d88602f2f4f3bc7b74be4915a999854dcf9bbc970cc504049edf6b7c1"
+},
+{
+"file": "readme/wyz.md",
+"crate": "wyz",
+"version": "0.6.1",
+"path": "README.md",
+"sha256": "039eec1589cedbb51b688f433aca3b3a70319198441efdc6336ed2f884f8c436"
+},
+{
+"file": "readme/yansi.md",
+"crate": "yansi",
+"version": "1.0.1",
+"path": "README.md",
+"sha256": "9dc47127789cc349f5b13ae70b064449e4a17f4ee3020e6e11194f67692e9f2a"
+},
+{
+"file": "readme/yoke.md",
+"crate": "yoke",
+"version": "0.8.4",
+"path": "README.md",
+"sha256": "7caeea392483abdb034071f43cd056c7a69940b77a0e65ad7f37f4657107d4a3"
+},
+{
+"file": "readme/zerocopy.md",
+"crate": "zerocopy",
+"version": "0.8.66",
+"path": "README.md",
+"sha256": "de9d295f1a9baa9c505ca73761e3f53d55c059f77af5fb5a6d0c984579ac1845"
+},
+{
+"file": "readme/zeroize.md",
+"crate": "zeroize",
+"version": "1.9.2",
+"path": "README.md",
+"sha256": "75c9436d167f67f83c3f7474c2be23ba2c663740dc79f0d15563579c347285de"
+},
+{
+"file": "readme/zeroize_derive.md",
+"crate": "zeroize_derive",
+"version": "1.5.0",
+"path": "README.md",
+"sha256": "f46b892f4b8d072da7b20ad88f3412ec52b4f52a5d147911edd1dc2e51782410"
+},
+{
+"file": "readme/zerotrie.md",
+"crate": "zerotrie",
+"version": "0.2.5",
+"path": "README.md",
+"sha256": "7d96862b391d021808a07026745d5a95b647063341e22c859dce3c117dac369a"
+},
+{
+"file": "readme/zerovec.md",
+"crate": "zerovec",
+"version": "0.11.9",
+"path": "README.md",
+"sha256": "4407e22b9541a002713dfe110fe441051d08ccb1812f606e7bde668125d563c4"
+},
+{
+"file": "readme/zip.md",
+"crate": "zip",
+"version": "9.9.0",
+"path": "README.md",
+"sha256": "0975ee3fb5c1895917c3373ab1c7f52741f7c157b589aa0d664ed33d632915f4"
+},
+{
+"file": "readme/zlib-rs.md",
+"crate": "zlib-rs",
+"version": "0.6.10",
+"path": "README.md",
+"sha256": "8e906735af9e4778dad561aaa7f6627f24c9a8d7527eb2334c3e7cd64f196390"
+},
+{
+"file": "readme/zmij.md",
+"crate": "zmij",
+"version": "1.0.23",
+"path": "README.md",
+"sha256": "2ea276e5dbe105bd56dfdcf400746d07a70a20cf5f47e76d544054a78cd7e6a6"
+},
+{
+"file": "readme/zstd-sys.md",
+"crate": "zstd-sys",
+"version": "2.2.0+zstd.1.6.0",
+"path": "Readme.md",
+"sha256": "75b1e70f798a7cc0e865938d21071d73697cf4ec491bf2208792e9fc3f5e11c8"
+},
+{
+"file": "readme/zstd.md",
+"crate": "zstd",
+"version": "0.14.5",
+"path": "Readme.md",
+"sha256": "206aad92b9ec516862bc52d0b1a64668b770562f58089190306b205f3d95eb28"
+}
+]

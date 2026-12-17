@@ -1,0 +1,310 @@
+{
+ "kept": [
+  {
+   "source": "cmark-regression.txt",
+   "line": 6
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 17
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 38
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 62
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 71
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 79
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 91
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 99
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 114
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 131
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 147
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 156
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 170
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 187
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 205
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 213
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 220
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 227
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 235
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 243
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 271
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 287
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 297
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 306
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 313
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 323
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 338
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 352
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 381
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 5
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 17
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 27
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 51
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 60
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 68
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 77
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 85
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 92
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 100
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 108
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 122
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 130
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 139
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 153
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 161
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 171
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 181
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 195
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 213
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 222
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 233
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 243
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 250
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 432
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 460
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 476
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 489
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 497
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 551
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 576
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 597
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 609
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 621
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 630
+  }
+ ],
+ "dropped": [
+  {
+   "source": "cmark-regression.txt",
+   "line": 178,
+   "cmark": true,
+   "commonmark.js": false
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 363,
+   "cmark": true,
+   "commonmark.js": false
+  },
+  {
+   "source": "cmark-regression.txt",
+   "line": 370,
+   "cmark": true,
+   "commonmark.js": false
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 257,
+   "cmark": false,
+   "commonmark.js": true
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 379,
+   "cmark": false,
+   "commonmark.js": true
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 507,
+   "cmark": false,
+   "commonmark.js": true
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 523,
+   "cmark": false,
+   "commonmark.js": true
+  },
+  {
+   "source": "commonmarkjs-regression.txt",
+   "line": 568,
+   "cmark": false,
+   "commonmark.js": true
+  }
+ ]
+}
