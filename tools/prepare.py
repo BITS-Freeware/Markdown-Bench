@@ -45,7 +45,7 @@ HELDOUT = ("readme", "changelog")
 
 def examples(path):
     out, section = [], ""
-    lines = path.read_text(encoding="utf-8", newline="").split("\n")
+    lines = path.read_bytes().decode("utf-8").split("\n")
     i = 0
     while i < len(lines):
         line = lines[i]

@@ -150,6 +150,9 @@ docker build -t markdown-bench .
 docker run --rm -it -v "$PWD":/bench -w /bench markdown-bench
 ```
 
+The tools themselves need Python 3.11 or later, and continuous integration
+runs their tests on the hosted runner's Python as well as in the container.
+
 Then, inside the container or on a machine with the same tools:
 
 ```sh
