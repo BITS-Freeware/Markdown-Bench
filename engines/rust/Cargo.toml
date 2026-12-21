@@ -11,10 +11,13 @@ zmark-core = { path = "../zmark-src/current/crates/zmark-core" }
 zmark-ext = { path = "../zmark-src/current/crates/zmark-ext" }
 
 [features]
-default = ["session"]
+default = ["session", "to-html"]
 # zmark_core::Session, which older zMark commits do not have. The second
 # checkout is built without it, so it may be any commit.
 session = []
+# zmark_core::to_html, which zMark commits before 704e28c do not have.
+# engines/setup.sh turns it on for the second checkout when it has it.
+to-html = []
 
 [profile.release]
 lto = "fat"

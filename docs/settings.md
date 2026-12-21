@@ -15,7 +15,7 @@ If a setting here is not how your engine should be run, please open an issue
 
 - Language: Rust
 - Harness: `engines/rust/src/main.rs`
-- CommonMark: Options::new(), try_parse_with + basic_html::render_with
+- CommonMark: Options::new(), zmark_core::to_html (the one call its documentation gives for HTML alone)
 - GFM: + every extension of zmark_ext::by_name("gfm"). No switch for URL schemes: javascript:, vbscript:, file:, and non-image data: links are always emptied
 
 ## pulldown-cmark
@@ -181,7 +181,7 @@ If a setting here is not how your engine should be run, please open an issue
 
 - Language: Rust (a variant of `zmark`)
 - Harness: `engines/rust/src/main.rs`
-- CommonMark: as zmark, built from a second checkout (see the README, Measuring a Change)
+- CommonMark: as zmark, built from a second checkout (see the README, Measuring a Change); a checkout from before zmark_core::to_html uses try_parse_with + basic_html::render_with
 - GFM: same
 
 ## zmark-wasm

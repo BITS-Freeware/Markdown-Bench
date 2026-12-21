@@ -99,11 +99,12 @@ ENGINES = {
 # and every URL scheme pass through wherever the engine has a switch for it,
 # because the spec's examples assume that. Nothing else is turned on.
 SETTINGS = {
-    "zmark": ("Options::new(), try_parse_with + basic_html::render_with",
+    "zmark": ("Options::new(), zmark_core::to_html (the one call its documentation gives for HTML alone)",
               "+ every extension of zmark_ext::by_name(\"gfm\"). No switch for URL schemes: "
               "javascript:, vbscript:, file:, and non-image data: links are always emptied"),
     "zmark-session": ("as zmark, through one reused zmark_core::Session; the result is copied out", "same"),
-    "zmark-baseline": ("as zmark, built from a second checkout (see the README, Measuring a Change)", "same"),
+    "zmark-baseline": ("as zmark, built from a second checkout (see the README, Measuring a Change); a checkout "
+                       "from before zmark_core::to_html uses try_parse_with + basic_html::render_with", "same"),
     "zmark-wasm": ("renderHtmlWith(text, new Options()) in Node", "+ enableBuiltin('gfm')"),
     "zmark-wasm-html": ("as zmark-wasm, the HTML-only module", "same"),
     "zmark-wasm-baseline": ("as zmark-wasm, the module in the second checkout", "same"),

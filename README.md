@@ -198,7 +198,10 @@ python3 tools/export.py --compare zmark-baseline zmark
 
 The second checkout is measured as the entries `zmark-baseline` and
 `zmark-wasm-baseline`, which never vote in the consensus. Results measured
-this way describe a working tree and are not the published results.
+this way describe a working tree and are not the published results. The
+`zmark` entry calls `zmark_core::to_html`; a second checkout from before
+zMark had that call is rendered with `try_parse_with` and `render_with`
+instead, as the entry did then, and `engines/setup.sh` says which.
 
 ## Publishing Results
 

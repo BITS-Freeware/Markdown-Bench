@@ -8,8 +8,10 @@ import doctest
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
+import tomllib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -260,6 +262,32 @@ class Environment(unittest.TestCase):
     def test_every_pinned_tool_has_a_probe(self):
         pinned = json.loads((ROOT / "toolchain.json").read_text())["tools"]
         self.assertEqual(set(pinned), set(check_env.PROBES))
+
+
+class RustBuilds(unittest.TestCase):
+    """The three Rust builds share one harness, engines/rust/src/main.rs."""
+
+    def features(self, build):
+        return tomllib.loads((ROOT / "engines" / build / "Cargo.toml").read_text())["features"]
+
+    def test_the_builds_of_the_pinned_commit_turn_on_the_same_features(self):
+        rust, simd, baseline = (self.features(b) for b in ("rust", "rust-simd", "rust-baseline"))
+        self.assertEqual(set(rust), set(simd))
+        self.assertEqual(set(rust), set(baseline))
+        self.assertEqual(rust["default"], simd["default"])
+        # engines/setup.sh chooses for the second checkout, by what it has.
+        self.assertEqual(baseline["default"], [])
+
+    def test_the_second_checkout_calls_to_html_only_when_it_has_it(self):
+        setup = (ROOT / "engines" / "setup.sh").read_text()
+        pattern = re.search(r"grep -Eq '([^']+)' zmark-src/baseline/crates/zmark-core/src/lib\.rs", setup)
+        self.assertIsNotNone(pattern)
+        has = re.compile(pattern.group(1))
+        # zmark-core's lib.rs since 704e28c, and before it.
+        self.assertTrue(has.search("pub use session::{Session, to_html};"))
+        self.assertFalse(has.search("pub use session::Session;"))
+        self.assertFalse(has.search("pub use parser::{Document, parse_document};"))
+        self.assertFalse(has.search("/// Like Session::to_html, in one call."))
 
 
 if __name__ == "__main__":
