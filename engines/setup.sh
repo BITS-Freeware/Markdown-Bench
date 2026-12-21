@@ -12,9 +12,9 @@
 # an exact version in this script, or in requirements.txt, pom.xml, and
 # mdbench.csproj; the C engines and pandoc by tools/sources.json.
 #
-# zMark has no 1.0 release yet, so it is pinned to a commit of its public
-# repository instead, fetched here. Its wasm modules are the ones checked in
-# at that commit (crates/zmark-wasm/pkg).
+# zMark has no 1.0 release yet, so it is pinned to a commit on the main
+# branch of its public repository instead, fetched here. Its wasm modules
+# are the ones checked in at that commit (crates/zmark-wasm/pkg).
 #
 # To measure a change to zMark instead (see the README, Measuring a Change):
 #   ZMARK_SRC       a zMark checkout to measure in place of the pinned commit
@@ -24,7 +24,7 @@ cd "$(dirname "$0")"
 HERE=$(pwd)
 DL=${DL:-$HERE/../dl}
 ZMARK_REPO=${ZMARK_REPO:-https://github.com/BITS-Freeware/zMark}
-ZMARK_REV=e699bc2c223ec6929374bf0697acb888519bdcfd
+ZMARK_REV=46a90626d6507985f64aa31e289662abf98dc3e3
 
 step() { echo "=== $*"; }
 
