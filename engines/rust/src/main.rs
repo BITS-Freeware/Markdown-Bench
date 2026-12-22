@@ -24,10 +24,17 @@ fn engine(name: &str, gfm: bool) -> Render {
                     options.extension(ext);
                 }
             }
-            Box::new(move |text| {
+            // zmark_core::to_html is zMark's documented call for one document
+            // to HTML. A second checkout from before it is built without the
+            // `to-html` feature and renders with the two calls it replaced.
+            #[cfg(feature = "to-html")]
+            let render: Render = Box::new(move |text| zmark_core::to_html(text, &options).unwrap());
+            #[cfg(not(feature = "to-html"))]
+            let render: Render = Box::new(move |text| {
                 let doc = zmark_core::parser::try_parse_with(text, &options).unwrap();
                 zmark_core::basic_html::render_with(&doc, &options)
-            })
+            });
+            render
         }
         #[cfg(feature = "session")]
         "zmark-session" => {

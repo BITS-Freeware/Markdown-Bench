@@ -50,8 +50,15 @@ step "Rust: zmark, pulldown-cmark, comrak, markdown-rs (release, fat LTO, one co
 step "Rust: pulldown-cmark with its simd feature"
 (cd rust-simd && cargo build --release --locked)
 if [ -e zmark-src/baseline ]; then
-  step "Rust: zmark from the second checkout"
-  (cd rust-baseline && cargo build --release --locked)
+  # The zmark entry calls zmark_core::to_html. A second checkout from before
+  # that call renders with parse and render instead, as the entry did then.
+  if grep -Eq '^pub use .*\bto_html\b' zmark-src/baseline/crates/zmark-core/src/lib.rs; then
+    step "Rust: zmark from the second checkout, through zmark_core::to_html"
+    (cd rust-baseline && cargo build --release --locked --features to-html)
+  else
+    step "Rust: zmark from the second checkout, which has no zmark_core::to_html: parse and render"
+    (cd rust-baseline && cargo build --release --locked)
+  fi
 fi
 
 step "C: cmark, cmark-gfm, md4c (-O3 -flto)"

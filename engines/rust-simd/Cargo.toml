@@ -13,8 +13,9 @@ zmark-core = { path = "../zmark-src/current/crates/zmark-core" }
 zmark-ext = { path = "../zmark-src/current/crates/zmark-ext" }
 
 [features]
-default = ["session"]
+default = ["session", "to-html"]
 session = []
+to-html = []
 
 [profile.release]
 lto = "fat"
