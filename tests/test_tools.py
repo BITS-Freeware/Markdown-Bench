@@ -23,6 +23,7 @@ import export  # noqa: E402
 import normalize  # noqa: E402
 import prepare  # noqa: E402
 import report  # noqa: E402
+import short  # noqa: E402
 
 FAKE = [sys.executable, "-I", str(ROOT / "tests" / "fake_engine.py")]
 
@@ -127,6 +128,101 @@ class Inputs(unittest.TestCase):
             self.assertGreater(len(large), len(small), name)
 
 
+class ShortDocuments(unittest.TestCase):
+    """The rule that chooses the short documents (tools/short.py)."""
+
+    def test_pieces_are_ranked_by_the_examples_that_hold_them(self):
+        examples = ["*a* *a* *a*\n", "**a**\n", "**a** b\n"]
+        # Two examples hold "**" and "a" three; "*" occurs most and is in one.
+        self.assertEqual(short.pieces(examples, 4), ["a", "**", " ", "*"])
+        self.assertEqual(short.pieces(examples, 2), ["a", "**"])
+
+    def test_one_word_and_one_number_at_most(self):
+        self.assertEqual(short.pieces(["foo 1\n", "foo bar 22\n", "bar 1\n"], 9), [" ", "foo", "1"])
+
+    def test_runs_of_one_kind_are_one_piece(self):
+        self.assertEqual(short.pieces(["](/a_b  c\t\t\n\n1.\n"], 9), ["](/", "a", "_", "  ", "\t\t", "\n\n", "1", "."])
+
+    def test_the_final_line_ending_of_an_example_is_not_a_piece(self):
+        self.assertEqual(short.pieces(["a\n", "a\n"], 9), ["a"])
+
+    def test_documents_are_every_sequence_once_with_a_final_line_ending(self):
+        self.assertEqual(short.documents(["a", "*"], ((2, 2),)), ["a\n", "*\n", "aa\n", "a*\n", "*a\n", "**\n"])
+        # "a" and "a\n" are the same document once each ends in a line ending.
+        self.assertEqual(short.documents(["a", "\n"], ((2, 1),)), ["a\n", "\n"])
+        # The third piece takes part in the short sequences only.
+        found = short.documents(["a", "b", "c"], ((3, 1), (2, 2)))
+        self.assertIn("c\n", found)
+        self.assertIn("ab\n", found)
+        self.assertNotIn("ac\n", found)
+
+    def test_a_section_with_one_example_has_no_alphabet(self):
+        examples = [{"markdown": "a\n", "s": "One"}, {"markdown": "b\n", "s": "Two"}, {"markdown": "b *\n", "s": "Two"}]
+        self.assertEqual(short.alphabets(examples, lambda e: [e["s"]]),
+                         [{"name": "Two", "examples": 2, "pieces": ["b", " ", "*"]}])
+
+    def test_a_document_of_two_alphabets_is_rendered_once_and_counted_in_both(self):
+        sets = [{"pieces": ["a", "b"]}, {"pieces": ["b", "c"]}]
+        texts = short.number(sets)
+        self.assertEqual(len(texts), len(set(texts)))
+        b = texts.index("b\n")
+        self.assertTrue(all(b in s["documents"] for s in sets))
+
+    def test_the_shape_stays_in_its_limit_for_the_specifications_sections(self):
+        # 26 sections of CommonMark, had they nothing in common.
+        self.assertLess(26 * (sum(7 ** n for n in range(1, 5)) + 5 ** 5), 2 * short.LIMIT)
+
+
+class StandingAlone(unittest.TestCase):
+    """Who stands alone on a short document (analyze.judge)."""
+
+    FAMILY = {"a": "a", "a-fork": "a", "b": "b", "c": "c", "d": "d", "other": "other"}
+    VOTERS = ["a", "a-fork", "b", "c", "d"]
+
+    def judge(self, **outputs):
+        outputs = {"a": "x", "a-fork": "x", "b": "x", "c": "x", "d": "x", "other": "x",
+                   **{k.replace("_", "-"): v for k, v in outputs.items()}}
+        kind, verdicts = analyze.judge(outputs, self.VOTERS, self.FAMILY)
+        return kind, sorted(e for e, alone in verdicts.items() if alone), sorted(verdicts)
+
+    def test_all_agree(self):
+        self.assertEqual(self.judge(), ("agreed", [], sorted(self.FAMILY)))
+
+    def test_one_voter_departs(self):
+        # Only the engine that departs can be judged: for every other one, the
+        # rest do not agree. An engine without a vote is not judged either.
+        self.assertEqual(self.judge(b="y"), ("apart", ["b"], ["b"]))
+
+    def test_relatives_with_one_fault_do_not_hide_it_for_each_other(self):
+        self.assertEqual(self.judge(a="y", a_fork="y"), ("apart", ["a", "a-fork"], ["a", "a-fork"]))
+        self.assertEqual(self.judge(a="y", a_fork="z"), ("apart", ["a", "a-fork"], ["a", "a-fork"]))
+        self.assertEqual(self.judge(a_fork="y"), ("apart", ["a-fork"], ["a", "a-fork"]))
+
+    def test_any_other_division_is_a_split_and_says_nothing(self):
+        self.assertEqual(self.judge(b="y", c="y"), ("split", [], []))
+        self.assertEqual(self.judge(b="y", c="z"), ("split", [], []))
+        self.assertEqual(self.judge(a="y", b="y"), ("split", [], []))
+
+    def test_an_engine_without_a_vote_never_changes_the_verdict_on_others(self):
+        self.assertEqual(self.judge(other="y"), ("agreed", ["other"], sorted(self.FAMILY)))
+
+    def test_a_voter_that_fails_agrees_with_no_one(self):
+        self.assertEqual(self.judge(b="error"), ("apart", ["b"], ["b"]))
+        self.assertEqual(self.judge(b="error", c="error"), ("split", [], []))
+        self.assertIsNone(analyze.unanimous(["error", "error"]))
+        self.assertIsNone(analyze.unanimous([]))
+
+    def test_families_follow_the_links_and_the_other_builds(self):
+        engines = {"a": {"of": None}, "b": {"of": None}, "c": {"of": None}, "c-simd": {"of": "c"}, "d": {"of": None}}
+        self.assertEqual(battery.families(engines, [("c", "b", "a fork"), ("b", "a", "a port")]),
+                         {"a": "a", "b": "a", "c": "a", "c-simd": "a", "d": "d"})
+
+    def test_every_relative_is_an_engine_and_comes_from_one_other(self):
+        children = [child for child, _, _ in battery.RELATIVES]
+        self.assertEqual(len(children), len(set(children)))
+        self.assertLessEqual({e for child, parent, _ in battery.RELATIVES for e in (child, parent)}, set(battery.ENGINES))
+
+
 class Harness(unittest.TestCase):
     """The driver against the stand-in engine, in a scratch directory."""
 
@@ -168,6 +264,48 @@ class Harness(unittest.TestCase):
         self.assertIn("nesting limit", outs[1]["error"])
         self.assertEqual(outs[2], "<h1>Two</h1>\n")
         self.assertEqual(battery.digest(outs[1]), "error")
+
+    def test_the_short_phase_from_the_documents_to_the_counts(self):
+        """Three engines that agree and one, "fake-upper", that writes
+        headings in capitals: it stands alone on headings and nothing else."""
+        for name in ("fake-b", "fake-c"):
+            battery.ENGINES[name] = battery.E(FAKE, "Python")
+        examples = [{"markdown": "# a\n", "section": "Headings"}, {"markdown": "# a b\n", "section": "Headings"}]
+        saved = short.SHAPE, short.CHUNK
+        short.SHAPE, short.CHUNK = ((3, 3),), 7  # several lists
+        try:
+            counts = short.build(battery.IN / "short", examples, [])
+        finally:
+            short.SHAPE, short.CHUNK = saved
+        sets = battery.short_sets()["commonmark"]
+        self.assertEqual(sets["alphabets"][0]["pieces"], [" ", "#", "a"])
+        self.assertEqual(counts["commonmark"], 3 + 9 + 27)
+        self.assertEqual(len(sets["lists"]), 6)
+        with contextlib.redirect_stdout(io.StringIO()):
+            battery.short(["--jobs", "2"])
+            battery.short(["--resume"])
+        result = json.loads((battery.RES / "short" / "fake.commonmark.json").read_text())
+        self.assertEqual((len(result["canonical"]), result["failed"]), (39, 0))
+
+        summary = {"_meta": {"voters": {"commonmark": list(battery.ENGINES), "gfm": []}},
+                   **{e: {"commonmark": {}, "gfm": {}} for e in battery.ENGINES}}
+        saved = analyze.RES, analyze.ENGINES
+        analyze.RES, analyze.ENGINES = battery.RES, battery.ENGINES
+        try:
+            analyze.short(summary)
+            lines = "\n".join(analyze.short_differences("fake-upper", "commonmark", list(battery.ENGINES)))
+            (battery.RES / "short" / "_sets.json").write_text(json.dumps({"commonmark": {**sets, "sha256": "0"}}))
+            with self.assertRaises(SystemExit):
+                analyze.load_short("commonmark")
+        finally:
+            analyze.RES, analyze.ENGINES = saved
+        row = summary["_meta"]["short"]["commonmark"]["alphabets"][0]
+        # A heading is "#", " ", and "a": the only sequence of three with a letter.
+        self.assertEqual(row["canonical"], {"agreed": 38, "apart": 1, "split": 0})
+        alone = {e: summary[e]["commonmark"]["short"]["alphabets"]["Headings"]["canonical"]["alone"] for e in battery.ENGINES}
+        self.assertEqual(alone, {"fake": 0, "fake-upper": 1, "fake-b": 0, "fake-c": 0})
+        self.assertIn("'# a\\n'", lines)
+        self.assertNotIn("gfm", summary["_meta"]["short"])
 
     def test_an_engine_without_a_flavor_is_unsupported(self):
         status, _ = battery.convert("fake-upper", "gfm", "tiny")
@@ -214,10 +352,10 @@ class Reports(unittest.TestCase):
         return {"_meta": {"voters": {"commonmark": ["cmark"], "gfm": []}},
                 "cmark": engine(652, 100.0), "other": engine(600, 250.0), "other-old": engine(590, 200.0, of="other")}
 
-    def run_export(self, argv):
+    def run_export(self, argv, summary=None):
         with tempfile.TemporaryDirectory() as d:
             res = pathlib.Path(d)
-            (res / "summary.json").write_text(json.dumps(self.summary()))
+            (res / "summary.json").write_text(json.dumps(summary or self.summary()))
             saved = export.RES, export.OUT, report.EXPORT, report.ROOT
             export.RES, export.OUT, report.EXPORT, report.ROOT = res, res / "export", res / "export", res.parent
             try:
@@ -238,6 +376,24 @@ class Reports(unittest.TestCase):
         data, _ = self.run_export(["--compare", "other-old", "other"])
         fields = {key for rows in data.values() for row in rows for key in row} | set(data)
         self.assertFalse([f for f in fields if "zmark" in f.lower()])
+
+    def test_short_documents_are_listed_without_a_total_or_a_ranking(self):
+        summary = self.summary()
+        counts = {"agreed": 7, "apart": 2, "split": 1}
+        summary["_meta"]["short"] = {"commonmark": {"documents": 10, "voters": ["other"], "alphabets": [
+            {"name": "Tabs", "examples": 3, "pieces": ["\t", "|", "`", "\n\n"], "documents": 10, "canonical": counts, "strict": counts}]}}
+        for engine, alone in (("cmark", 1), ("other", 2)):
+            summary[engine]["commonmark"]["short"] = {"alphabets": {"Tabs": {
+                form: {"judged": 9, "alone": alone} for form in ("canonical", "strict")}}}
+        data, text = self.run_export([], summary)
+        self.assertEqual([r["canonical_alone"] for r in data["short_engines"]], [1, 2])
+        self.assertIn("| Tabs | tab, `\\|`, `` ` ``, 2 line endings | 10 | 7 | 2 | 1 | 7 | 2 | 1 |", text)
+        section = text.split("## Every Short Document")[1].split("\n## ")[0]
+        self.assertIn("| Alphabet | cmark | other \\* |", section)
+        self.assertIn("| Tabs | 1 | 2 |", section)
+        self.assertIn("not the same as being wrong", section)
+        self.assertNotIn("total |", section.lower())
+        self.assertNotIn("## Every Short Document", self.run_export([])[1])
 
     def test_comparison_gives_before_and_after(self):
         data, _ = self.run_export(["--compare", "other-old", "other"])

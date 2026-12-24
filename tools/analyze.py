@@ -4,7 +4,8 @@ report shows.
   python3 tools/analyze.py [--focus ENGINE]
 
 --focus also writes results/disagreements.md: every document where that
-engine departs from the consensus, with the first difference. It quotes
+engine departs from the consensus, with the first difference, and the
+shortest of the short documents on which it stands alone. It quotes
 rendered documents, so it is a working file and not for publication.
 """
 import json
@@ -32,6 +33,9 @@ REFERENCE = {"commonmark": "cmark", "gfm": "cmark-gfm"}
 # sizes that took at least this long; a slope above SUPERLINEAR is reported.
 FIT_MIN_NS = 0.5e6
 SUPERLINEAR = 1.5
+# Short documents: with fewer independent families of voters than this, one
+# standing alone cannot be told from an even split.
+LEAST_FAMILIES = 3
 
 
 def load(phase, engine, flavor):
@@ -118,6 +122,104 @@ def conformance(summary):
         summary.setdefault(e, {}).setdefault(f, {})["conformance"] = c
 
 
+def unanimous(digests):
+    """The rendering every voter gives, or None. A voter that failed to
+    render the document (None or "error") agrees with no one."""
+    first = digests[0] if digests else None
+    return first if first and first != "error" and all(d == first for d in digests) else None
+
+
+def judge(outputs, voters, family):
+    """Who stands alone on one document. outputs: {engine: digest}; family:
+    {engine: family}. An engine is judged by the voters outside its family,
+    so that two relatives with one fault cannot hide it for each other. It
+    stands alone when all of those agree with each other and not with it.
+
+    Returns (kind, {engine: stands alone?}). kind says how the voters
+    divide: "agreed", "apart" (only members of one family depart, and all
+    others agree), or "split". An engine whose judges do not agree is not in
+    the second value: nothing is said about it."""
+    verdicts = {}
+    juries = {}
+    for engine, digest in outputs.items():
+        name = family[engine]
+        if name not in juries:
+            juries[name] = unanimous([outputs[v] for v in voters if family[v] != name])
+        if juries[name]:
+            verdicts[engine] = digest != juries[name]
+    if unanimous([outputs[v] for v in voters]):
+        return "agreed", verdicts
+    return ("apart" if any(verdicts.get(v) for v in voters) else "split"), verdicts
+
+
+def load_short(flavor):
+    """The digests of every engine that ran the short documents, all from
+    the same set of documents."""
+    path = RES / "short" / "_sets.json"
+    if not path.exists():
+        return None, {}
+    chosen = json.loads(path.read_text())[flavor]
+    ran = {e: load("short", e, flavor) for e in ENGINES}
+    ran = {e: d for e, d in ran.items() if d}
+    stale = [e for e, d in ran.items() if d["set"] != chosen["sha256"]]
+    if stale:
+        raise SystemExit(f"short documents: {', '.join(stale)} ran an older set for {flavor}; run the phase again")
+    return chosen, ran
+
+
+def short(summary):
+    """Short documents, counted for each alphabet and each engine. There is
+    no total on purpose: the alphabets overlap, and their sizes say how long
+    a specification section's list of pieces is, not how much it matters."""
+    family = B.families()
+    for flavor in FLAVORS:
+        chosen, ran = load_short(flavor)
+        voters = [v for v in summary["_meta"]["voters"][flavor] if v in ran]
+        if not chosen or len({family[v] for v in voters}) < LEAST_FAMILIES:
+            continue
+        sets = [{"name": a["name"], "examples": a["examples"], "pieces": a["pieces"], "documents": len(a["documents"])}
+                for a in chosen["alphabets"]]
+        for engine in ran:
+            summary[engine][flavor]["short"] = {"failed": ran[engine]["failed"], "seconds": ran[engine]["seconds"],
+                                                "alphabets": {a["name"]: {} for a in sets}}
+        for form in ("canonical", "strict"):
+            judged = [judge({e: d[form][i] for e, d in ran.items()}, voters, family) for i in range(chosen["count"])]
+            for row, alphabet in zip(sets, chosen["alphabets"], strict=True):
+                mine = [judged[i] for i in alphabet["documents"]]
+                row[form] = {kind: sum(k == kind for k, _ in mine) for kind in ("agreed", "apart", "split")}
+                for engine in ran:
+                    said = [v[engine] for _, v in mine if engine in v]
+                    summary[engine][flavor]["short"]["alphabets"][row["name"]][form] = {"judged": len(said), "alone": sum(said)}
+        summary["_meta"].setdefault("short", {})[flavor] = {"documents": chosen["count"], "voters": voters, "alphabets": sets}
+
+
+def short_differences(focus, flavor, voters, most=15):
+    """Lines for disagreements.md: the shortest documents of each alphabet on
+    which the focus engine stands alone."""
+    chosen, ran = load_short(flavor)
+    voters = [v for v in voters if v in ran]
+    if focus not in ran:
+        return []
+    family = B.families()
+    jury = [v for v in voters if family[v] != family[focus]]
+    texts = {i: path for i, path in enumerate(p for name in chosen["lists"] for p in B.lines(name))}
+    mine, theirs = B.load_raw(focus, flavor, "short")["outputs"], B.load_raw(jury[0], flavor, "short")["outputs"]
+    out, shown = [], set()
+    for alphabet in chosen["alphabets"]:
+        alone = [i for i in alphabet["documents"]
+                 if judge({e: d["canonical"][i] for e, d in ran.items()}, voters, family)[1].get(focus)]
+        out += [f"### Short documents, {alphabet['name']}: stands alone on {len(alone)}", ""]
+        for i in [i for i in alone if i not in shown][:most]:
+            shown.add(i)
+            like = [e for e in ran if e != focus and ran[e]["canonical"][i] == ran[focus]["canonical"][i] != "error"]
+            text = pathlib.Path(texts[i]).read_bytes().decode("utf-8")
+            a = "error" if isinstance(mine[i], dict) else B.norm(mine[i])
+            out += [f"- `{text!r}`" + (f" (with {focus}: {', '.join(like)})" if like else ""),
+                    "  ```", f"  {focus}: {a!r}", f"  voters: {B.norm(theirs[i])!r}", "  ```"]
+        out.append("")
+    return out
+
+
 def disagreements(summary, focus):
     """For the focus engine: each document where it differs from the
     consensus, with the first difference and who else differs."""
@@ -149,6 +251,8 @@ def disagreements(summary, focus):
                         + (f"; with {focus}: {', '.join(v for v in with_me if v != focus)}" if len(with_me) > 1 else "") + ")",
                         "  ```", f"  {focus}: …{a[max(0, k - 30):k + 90]!r}", f"  consensus: …{b[max(0, k - 30):k + 90]!r}", "  ```"]
             out.append("")
+        if f in summary["_meta"].get("short", {}):
+            out += short_differences(focus, f, voters)
     (RES / "disagreements.md").write_text("\n".join(out))
 
 
@@ -283,6 +387,7 @@ def main():
     focus = sys.argv[sys.argv.index("--focus") + 1] if "--focus" in sys.argv else None
     summary = {"_meta": {}}
     conformance(summary)
+    short(summary)
     throughput(summary)
     patho(summary)
     for phase in ("memory", "startup", "instructions"):

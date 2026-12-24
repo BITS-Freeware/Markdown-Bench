@@ -32,6 +32,13 @@ results with that in mind. What we did about it:
   `REVIEW.md` lists which harnesses their own maintainers have reviewed, and
   `CONTRIBUTING.md` says how to correct one. A harness no maintainer has
   reviewed is our best reading and nothing more.
+- The "every short document" phase came from zMark, which used a larger form
+  of it on itself, and was fixed with it, before anyone else had seen it.
+  zMark has a head start there that no other engine had. The phase does not
+  use the sets of pieces zMark was run on: its own come from the
+  specification's examples by a fixed rule (see Every Short Document). They
+  overlap all the same, because Markdown has only so many marks. zMark also
+  counts as a relative of cmark there, whose output it was written to match.
 - zMark has no 1.0 release yet, so it is measured at a pinned commit of its
   public repository, where every other engine is measured at a release. A
   commit can be newer than a release, which favors zMark; the engine table
@@ -89,6 +96,7 @@ results with that in mind. What we did about it:
 | Phase | What it answers | Inputs |
 | --- | --- | --- |
 | `conformance` | Spec examples passed (strict and canonical); GFM examples for each extension; examples from the reference implementations' regression files; whether CRLF, CR, and a missing final newline change the output; agreement with the reference and with the consensus on whole documents | CommonMark 0.31.2 (652), GFM extensions (49), 800 READMEs, 383 book chapters in four languages, 600 held-out documents |
+| `short` | On which short documents does an engine stand alone against the conforming engines? | Every document of a few pieces: 78,858 for CommonMark and 29,338 for GFM |
 | `patho` | Does time or output blow up on hostile input? | 79 patterns at 4 sizes |
 | `timing` | Throughput and latency for each document | 4 small documents, 120 READMEs, 48 English and 48 Chinese chapters, a size ladder |
 | `memory` | Peak memory for a 1 MiB and a 4 MiB document | The size ladder |
@@ -110,6 +118,43 @@ output that more than half of the spec-conforming engines produce for that
 document, with the engine being judged left out. The second does not treat
 one engine's quirks as the truth. Other builds of one engine never vote.
 
+### Every Short Document
+
+The other conformance inputs are ones somebody wrote. This phase writes
+every document of a few pieces instead, so it reaches combinations nobody
+thought of, and it needs no expected output.
+
+- **The pieces come from a rule** (`tools/short.py`), so that nobody chooses
+  what an engine is tested on. Each section of the CommonMark specification
+  with at least two examples gives one alphabet, and so does each extension
+  in the GFM examples. The examples' Markdown is cut into runs of one kind
+  of character (letters, digits, spaces, tabs, line endings, or anything
+  else), and the alphabet is the runs that the most examples contain, with
+  one word and one number at most.
+- **The documents** are every sequence of up to 4 of an alphabet's 7
+  commonest pieces, and every sequence of 5 of its 5 commonest. That shape
+  keeps each flavor under 100,000 documents. Every engine renders the same
+  ones; the slowest (pandoc, one process for each document) needs about 15
+  minutes for both flavors on a 4-CPU cloud machine.
+- **The voters judge.** They are the voters of the whole-document consensus.
+  An engine stands alone on a document when all the voters it is judged by
+  agree with each other and not with it. A document on which the voters
+  divide in any other way is left out, and the report counts those. No
+  engine's output is the truth.
+- **Relatives do not judge each other.** Two forks of one engine can share a
+  fault, and each would keep the other from ever standing alone. So an
+  engine is judged only by the voters outside its family: the engines its
+  own project, or theirs, says it was forked from, ported from, based on, or
+  written to match (`RELATIVES` in `tools/battery.py`), and every engine
+  linked to those. When two relatives depart from the rest together, both
+  are counted.
+- **Standing alone is not the same as being wrong.** The others can share a
+  mistake, and the specification leaves some inputs open. The counts are
+  given for each alphabet, with no total, because the alphabets overlap and
+  their sizes are not weights.
+
+### Worst Cases
+
 Worst cases are judged on growth, not speed: each pattern runs at four
 sizes, the fastest of three renders counts, and the slope of time against
 size on a log-log scale says whether the engine is linear. Output size and
@@ -126,7 +171,8 @@ Markdown into a large amount of HTML shows up even when it is fast.
 - `tools/fetch_real.py` and `tools/fetch_heldout.py`: fetch the READMEs and
   the held-out documents at the versions pinned in
   `tools/real-manifest.json` and `tools/heldout-manifest.json`.
-- `tools/prepare.py`: builds `inputs/` from those.
+- `tools/prepare.py`: builds `inputs/` from those, with `tools/short.py`,
+  which chooses the short documents.
 - `tools/battery.py PHASE [ENGINE...]`: runs a phase; `run_all.sh` runs
   them all.
 - `tools/normalize.py`: the HTML normalizer.
@@ -162,7 +208,7 @@ python3 tools/fetch_real.py inputs/real
 python3 tools/fetch_heldout.py inputs/heldout
 sh engines/setup.sh
 python3 tools/prepare.py
-./run_all.sh                            # every engine, about six hours
+./run_all.sh                            # every engine, about six and a half hours
 ./run_all.sh cmark comrak               # or only some
 ```
 
@@ -181,8 +227,11 @@ Other commands:
   The new figures are comparable with the others only if the machine is in
   the state it was in during the full run; compare the sentinel readings in
   `results/timing/_sentinel-redo.json` and `_sentinel.json` first.
+- `python3 tools/battery.py short --resume` goes on with a stopped `short`
+  phase, skipping the engines that have results.
 - `python3 tools/analyze.py --focus ENGINE` also lists every document on
-  which that engine departs from the consensus, with the first difference.
+  which that engine departs from the consensus, with the first difference,
+  and the first short documents of each alphabet on which it stands alone.
 
 ## Measuring a Change
 
@@ -207,7 +256,7 @@ instead, as the entry did then, and `engines/setup.sh` says which.
 
 The documents the battery reads belong to their projects, and the battery's
 license does not cover them. Publish scores, timings, and the digests in
-`results/conformance/`, which is what `results/export/` and
+`results/conformance/` and `results/short/`, which is what `results/export/` and
 `results/REPORT.md` contain. Do not publish `inputs/`, `results/raw/` (the
 rendered HTML), or `results/disagreements.md` (which quotes it). The
 `.gitignore` keeps all of these out of the repository.
@@ -242,6 +291,15 @@ rendered HTML), or `results/disagreements.md` (which quotes it). The
   commonmark.js agree on it at their current commits, which are later than
   their last releases, so a released engine, cmark included, can fail one
   for a reason the spec text does not yet state.
+- **Short documents are short.** Five pieces cannot hold a link with a
+  title, or a table with a body. A rule that counts pieces also leaves out
+  what the examples use seldom: tag names such as `div` lose to `foo`, so
+  hardly any HTML block of the kinds that depend on the name is reached.
+  About two thirds of the documents are one plain paragraph.
+- **Standing alone needs the others to agree.** A fault that two unrelated
+  engines share is a split, and is left out. A family is what the projects
+  say of themselves; engines can share code or ideas without saying so, and
+  the smaller a family's side of the vote, the easier it is to stand alone.
 - **Output only.** Only HTML rendering is compared. Source positions,
   syntax trees, streaming, and extension APIs are out of scope.
 - **The toolchain is not fully fixed.** Rust, Go, Node, Python, Ruby, Maven,

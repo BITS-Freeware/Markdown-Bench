@@ -6,6 +6,7 @@ sorted by its first measure.
 """
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "results" / "export"
@@ -49,6 +50,51 @@ def of(passed, total):
     return lambda r: None if r.get(passed) is None else f"{r[passed]} of {r[total]}"
 
 
+def spell(piece):
+    """A piece in a table cell: spaces, tabs, and line endings by name."""
+    names = {" ": "space", "\t": "tab", "\n": "line ending"}
+    if piece and set(piece) <= set(names) and len(set(piece)) == 1:
+        return names[piece[0]] if len(piece) == 1 else f"{len(piece)} {names[piece[0]]}s"
+    fence = "`" * (1 + max((len(run) for run in re.findall("`+", piece)), default=0))
+    pad = " " if "`" in piece else ""
+    return f"{fence}{pad}{piece}{pad}{fence}"
+
+
+def short_section():
+    documents, engines = rows("short_documents"), rows("short_engines")
+    if not documents:
+        return []
+    out = ["", "## Every Short Document", "",
+           "Every document of a few pieces, where the pieces are the commonest ones in the examples of one section "
+           "of the specification. An engine stands alone when every voting engine outside its own family of forks "
+           "and ports gives the same HTML and it gives another. **Standing alone is not the same as being wrong:** "
+           "the others can share a mistake, and the specification leaves some inputs open. Documents on which the "
+           "voters divide in any other way are left out and counted under Split. An alphabet's size says nothing "
+           "about how much its section matters, and the alphabets overlap, so there is no total and no ranking."]
+    for flavor, title in (("commonmark", "CommonMark"), ("gfm", "GFM")):
+        sets = [r for r in documents if r["flavor"] == flavor]
+        mine = [r for r in engines if r["flavor"] == flavor]
+        if not sets:
+            continue
+        out += ["", f"### {title}: The Alphabets", "",
+                "How the voters divide after canonical normalization, and after strict normalization in the last "
+                "three columns.", ""]
+        out += table([("Alphabet", "alphabet"), ("Pieces", lambda r: ", ".join(map(spell, r["pieces"]))),
+                      ("Documents", "documents"), ("All agree", "canonical_agreed"), ("One stands apart", "canonical_apart"),
+                      ("Split", "canonical_split"), ("All agree, strict", "strict_agreed"),
+                      ("One stands apart, strict", "strict_apart"), ("Split, strict", "strict_split")], sets)
+        names = list(dict.fromkeys(r["engine"] for r in mine))
+        votes = {r["engine"]: r["votes"] == "yes" for r in mine}
+        for form, note in (("canonical", "after canonical normalization"), ("strict", "after strict normalization")):
+            cells = {(r["engine"], r["alphabet"]): r[f"{form}_alone"] for r in mine}
+            out += ["", f"### {title}: Documents on Which an Engine Stands Alone, {form.capitalize()}", "",
+                    f"Counted {note}. An asterisk marks a voting engine.", ""]
+            out += table([("Alphabet", "alphabet")] +
+                         [(n + (" \\*" if votes[n] else ""), lambda r, n=n, cells=cells: cells.get((n, r["alphabet"])))
+                          for n in names], sets)
+    return out
+
+
 def build():
     engines, conformance, throughput = rows("engines"), rows("conformance"), rows("throughput")
     worst, resources, bundle = rows("worstcase_summary"), rows("resources"), rows("bundle")
@@ -80,6 +126,7 @@ def build():
                   ("Russian", "prose_ru_cm_consensus_pct"), ("Held-out READMEs", "heldout_readme_cm_consensus_pct"),
                   ("Held-out changelogs", "heldout_changelog_cm_consensus_pct")],
                  conformance, key="real_cm_consensus_pct")
+    out += short_section()
     if any(r.get("real_cm_mib_s") for r in throughput):
         out += ["", "## Throughput", "",
                 "MiB of Markdown per second, one thread, median of three rounds. Differences under 5% "
