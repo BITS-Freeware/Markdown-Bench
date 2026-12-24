@@ -249,6 +249,12 @@ rendered HTML), or `results/disagreements.md` (which quotes it). The
   SDK, and Valgrind come from Ubuntu 24.04's packages and move with its
   updates. `results/versions.json` records what a run really used.
 
+## Web Pages
+
+Markdown-Bench has no page beyond this repository yet. When one is published,
+it is listed here, and it is brought up to date with every change it
+describes.
+
 ## License
 
 The battery's own work (the harnesses, the tools, the tests, and the
