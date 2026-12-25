@@ -5,6 +5,7 @@ all speaking one protocol, so every phase treats engines alike.
   python3 tools/battery.py score [ENGINE...]         score the kept HTML again (after a normalizer change)
   python3 tools/battery.py timing [--rounds N] [--resume] [--set NAME] [--redo] [ENGINE...]
   python3 tools/battery.py patho [--jobs N] [ENGINE...]
+  python3 tools/battery.py scale [--jobs N] [--resume] [ENGINE...]
   python3 tools/battery.py short [--jobs N] [--resume] [ENGINE...]
   python3 tools/battery.py memory [ENGINE...]
   python3 tools/battery.py startup [ENGINE...]
@@ -15,9 +16,12 @@ conformance and short phases goes to results/raw/.
 """
 import gzip
 import hashlib
+import itertools
 import json
+import math
 import os
 import pathlib
+import queue
 import random
 import re
 import resource
@@ -26,6 +30,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
@@ -34,6 +39,7 @@ ENG = ROOT / "engines"
 IN = ROOT / "inputs"
 RES = ROOT / "results"
 sys.path.insert(0, str(ROOT / "tools"))
+import scale  # noqa: E402
 from normalize import normalize_html  # noqa: E402
 
 RS = [str(ENG / "rust/target/release/rsbench")]
@@ -670,28 +676,36 @@ def error_kind(status, err):
     return "crash"
 
 
+def measure_case(engine, flavor, case, runs, limit=PATHO_TIMEOUT):
+    """One pattern at each of its sizes [(n, path, bytes)], each size in a
+    process of its own that may take limit seconds. Stops at the first size
+    that fails."""
+    data = []
+    for n, path, size in sorted(runs):
+        with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
+            f.write(path + "\n")
+        r = run(engine, flavor, ["time", f.name, 0, 0, PATHO_SAMPLES], limit, rss=True)
+        os.unlink(f.name)
+        rows = parse_time(r["out"])
+        status = r["status"]
+        row = {"case": case, "flavor": flavor, "n": n, "bytes": size, "status": status,
+               "ns": min(rows[0]["samples_ns"]) if rows else None,
+               "samples_ns": rows[0]["samples_ns"] if rows else None,
+               "out_bytes": rows[0]["out_bytes"] if rows else None,
+               "rss_kib": r.get("rss_kib"),
+               "stderr": "" if status == "ok" else r["err"][:400] + " … " + r["err"][-300:],
+               "kind": "" if status in ("ok", "timeout") else error_kind(status, r["err"])}
+        data.append(row)
+        if status != "ok" or (row["rss_kib"] or 0) > PATHO_RSS_STOP_KIB:
+            break  # a larger input will not do better
+    return data
+
+
 def patho_engine(engine, cases):
     data = []
     for (case, flavor), runs in sorted(cases.items()):
-        if flavor not in ENGINES[engine]["flavors"]:
-            continue
-        for n, path, size in sorted(runs):
-            with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
-                f.write(path + "\n")
-            r = run(engine, flavor, ["time", f.name, 0, 0, PATHO_SAMPLES], PATHO_TIMEOUT, rss=True)
-            os.unlink(f.name)
-            rows = parse_time(r["out"])
-            status = r["status"]
-            row = {"case": case, "flavor": flavor, "n": n, "bytes": size, "status": status,
-                   "ns": min(rows[0]["samples_ns"]) if rows else None,
-                   "samples_ns": rows[0]["samples_ns"] if rows else None,
-                   "out_bytes": rows[0]["out_bytes"] if rows else None,
-                   "rss_kib": r.get("rss_kib"),
-                   "stderr": "" if status == "ok" else r["err"][:400] + " … " + r["err"][-300:],
-                   "kind": "" if status in ("ok", "timeout") else error_kind(status, r["err"])}
-            data.append(row)
-            if status != "ok" or (row["rss_kib"] or 0) > PATHO_RSS_STOP_KIB:
-                break  # a larger input will not do better
+        if flavor in ENGINES[engine]["flavors"]:
+            data += measure_case(engine, flavor, case, runs)
     bad = [f"{r['case']}@{r['n']}:{r['status']}" for r in data if r["status"] != "ok"]
     print(f"{engine:18} patho {len(data)} runs; not ok: {bad}", flush=True)
     save("patho", engine, "all", data)
@@ -707,6 +721,143 @@ def patho(argv):
     # the machine here (they may not in the timing phase).
     with ThreadPoolExecutor(opts["jobs"]) as pool:
         list(pool.map(lambda e: patho_engine(e, cases), engines))
+
+
+# ------------------------------------------------------- cost against length
+
+SCALE_TIMEOUT = 10      # seconds for one document of the search, all its renders
+SCALE_START = 20        # and for a harness to start and read the list
+SCALE_LEAST_NS = 0.5e6  # a render shorter than this says nothing about growth
+SCALE_SUSPECT = 1.3     # growth from one size to the next that is looked at again
+SCALE_AGAIN = 2         # times that a pattern that seems to grow is timed again in the search
+SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
+
+
+def time_each(engine, flavor, paths):
+    """{path: ns, or None where the engine failed}: the fastest render of
+    each document, all in as few processes as possible. A harness prints a
+    line for each document as it finishes it, so one that prints nothing for
+    SCALE_TIMEOUT is stuck on the next document. That one, or the one a
+    harness dies in, is marked, and a new process goes on after it."""
+    out, left = {}, list(paths)
+    while left:
+        with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
+            f.write("\n".join(left) + "\n")
+        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, PATHO_SAMPLES)
+        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env,
+                             start_new_session=True, cwd=str(ROOT))
+        lines_out = queue.Queue()
+
+        def read(stream=p.stdout, to=lines_out):
+            for line in stream:
+                to.put(line)
+            to.put(None)
+        reader = threading.Thread(target=read, daemon=True)
+        reader.start()
+        done, wait = 0, SCALE_START + SCALE_TIMEOUT
+        while True:
+            try:
+                line = lines_out.get(timeout=wait)
+            except queue.Empty:
+                os.killpg(p.pid, 9)
+                break
+            if line is None:
+                break
+            parts = line.decode("utf-8", "replace").rstrip("\n").split("\t")
+            if len(parts) == 5 and done < len(left) and parts[0] == left[done]:
+                out[parts[0]] = min(float(x) for x in parts[2].split(","))
+                done, wait = done + 1, SCALE_TIMEOUT
+        p.wait()
+        reader.join()
+        p.stdout.close()
+        os.unlink(f.name)
+        if done < len(left):
+            out[left[done]] = None
+        left = left[done + 1:]
+    return out
+
+
+def grew(before, now):
+    """Whether cost grew faster than SCALE_SUSPECT between two sizes of a
+    pattern, each (bytes, ns)."""
+    return now[1] >= SCALE_LEAST_NS and now[0] > before[0] and \
+        math.log(now[1] / before[1]) / math.log(now[0] / before[0]) > SCALE_SUSPECT
+
+
+def suspects(engine, flavor, folder, count):
+    """The search: the numbers of the patterns that failed, or whose cost
+    grew too fast from one size to the next. The sizes go up, and a pattern
+    is dropped as soon as it is one. A busy machine can only make a render
+    slower, so a pattern that seems to grow is timed again, at both sizes, and
+    the fastest render of each counts."""
+    left, found, before, last = list(range(count)), [], {}, 0
+
+    def measure(size, numbers):
+        paths = {i: folder / f"{size:07d}" / f"{i:05d}.md" for i in numbers}
+        times = time_each(engine, flavor, [str(p) for p in paths.values()])
+        return {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
+
+    for size in scale.SEARCH_SIZES:
+        now = measure(size, left)
+        failed = [i for i in left if now[i][1] is None]
+        fast = [i for i in left if i in before and i not in failed and grew(before[i], now[i])]
+        for _ in range(SCALE_AGAIN):
+            if not fast:
+                break
+            for sizes, again in ((before, measure(last, fast)), (now, measure(size, fast))):
+                for i, (length, ns) in again.items():
+                    if ns is not None and ns < sizes[i][1]:
+                        sizes[i] = (length, ns)
+            fast = [i for i in fast if grew(before[i], now[i])]
+        found += failed + fast
+        left = [i for i in left if i not in {*failed, *fast}]
+        before, last = now, size
+    return sorted(found)
+
+
+def scale_document(folder, chosen, size, i):
+    """Write one document of the phase and return its path."""
+    path = folder / f"{size:07d}" / f"{i:05d}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pattern = chosen["patterns"][i]
+    path.write_bytes(scale.document((pattern["open"], pattern["close"]), size).encode("utf-8"))
+    return path
+
+
+def scale_engine(engine, flavor, folder, chosen):
+    """folder holds the documents of the search. Those of the second
+    measurement are large, so each is written when its turn comes."""
+    t0 = time.perf_counter()
+    found = suspects(engine, flavor, folder, len(chosen["patterns"]))
+    searched = time.perf_counter() - t0
+    print(f"{engine:18} {flavor:10} {len(chosen['patterns'])} patterns searched in {searched:.0f}s, "
+          f"measuring {len(found)} again", flush=True)
+    runs = {}
+    for i in found:
+        with tempfile.TemporaryDirectory(dir=folder) as d:
+            paths = {size: scale_document(pathlib.Path(d), chosen, size, i) for size in scale.SIZES}
+            runs[i] = measure_case(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()],
+                                   SCALE_LIMIT)
+    seconds = time.perf_counter() - t0
+    print(f"{engine:18} {flavor:10} {len(found)} measured again, {seconds:.0f}s in all", flush=True)
+    save("scale", engine, flavor, {"set": chosen["sha256"], "search_seconds": searched, "seconds": seconds, "runs": runs})
+
+
+def scale_phase(argv):
+    opts, engines = options(argv, jobs=3, resume=False)
+    sets = json.loads((IN / "scale" / "sets.json").read_text())
+    (RES / "scale").mkdir(parents=True, exist_ok=True)
+    (RES / "scale" / "_sets.json").write_text(json.dumps(sets))
+    pairs = [(e, f) for e in engines for f in ENGINES[e]["flavors"]]
+    if opts["resume"]:
+        pairs = [(e, f) for e, f in pairs if not (RES / "scale" / f"{e}.{f}.json").exists()]
+    with tempfile.TemporaryDirectory(prefix="scale-") as d:
+        for flavor in {f for _, f in pairs}:
+            for size, i in itertools.product(scale.SEARCH_SIZES, range(len(sets[flavor]["patterns"]))):
+                scale_document(pathlib.Path(d) / flavor, sets[flavor], size, i)
+        # As for the worst cases, growth is a ratio within one engine.
+        with ThreadPoolExecutor(opts["jobs"]) as pool:
+            list(pool.map(lambda p: scale_engine(*p, pathlib.Path(d) / p[1], sets[p[1]]), pairs))
 
 
 # --------------------------------------------------------------------- memory
@@ -785,7 +936,7 @@ def instructions(argv):
             save("instructions", engine, flavor, data)
 
 
-PHASES = {"conformance": conformance, "score": score, "timing": timing, "patho": patho, "short": short,
+PHASES = {"conformance": conformance, "score": score, "timing": timing, "patho": patho, "scale": scale_phase, "short": short,
           "memory": memory, "startup": startup, "instructions": instructions}
 
 if __name__ == "__main__":

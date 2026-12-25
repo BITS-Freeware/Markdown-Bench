@@ -39,6 +39,10 @@ results with that in mind. What we did about it:
   specification's examples by a fixed rule (see Every Short Document). They
   overlap all the same, because Markdown has only so many marks. zMark also
   counts as a relative of cmark there, whose output it was written to match.
+- The "cost against length" phase came from zMark in the same way, and gives
+  it the same head start: zMark was searched for slow patterns with an
+  earlier form of it, and every other engine meets it here first. Its
+  patterns are made of the same pieces, by a fixed rule.
 - zMark has no 1.0 release yet, so it is measured at a pinned commit of its
   public repository, where every other engine is measured at a release. A
   commit can be newer than a release, which favors zMark; the engine table
@@ -98,6 +102,7 @@ results with that in mind. What we did about it:
 | `conformance` | Spec examples passed (strict and canonical); GFM examples for each extension; examples from the reference implementations' regression files; whether CRLF, CR, and a missing final newline change the output; agreement with the reference and with the consensus on whole documents | CommonMark 0.31.2 (652), GFM extensions (49), 800 READMEs, 383 book chapters in four languages, 600 held-out documents |
 | `short` | On which short documents does an engine stand alone against the conforming engines? | Every document of a few pieces: 78,858 for CommonMark and 29,338 for GFM |
 | `patho` | Does time or output blow up on hostile input? | 79 patterns at 4 sizes |
+| `scale` | Does cost grow faster than length on patterns nobody picked? | Every short sequence of a few pieces, repeated: 2,179 patterns for CommonMark and 937 for GFM |
 | `timing` | Throughput and latency for each document | 4 small documents, 120 READMEs, 48 English and 48 Chinese chapters, a size ladder |
 | `memory` | Peak memory for a 1 MiB and a 4 MiB document | The size ladder |
 | `startup` | Process start plus one small render | One comment |
@@ -161,6 +166,38 @@ size on a log-log scale says whether the engine is linear. Output size and
 peak memory are recorded too, so an input that turns a small amount of
 Markdown into a large amount of HTML shows up even when it is fast.
 
+### Cost Against Length
+
+The worst cases are a list that people wrote, so they hold the slow paths
+that people thought of, and a list can be chosen to flatter an engine. This
+phase searches beside it, with patterns that nobody chose.
+
+- **The patterns come from the same rule as the short documents**
+  (`tools/scale.py`). For each alphabet they are every sequence of up to
+  three of its pieces, repeated, and every piece repeated and then followed
+  by as many of another, as in `[[[…]]]`. A sequence that is another one
+  repeated or turned is the same pattern.
+- **Every engine is searched on every pattern,** through the harness's
+  `time` command, at 4, 16, and 64 KiB. The search is quick and a busy
+  machine can mislead it, so it decides nothing. It picks the patterns that
+  failed, or whose cost grew faster than length to the power 1.3 from one
+  size to the next.
+- **Those are measured again and judged as the worst cases are,** at 16, 64,
+  256, and 1,024 KiB, each size in a process of its own, with the same
+  slope, the same limit on it, and the same classes. A size may take 10
+  seconds here, not 30, because there can be hundreds of patterns.
+- **A pattern joins the worst cases by one rule,** `candidates` in
+  `tools/analyze.py`: the cost of engines of at least three families (see
+  Every Short Document) grew faster than its length. Whose families they are
+  plays no part, and each alphabet can add only one pattern, its first, which
+  is among its shortest. When that one is on the list already, the alphabet
+  adds none. The report names the patterns that qualify after a full run of
+  every engine; adding them is a change of its own, so that the list is the
+  same for all the results that are compared.
+- **A count is not a weight.** Many patterns differ only a little and
+  trigger the same slow path, so one fault can count dozens of times. The
+  report keeps the battery's order and ranks nothing.
+
 ## Layout
 
 - `engines/`: one harness for each language, and `setup.sh` to build them
@@ -172,7 +209,8 @@ Markdown into a large amount of HTML shows up even when it is fast.
   the held-out documents at the versions pinned in
   `tools/real-manifest.json` and `tools/heldout-manifest.json`.
 - `tools/prepare.py`: builds `inputs/` from those, with `tools/short.py`,
-  which chooses the short documents.
+  which chooses the short documents, and `tools/scale.py`, which chooses the
+  patterns for cost against length.
 - `tools/battery.py PHASE [ENGINE...]`: runs a phase; `run_all.sh` runs
   them all.
 - `tools/normalize.py`: the HTML normalizer.
@@ -228,7 +266,8 @@ Other commands:
   the state it was in during the full run; compare the sentinel readings in
   `results/timing/_sentinel-redo.json` and `_sentinel.json` first.
 - `python3 tools/battery.py short --resume` goes on with a stopped `short`
-  phase, skipping the engines that have results.
+  phase, skipping the engines that have results. `scale --resume` does the
+  same for that phase.
 - `python3 tools/analyze.py --focus ENGINE` also lists every document on
   which that engine departs from the consensus, with the first difference,
   and the first short documents of each alphabet on which it stands alone.
@@ -305,6 +344,11 @@ rendered HTML), or `results/disagreements.md` (which quotes it). The
   family, so three judge each of its members. One link in the list,
   micromark's to cmark-gfm, moves 160 GFM documents from the splits to the
   ones on which a family stands apart, all in the autolink alphabet.
+- **The search for slow patterns is shallow.** A slow path that needs four
+  different pieces, or a document that is not one pattern repeated, is not
+  found. Neither is one that costs too little to show at 64 KiB: the search
+  sees growth only where a render takes at least half a millisecond, so a
+  fast engine can hide a slow path there that a slower one shows.
 - **Output only.** Only HTML rendering is compared. Source positions,
   syntax trees, streaming, and extension APIs are out of scope.
 - **The toolchain is not fully fixed.** Rust, Go, Node, Python, Ruby, Maven,

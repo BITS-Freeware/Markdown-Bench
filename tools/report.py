@@ -95,6 +95,33 @@ def short_section():
     return out
 
 
+def scale_section():
+    engines, patterns = rows("scale_engines"), rows("scale_patterns")
+    if not engines:
+        return []
+    out = ["", "## Cost Against Length", "",
+           "Worst cases that nobody picked: every sequence of up to three pieces of an alphabet, repeated, and every "
+           "piece nested in every other. The results are judged as the worst cases are. Many patterns differ only a "
+           "little and trigger the same slow path, so one fault can count dozens of times, and a small number is not "
+           "a small fault. The engines are in the battery's order, which is no ranking."]
+    for flavor, title in (("commonmark", "CommonMark"), ("gfm", "GFM")):
+        mine = [r for r in engines if r["flavor"] == flavor]
+        if not mine:
+            continue
+        out += ["", f"### {title}: Patterns by Result", ""]
+        out += table([("Engine", "engine"), ("Linear", "linear"), ("Of", "patterns"), ("Superlinear", "superlinear"),
+                      ("Blowup", "blowup"), ("Unfinished", "unfinished"), ("Refused", "refused"),
+                      ("Stack overflow", "stack_overflow"), ("Crash", "crash")], mine)
+        chosen = [r for r in patterns if r["flavor"] == flavor and r["qualifies"] == "yes"]
+        if chosen:
+            out += ["", f"### {title}: Patterns That Qualify for the Worst Cases", "",
+                    "The first pattern of each alphabet that is slow in engines of at least three families, whichever "
+                    "they are.", ""]
+            out += table([("Pattern", lambda r: ", then ".join(spell(repr(p)) for p in (r["open"], r["close"]) if p)),
+                          ("Alphabets", lambda r: ", ".join(r["alphabets"])), ("Families", "families")], chosen)
+    return out
+
+
 def build():
     engines, conformance, throughput = rows("engines"), rows("conformance"), rows("throughput")
     worst, resources, bundle = rows("worstcase_summary"), rows("resources"), rows("bundle")
@@ -143,6 +170,7 @@ def build():
                       ("Blowup", "blowup"), ("Unfinished", "unfinished"), ("Refused", "refused"),
                       ("Stack overflow", "stack_overflow"), ("Crash", "crash"),
                       ("Output over 100 times the input", "output_over_100x")], worst, key="ok")
+    out += scale_section()
     if any(r.get("peak_mib") or r.get("cold_ms") for r in resources):
         out += ["", "## Memory, Startup, and Instructions", ""]
         out += table([("Engine", "engine"), ("Bytes per input byte", "bytes_per_input_byte"),

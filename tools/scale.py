@@ -1,0 +1,103 @@
+"""The patterns of the `scale` phase: what an engine's cost is measured
+against length on.
+
+The worst cases in prepare.py are a list that people wrote. These patterns
+are a search beside it, and nobody picks them: they are made of the same
+pieces as the short documents (tools/short.py), which come from the
+specification's own examples. For each alphabet they are
+
+  repeated   every sequence of up to LONGEST pieces, repeated: "[a" gives
+             [a[a[a…
+  nested     every piece repeated, then every other piece repeated as often:
+             "[" and "]" give [[[…]]]
+
+A sequence that is another one repeated (aa) is the same pattern, and so is
+one that is another one turned (ab and ba): their documents differ at the
+two ends only. A pattern that two alphabets make is measured once and counted
+in both.
+
+prepare.py calls build(); battery.py's `scale` phase writes the documents,
+because they are large and simple to make again.
+"""
+import hashlib
+import itertools
+import json
+
+import short
+
+LONGEST = 3
+# Every pattern is searched at these sizes. One whose cost seems to grow
+# faster than its length is measured again at SIZES, the way the worst cases
+# are, and only that second measurement counts.
+SEARCH_SIZES = (4 << 10, 16 << 10, 64 << 10)
+SIZES = (16 << 10, 64 << 10, 256 << 10, 1 << 20)
+
+
+def shortest_period(text):
+    """The shortest text that gives this one when repeated."""
+    return text[:(text + text).index(text, 1)]
+
+
+def turned(text):
+    """One name for a text and all its rotations."""
+    return min(text[i:] + text[:i] for i in range(len(text)))
+
+
+def patterns(pieces):
+    """[(open, close)] of one alphabet, shortest first; close is empty for a
+    repeated pattern."""
+    found, seen = [], set()
+    for length in range(1, LONGEST + 1):
+        for sequence in itertools.product(pieces, repeat=length):
+            text = shortest_period("".join(sequence))
+            if turned(text) not in seen:
+                seen.add(turned(text))
+                found.append((text, ""))
+    for opener, closer in itertools.permutations(pieces, 2):
+        # Two pieces of one character ("*" and "**") only make a longer run.
+        if set(opener) != set(closer) or len(set(opener)) > 1:
+            found.append((opener, closer))
+    return found
+
+
+def document(pattern, size):
+    """The longest document of a pattern that fits in size bytes, with a
+    final line ending."""
+    opener, closer = pattern
+    n = max(1, (size - 1) // len((opener + closer).encode("utf-8")))
+    text = opener * n + closer * n
+    return text if text.endswith("\n") else text + "\n"
+
+
+def number(alphabets):
+    """The distinct patterns of some alphabets, in order. Each alphabet gets
+    `patterns`, the numbers of its own."""
+    index, found = {}, []
+    for alphabet in alphabets:
+        mine = []
+        for opener, closer in patterns(alphabet["pieces"]):
+            key = (turned(opener), "") if not closer else (opener, closer)
+            if key not in index:
+                index[key] = len(found)
+                found.append((opener, closer))
+            mine.append(index[key])
+        alphabet["patterns"] = mine
+    return found
+
+
+def build(target, spec_cm, spec_gfm, fixed=()):
+    """Write target/sets.json: the patterns of each flavor. fixed: the fixed
+    worst cases as functions of n, to say which patterns are among them.
+    Returns the number of patterns of each flavor."""
+    target.mkdir(parents=True, exist_ok=True)
+    known = {generate(1000).rstrip("\n") for generate in fixed}
+    sets = {}
+    for flavor, examples, key in (("commonmark", spec_cm, lambda e: [e["section"]]),
+                                  ("gfm", spec_gfm, lambda e: e["tags"])):
+        alphabets = short.alphabets(examples, key)
+        found = number(alphabets)
+        digest = hashlib.sha256(json.dumps([found, SEARCH_SIZES, SIZES]).encode()).hexdigest()
+        sets[flavor] = {"sha256": digest, "alphabets": alphabets, "patterns": [
+            {"open": o, "close": c, "fixed": (o * 1000 + c * 1000).rstrip("\n") in known} for o, c in found]}
+    (target / "sets.json").write_text(json.dumps(sets))
+    return {flavor: len(s["patterns"]) for flavor, s in sets.items()}

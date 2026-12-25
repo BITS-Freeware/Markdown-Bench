@@ -7,7 +7,9 @@ tested without building any real engine.
   fake_engine.py ENGINE FLAVOR once FILE N
 
 A document that contains the word REFUSE makes it stop the way an engine
-with a nesting limit does. The engine name "fake-upper" renders headings in
+with a nesting limit does. In time mode, one that contains HANG makes it
+stop answering, and one that contains SLOW is reported to take a time that
+grows with the square of its length. The engine name "fake-upper" renders headings in
 capitals, which gives the tests a second engine that disagrees.
 """
 import html
@@ -49,11 +51,15 @@ def main():
         samples = int(rest[3])
         for path in (p for p in read(rest[0]).split("\n") if p):
             text = read(path)
+            if "HANG" in text:
+                time.sleep(600)
             times = []
             for _ in range(samples):
                 t0 = time.perf_counter_ns()
                 size = len(render(text, upper).encode())
                 times.append(f"{time.perf_counter_ns() - t0:.1f}")
+            if "SLOW" in text:
+                times = [f"{len(text) ** 2 / 100:.1f}"] * samples
             print(f"{path}\t{len(text.encode())}\t{','.join(times)}\t1\t{size}", flush=True)
     elif mode == "once":
         for _ in range(int(rest[1])):

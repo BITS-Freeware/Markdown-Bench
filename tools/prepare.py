@@ -23,6 +23,8 @@
   patho/         worst-case inputs at four sizes each
   short/         every short document over the pieces the specification's own
                  examples use most (short.py has the rule)
+  scale/         the patterns of the scale phase, made of the same pieces
+                 (scale.py has the rule); the phase writes their documents
 Every list file names absolute paths, one per line.
 
   python3 tools/prepare.py [--cmark PATH_TO_cmark-bench]
@@ -39,6 +41,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import scale  # noqa: E402
 import short  # noqa: E402
 
 IN = ROOT / "inputs"
@@ -356,9 +359,11 @@ def main():
     lst("patho", paths)
 
     counts = short.build(IN / "short", cm, gfm)
+    shapes = scale.build(IN / "scale", cm, gfm, cases.values())
     print("spec-cm", len(cm), "spec-gfm", len(gfm), "regress-cm", len(regress), "real", len(real),
           "self-contained", len(closed), "patho cases", len(cases),
-          "short", *(f"{flavor} {count}" for flavor, count in counts.items()))
+          "short", *(f"{flavor} {count}" for flavor, count in counts.items()),
+          "scale", *(f"{flavor} {count}" for flavor, count in shapes.items()))
 
 
 if __name__ == "__main__":

@@ -34,7 +34,8 @@ REFERENCE = {"commonmark": "cmark", "gfm": "cmark-gfm"}
 FIT_MIN_NS = 0.5e6
 SUPERLINEAR = 1.5
 # Short documents: with fewer independent families of voters than this, one
-# standing alone cannot be told from an even split.
+# standing alone cannot be told from an even split. Cost against length: a
+# pattern that is slow in this many families is not one engine's own affair.
 LEAST_FAMILIES = 3
 
 
@@ -315,17 +316,17 @@ def fit_slope(points):
     return sum((x - mx) * (y - my) for x, y in zip(xs, ys, strict=True)) / den if den else None
 
 
-def classify(row):
+def classify(row, limit=B.PATHO_TIMEOUT):
     """ok; superlinear (fitted growth above n^1.5); blowup (timed out, and
     either was already growing faster than n^1.5 or would have finished well
-    inside the limit at the last size's pace); unfinished (timed out at a
+    inside the limit, in seconds, at the last size's pace); unfinished (timed out at a
     linear pace: a slow engine, not a blowup); refused (the engine's own
     limit); stack overflow; crash."""
     if row["failure"]:
         status, err = row["failure"]["status"], row["failure"]["stderr"].lower()
         if status == "timeout":
             pace = row["linear_pace_ms"]
-            if (row["slope"] or 0) > SUPERLINEAR or (pace is not None and 5 * pace < 1000 * B.PATHO_TIMEOUT / 2):
+            if (row["slope"] or 0) > SUPERLINEAR or (pace is not None and 5 * pace < 1000 * limit / 2):
                 return "blowup"
             return "unfinished"
         # battery.py judges the whole error text when the run fails.
@@ -333,6 +334,39 @@ def classify(row):
     if row["slope"] is not None and row["slope"] > SUPERLINEAR:
         return "superlinear"
     return "ok"
+
+
+def growth(runs, limit=B.PATHO_TIMEOUT):
+    """What the runs of one pattern on one engine say (battery.measure_case):
+    how its cost grew, the largest size it finished, and its classify()."""
+    runs = sorted(runs, key=lambda r: r["n"])
+    ok = [r for r in runs if r["status"] == "ok" and r["ns"]]
+    bad = [r for r in runs if r["status"] != "ok"]
+    pts = [(r["bytes"], r["ns"]) for r in ok if r["ns"] >= FIT_MIN_NS]
+    slope = fit_slope(pts)
+    tail = (math.log(ok[-1]["ns"] / ok[-2]["ns"]) / math.log(ok[-1]["bytes"] / ok[-2]["bytes"])
+            if len(ok) >= 2 and ok[-1]["ns"] >= FIT_MIN_NS and ok[-1]["bytes"] != ok[-2]["bytes"] else None)
+    # A curve that bends upward shows in its last step before it shows in
+    # the fit over every size.
+    if slope is not None and tail is not None and len(pts) >= 3 and tail > slope:
+        slope = (slope + tail) / 2
+    last = ok[-1] if ok else None
+    rss0 = ok[0]["rss_kib"] if ok and ok[0].get("rss_kib") else None
+    row = {"flavor": runs[0]["flavor"],
+           "sizes": [(r["bytes"], r["ns"], r["status"], r.get("out_bytes"), r.get("rss_kib")) for r in runs],
+           "largest_ok_bytes": last["bytes"] if last else 0,
+           "largest_ok_ms": last["ns"] / 1e6 if last else None,
+           "slope": slope, "tail_slope": tail,
+           "out_ratio": last["out_bytes"] / last["bytes"] if last and last.get("out_bytes") else None,
+           "largest_ok_out_bytes": last.get("out_bytes") if last else None,
+           "extra_rss_per_byte": ((last["rss_kib"] - rss0) * 1024 / last["bytes"]
+                                  if last and rss0 and last.get("rss_kib") and last is not ok[0] else None),
+           "largest_ok_rss_mib": last["rss_kib"] / 1024 if last and last.get("rss_kib") else None,
+           "failure": {"status": bad[0]["status"], "n": bad[0]["n"], "bytes": bad[0]["bytes"],
+                       "stderr": bad[0]["stderr"], "kind": bad[0].get("kind")} if bad else None,
+           "linear_pace_ms": (last["ns"] / 1e6 * bad[0]["bytes"] / last["bytes"]) if bad and last else None}
+    row["result"] = classify(row, limit)
+    return row
 
 
 def patho(summary):
@@ -343,37 +377,60 @@ def patho(summary):
         cases = {}
         for r in d:
             cases.setdefault((r["case"], r["flavor"]), []).append(r)
-        out = {}
-        for (case, flavor), runs in cases.items():
-            runs.sort(key=lambda r: r["n"])
-            ok = [r for r in runs if r["status"] == "ok" and r["ns"]]
-            bad = [r for r in runs if r["status"] != "ok"]
-            pts = [(r["bytes"], r["ns"]) for r in ok if r["ns"] >= FIT_MIN_NS]
-            slope = fit_slope(pts)
-            tail = (math.log(ok[-1]["ns"] / ok[-2]["ns"]) / math.log(ok[-1]["bytes"] / ok[-2]["bytes"])
-                    if len(ok) >= 2 and ok[-1]["ns"] >= FIT_MIN_NS and ok[-1]["bytes"] != ok[-2]["bytes"] else None)
-            # A curve that bends upward shows in its last step before it
-            # shows in the fit over every size.
-            if slope is not None and tail is not None and len(pts) >= 3 and tail > slope:
-                slope = (slope + tail) / 2
-            last = ok[-1] if ok else None
-            rss0 = ok[0]["rss_kib"] if ok and ok[0].get("rss_kib") else None
-            row = {"flavor": flavor,
-                   "sizes": [(r["bytes"], r["ns"], r["status"], r.get("out_bytes"), r.get("rss_kib")) for r in runs],
-                   "largest_ok_bytes": last["bytes"] if last else 0,
-                   "largest_ok_ms": last["ns"] / 1e6 if last else None,
-                   "slope": slope, "tail_slope": tail,
-                   "out_ratio": last["out_bytes"] / last["bytes"] if last and last.get("out_bytes") else None,
-                   "largest_ok_out_bytes": last.get("out_bytes") if last else None,
-                   "extra_rss_per_byte": ((last["rss_kib"] - rss0) * 1024 / last["bytes"]
-                                          if last and rss0 and last.get("rss_kib") and last is not ok[0] else None),
-                   "largest_ok_rss_mib": last["rss_kib"] / 1024 if last and last.get("rss_kib") else None,
-                   "failure": {"status": bad[0]["status"], "n": bad[0]["n"], "bytes": bad[0]["bytes"],
-                               "stderr": bad[0]["stderr"], "kind": bad[0].get("kind")} if bad else None,
-                   "linear_pace_ms": (last["ns"] / 1e6 * bad[0]["bytes"] / last["bytes"]) if bad and last else None}
-            row["result"] = classify(row)
-            out[case] = row
-        summary.setdefault(engine, {})["patho"] = out
+        summary.setdefault(engine, {})["patho"] = {case: growth(runs) for (case, _), runs in cases.items()}
+
+
+# ------------------------------------------------------- cost against length
+
+def candidates(alphabets, patterns):
+    """The patterns that qualify for the fixed list of worst cases: for each
+    alphabet, the first of its patterns, which come shortest first, on which
+    the cost of engines of at least LEAST_FAMILIES families grew faster than
+    the input. Whose families they are plays no part. When that one is on the
+    list already, the alphabet adds nothing. patterns: {number: {families,
+    fixed}}."""
+    out = set()
+    for alphabet in alphabets:
+        first = next((i for i in alphabet["patterns"] if patterns.get(i, {}).get("families", 0) >= LEAST_FAMILIES), None)
+        if first is not None and not patterns[first]["fixed"]:
+            out.add(first)
+    return out
+
+
+def scale(summary):
+    """Cost against length: what became of every pattern on every engine. A
+    pattern the search passed over is ok. One it picked is judged as the worst
+    cases are, on its second measurement alone."""
+    path = RES / "scale" / "_sets.json"
+    if not path.exists():
+        return
+    family = B.families()
+    for flavor, chosen in json.loads(path.read_text()).items():
+        ran = {e: d for e in ENGINES if (d := load("scale", e, flavor))}
+        stale = [e for e, d in ran.items() if d["set"] != chosen["sha256"]]
+        if stale:
+            raise SystemExit(f"cost against length: {', '.join(stale)} ran an older set for {flavor}; run the phase again")
+        slow = {}
+        for engine, d in ran.items():
+            judged = {int(i): growth(runs, B.SCALE_LIMIT) for i, runs in d["runs"].items()}
+            results = {"ok": len(chosen["patterns"]) - len(judged)}
+            for i, row in judged.items():
+                results[row["result"]] = results.get(row["result"], 0) + 1
+                if row["result"] in ("superlinear", "blowup"):
+                    slow.setdefault(i, []).append(engine)
+            summary.setdefault(engine, {}).setdefault(flavor, {})["scale"] = {
+                "patterns": len(chosen["patterns"]), "measured": len(judged), "results": results,
+                "search_seconds": d["search_seconds"], "seconds": d["seconds"],
+                "rows": {i: row for i, row in judged.items() if row["result"] != "ok"}}
+        if not ran:
+            continue
+        found = {i: {**chosen["patterns"][i], "engines": engines, "families": len({family[e] for e in engines}),
+                     "alphabets": [a["name"] for a in chosen["alphabets"] if i in a["patterns"]]}
+                 for i, engines in sorted(slow.items())}
+        for i in candidates(chosen["alphabets"], found):
+            found[i]["qualifies"] = True
+        summary["_meta"].setdefault("scale", {})[flavor] = {
+            "patterns": len(chosen["patterns"]), "families": len({family[e] for e in ran}), "found": found}
 
 
 def simple(summary, phase):
@@ -391,6 +448,7 @@ def main():
     short(summary)
     throughput(summary)
     patho(summary)
+    scale(summary)
     for phase in ("memory", "startup", "instructions"):
         simple(summary, phase)
     versions = json.loads((RES / "versions.json").read_text()) if (RES / "versions.json").exists() else {}
