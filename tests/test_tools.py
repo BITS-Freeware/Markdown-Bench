@@ -385,44 +385,47 @@ class Harness(unittest.TestCase):
         self.assertEqual([pathlib.Path(p).name for p in paths if times[p] is None], ["b.md", "d.md"])
         self.assertEqual(list(times), paths)
 
-    def test_a_pattern_is_not_run_at_larger_sizes_once_its_growth_is_clear(self):
-        def rows(*ms):
-            return [{"bytes": 4096 * 4 ** i, "ns": m and m * 1e6, "status": "ok" if m else "timeout"} for i, m in enumerate(ms)]
-        self.assertTrue(battery.clear_growth(rows(1, 16, 256)))
-        self.assertTrue(battery.clear_growth(rows(1, 4, 64, 1024)))
-        self.assertFalse(battery.clear_growth(rows(1, 16)))
-        self.assertFalse(battery.clear_growth(rows(1, 4, 64)))       # one step only
-        self.assertFalse(battery.clear_growth(rows(0.1, 1.6, 26)))  # the first is too short to tell
-        self.assertFalse(battery.clear_growth(rows(1, 16, None)))
-        # 300 ms at this growth is 2.4 s or more at the next size, five times.
-        self.assertTrue(battery.clear_growth(rows(30, 300)))
-        self.assertFalse(battery.clear_growth(rows(100, 300)))
-        self.assertFalse(battery.clear_growth(rows(10, 40, 400)))   # not judged superlinear yet
-        self.assertFalse(battery.clear_growth(rows(20, 200)))
-        self.assertFalse(battery.clear_growth(rows(300)))
-        self.assertTrue(battery.clear_growth(rows(1, 8.5, 136)))    # 1.54, then 2
-        self.assertFalse(battery.clear_growth(rows(1, 8.5, 75)))    # 1.54, then 1.57
-        # A pattern that stops here is never judged linear.
-        for ms in ((1, 16, 256), (1, 8.5, 136), (1, 3, 40, 500), (1, 3, 25.5, 400), (30, 300)):
-            data = [{**r, "n": r["bytes"], "flavor": "gfm", "rss_kib": 1, "out_bytes": 1} for r in rows(*ms)]
-            self.assertTrue(battery.clear_growth(data))
-            self.assertEqual(analyze.outcome(data)["result"], "superlinear")
+    def rows(self, *ms, sizes=None):
+        """What measure_case returns for a pattern that takes ms at each size."""
+        sizes = sizes or [4096 * 4 ** i for i in range(len(ms))]
+        return [{"n": n, "bytes": n, "ns": t and t * 1e6, "status": "ok" if t else "timeout", "flavor": "gfm", "stderr": "",
+                 "out_bytes": 1, "rss_kib": 1} for n, t in zip(sizes, ms, strict=True)]
 
-    def test_a_verdict_just_above_the_limit_is_measured_again(self):
-        def rows(times):
-            return [{"n": i, "bytes": 4096 * 4 ** i, "ns": ms * 1e6, "status": "ok", "flavor": "gfm", "stderr": "",
-                     "out_bytes": 1, "rss_kib": 1} for i, ms in enumerate(times)]
-        once, slow, steep = (1, 4, 16, 64, 1000), (1, 9.2, 84.4, 776, 7130), (1, 16, 256)
-        for runs, count, result in (([once, (1, 4, 17, 65, 256)], 2, "ok"), ([once, once, (2, 4, 16, 64, 256)], 3, "ok"),
-                                    ([slow] * 3, 3, "superlinear"), ([steep], 1, "superlinear"),
-                                    ([(1, 4, 16, 64, 256)], 1, "ok")):
-            left = [rows(times) for times in runs]
-            saved, battery.measure_case = battery.measure_case, lambda *args, left=left: left.pop(0)
+    def test_a_pattern_is_not_run_at_larger_sizes_once_its_growth_is_clear(self):
+        # 300 ms at this growth is over 2 s at the next size, five times.
+        for ms in ((25, 300), (1, 20, 300), (1, 2, 20, 400)):
+            self.assertTrue(battery.clear_growth(self.rows(*ms)), ms)
+            # A pattern that stops here is never judged linear.
+            self.assertEqual(analyze.outcome(self.rows(*ms))["result"], "superlinear")
+        self.assertFalse(battery.clear_growth(self.rows(1, 16)))         # the next size can finish
+        self.assertFalse(battery.clear_growth(self.rows(75, 300)))       # linear
+        self.assertFalse(battery.clear_growth(self.rows(30, 300)))       # superlinear by too little
+        self.assertFalse(battery.clear_growth(self.rows(300)))
+        self.assertFalse(battery.clear_growth(self.rows(25, 300, None)))
+
+    def test_a_close_verdict_is_measured_again_and_at_a_larger_size(self):
+        one_slow, linear = (1, 4, 16, 64, 1000), (1, 4, 17, 65, 256)
+        for name, runs, result, sizes in (
+                ("linear", [linear], "ok", 5),
+                ("slow once", [one_slow, (*linear, 1024)], "ok", 6),
+                ("one jump", [one_slow, (*one_slow, 4000)], "ok", 6),
+                ("slow", [(0.05, 0.46, 4.2, 39, 357), (0.05, 0.46, 4.2, 39, 357, 3300)], "superlinear", 6),
+                ("slow, and too slow for the last size", [(0.05, 0.46, 4.2, 39, 357), (0.05, 0.46, 4.2, 39, 357, None)],
+                 "superlinear", 5),
+                ("clear", [(25, 300)], "superlinear", 2),
+                ("timed out", [(1, 20, 240, None)], "blowup", 4)):
+            left, asked = [self.rows(*ms) for ms in runs], []
+
+            def measure_case(engine, flavor, case, sizes, *_, left=left, asked=asked):
+                asked.append([size for size, _, _ in sizes])
+                return left.pop(0)
+            saved, battery.measure_case = battery.measure_case, measure_case
             try:
-                data = battery.measure_suspect("fake", "gfm", 0, [])
+                data = battery.measure_suspect("fake", "gfm", 0, lambda size: pathlib.Path(__file__))
             finally:
                 battery.measure_case = saved
-            self.assertEqual((len(runs) - len(left), analyze.outcome(data)["result"]), (count, result))
+            self.assertEqual((analyze.outcome(data)["result"], len(data), len(left)), (result, sizes, 0), name)
+            self.assertEqual(asked, [list(scale.SIZES), [*scale.SIZES, scale.FAR_SIZE]][:len(runs)], name)
 
     def test_the_search_drops_what_does_not_look_slow_again_at_the_next_size(self):
         """Seven patterns: linear, slow, linear but slow once at the last size
@@ -460,8 +463,8 @@ class Harness(unittest.TestCase):
         (battery.IN / "scale").mkdir()
         (battery.IN / "scale" / "sets.json").write_text(json.dumps(
             {"commonmark": chosen, "gfm": {"sha256": "2", "patterns": [], "alphabets": []}}))
-        saved = scale.SIZES, analyze.RES, analyze.ENGINES
-        scale.SIZES = (4 << 10, 16 << 10, 64 << 10)
+        saved = scale.SIZES, scale.FAR_SIZE, analyze.RES, analyze.ENGINES
+        scale.SIZES, scale.FAR_SIZE = (4 << 10, 16 << 10, 64 << 10), 256 << 10
         analyze.RES, analyze.ENGINES = battery.RES, battery.ENGINES
         summary = {"_meta": {}}
         try:
@@ -473,12 +476,12 @@ class Harness(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 analyze.scale({"_meta": {}})
         finally:
-            scale.SIZES, analyze.RES, analyze.ENGINES = saved
+            scale.SIZES, scale.FAR_SIZE, analyze.RES, analyze.ENGINES = saved
         mine = summary["fake"]["commonmark"]["scale"]
         self.assertEqual((mine["patterns"], mine["measured"]), (3, 2))
         self.assertEqual(mine["results"], {"ok": 1, "superlinear": 1, "refused": 1})
         self.assertAlmostEqual(mine["rows"][1]["slope"], 2, places=2)
-        self.assertEqual([b // a for a, b in itertools.pairwise(battery.scale.SIZES)], [4] * (len(battery.scale.SIZES) - 1))
+        self.assertEqual([b // a for a, b in itertools.pairwise((*scale.SIZES, scale.FAR_SIZE))], [4] * len(scale.SIZES))
         found = summary["_meta"]["scale"]["commonmark"]["found"]
         self.assertEqual(list(found), [1])
         self.assertEqual((found[1]["families"], found[1]["alphabets"], found[1]["qualifies"]), (4, ["Words"], True))

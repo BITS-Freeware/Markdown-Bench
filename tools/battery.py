@@ -14,6 +14,7 @@ all speaking one protocol, so every phase treats engines alike.
 Results go to results/<phase>/<engine>.<flavor>.json; the raw HTML of the
 conformance and short phases goes to results/raw/.
 """
+import functools
 import gzip
 import hashlib
 import json
@@ -732,8 +733,7 @@ SCALE_DOUBT = 1.2       # growth in the search that is tried at a larger size
 SCALE_SUSPECT = 1.3     # growth there, or at SCALE_LONG_NS, that is measured again
 SCALE_LONG_NS = 100e6   # a suspect that takes this long is not searched at a larger size
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
-SCALE_CLEAR = 1.7       # growth over two steps in a row that ends the second measurement
-SCALE_AGAIN = 2         # more measurements of a pattern that is superlinear by less than that
+SCALE_CLEAR = 1.7       # growth that can end the second measurement early
 
 
 def time_each(engine, flavor, paths):
@@ -782,21 +782,15 @@ def time_each(engine, flavor, paths):
 
 def clear_growth(data):
     """Whether the sizes of a pattern so far settle that its cost grows faster
-    than its length. They must already be judged superlinear, last step
-    included. Then they settle it when the last two steps are superlinear, and
-    clearly so together, or when the next size, four times as long, could not
-    finish in time at that growth. Without this, an engine that is slow on
-    hundreds of patterns would run into the time limit on each of them."""
+    than its length: its slope and its last step are clearly superlinear, and
+    at that growth the next size, four times as long, could not finish in
+    time. Without this, an engine that is slow on hundreds of patterns would
+    run into the time limit on each of them."""
     if data[-1]["status"] != "ok":
         return False
-    points = [(row["bytes"], row["ns"]) for row in data]
-    slope, tail = growth.slopes(points)
-    if min(slope or 0, tail or 0) <= growth.SUPERLINEAR:
-        return False
-    if points[-1][1] * 4 ** growth.SUPERLINEAR * (2 + PATHO_SAMPLES) > SCALE_LIMIT * 1e9:
-        return True
-    last = [p for p in points if p[1] >= growth.LEAST_NS][-3:]
-    return len(last) == 3 and growth.step(*last[:2]) > growth.SUPERLINEAR and growth.step(last[0], last[2]) > SCALE_CLEAR
+    slope, tail = growth.slopes([(row["bytes"], row["ns"]) for row in data])
+    return min(slope or 0, tail or 0) > SCALE_CLEAR \
+        and data[-1]["ns"] * 4 ** growth.SUPERLINEAR * (2 + PATHO_SAMPLES) > SCALE_LIMIT * 1e9
 
 
 def suspects(engine, flavor, folder, chosen):
@@ -836,18 +830,25 @@ def scale_document(folder, chosen, size, i):
     return path
 
 
-def measure_suspect(engine, flavor, i, sizes):
-    """The second measurement of one pattern. Among thousands of patterns, a
-    few land just above the limit on growth by chance, when one size ran
-    slow. So one that is judged superlinear, and not clearly, is measured up
-    to SCALE_AGAIN times more, and the fastest run of each size counts."""
-    data = measure_case(engine, flavor, i, sizes, SCALE_LIMIT, clear_growth)
-    for _ in range(SCALE_AGAIN):
-        slope, _ = growth.slopes([(row["bytes"], row["ns"]) for row in data if row["status"] == "ok"])
-        if data[-1]["status"] != "ok" or not growth.SUPERLINEAR < (slope or 0) <= SCALE_CLEAR:
-            break
-        again = {row["n"]: row for row in measure_case(engine, flavor, i, sizes, SCALE_LIMIT, clear_growth)}
-        data = [min(row, again.get(row["n"], row), key=lambda r: r["ns"] or math.inf) for row in data]
+def measure_suspect(engine, flavor, i, document):
+    """The second measurement of one pattern; document(size) writes one of
+    its documents and returns the path. An engine can look superlinear
+    because something else slowed it down, or because its data outgrew the
+    processor's cache between two sizes, which is one jump and not a growth.
+    So when it does, and every size finished and nothing is settled, it is
+    measured again and at FAR_SIZE too, which counts if it finishes. The
+    fastest run of each size counts."""
+    def measure(sizes):
+        paths = {size: document(size) for size in sizes}
+        return measure_case(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()],
+                            SCALE_LIMIT, clear_growth)
+
+    data = measure(scale.SIZES)
+    slope, _ = growth.slopes([(row["bytes"], row["ns"]) for row in data if row["status"] == "ok"])
+    if (slope or 0) > growth.SUPERLINEAR and data[-1]["status"] == "ok" and not clear_growth(data):
+        first = {row["n"]: row for row in data}
+        data = [min(row, first.get(row["n"], row), key=lambda r: r["ns"] or math.inf)
+                for row in measure((*scale.SIZES, scale.FAR_SIZE)) if row["n"] != scale.FAR_SIZE or row["status"] == "ok"]
     return data
 
 
@@ -861,8 +862,7 @@ def scale_engine(engine, flavor, chosen):
     runs = {}
     for i in found:
         with tempfile.TemporaryDirectory(prefix="scale-") as d:
-            paths = {size: scale_document(pathlib.Path(d), chosen, size, i) for size in scale.SIZES}
-            runs[i] = measure_suspect(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()])
+            runs[i] = measure_suspect(engine, flavor, i, functools.partial(scale_document, pathlib.Path(d), chosen, i=i))
     seconds = time.perf_counter() - t0
     print(f"{engine:18} {flavor:10} {len(found)} measured again, {seconds:.0f}s in all", flush=True)
     save("scale", engine, flavor, {"set": chosen["sha256"], "search_seconds": searched, "seconds": seconds, "runs": runs})

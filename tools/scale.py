@@ -33,6 +33,9 @@ LONGEST = 3
 SEARCH_SIZES = (4 << 10, 16 << 10, 64 << 10)
 CHECK_SIZE = 256 << 10
 SIZES = (4 << 10, 16 << 10, 64 << 10, 256 << 10, 1 << 20)
+# A pattern that finishes them all and seems superlinear is measured again
+# with this size added.
+FAR_SIZE = 4 << 20
 
 
 def shortest_period(text):
@@ -98,7 +101,7 @@ def build(target, spec_cm, spec_gfm, fixed=()):
                                   ("gfm", spec_gfm, lambda e: e["tags"])):
         alphabets = short.alphabets(examples, key)
         found = number(alphabets)
-        digest = hashlib.sha256(json.dumps([found, SEARCH_SIZES, CHECK_SIZE, SIZES]).encode()).hexdigest()
+        digest = hashlib.sha256(json.dumps([found, SEARCH_SIZES, CHECK_SIZE, SIZES, FAR_SIZE]).encode()).hexdigest()
         sets[flavor] = {"sha256": digest, "alphabets": alphabets, "patterns": [
             {"open": o, "close": c, "fixed": (o * 1000 + c * 1000).rstrip("\n") in known} for o, c in found]}
     (target / "sets.json").write_text(json.dumps(sets))

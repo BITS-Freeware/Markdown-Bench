@@ -188,13 +188,14 @@ phase searches beside it, with patterns that nobody chose.
   4, 16, 64, 256, and 1,024 KiB, each size in a process of its own, with the
   same slope, the same limit on it, and the same classes. There can be
   hundreds of them, so a size may take 10 seconds here, not 30, and a
-  pattern stops once it is judged superlinear and its growth is clear: the
-  last two steps are above the limit, and above 1.7 taken together, or the
-  next size could not finish in time at that growth. A blowup can count as
-  superlinear for that reason, and the report adds the two together. Among
-  thousands of patterns a few are slowed down by chance, so one that is
-  superlinear by less than that is measured up to twice more, and the fastest
-  run of each size counts.
+  pattern stops once its growth is clear and the next size could not finish
+  in time. A blowup can count as superlinear for that reason, and the report
+  adds the two together.
+- **One jump is not a growth.** Time jumps once when an engine's data
+  outgrows the processor's cache, or when something else slows the machine,
+  and among thousands of patterns some jumps land above the limit. So a
+  pattern that finished every size and still seems superlinear is measured
+  once more, with 4 MiB added, and the fastest run of each size counts.
 - **A pattern joins the worst cases by one rule,** `candidates` in
   `tools/analyze.py`: the cost of engines of at least three families (see
   Every Short Document) grew faster than its length. Whose families they are
