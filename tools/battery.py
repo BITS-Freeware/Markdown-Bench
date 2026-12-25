@@ -17,6 +17,7 @@ conformance and short phases goes to results/raw/.
 import gzip
 import hashlib
 import json
+import math
 import os
 import pathlib
 import queue
@@ -732,6 +733,7 @@ SCALE_SUSPECT = 1.3     # growth there, or at SCALE_LONG_NS, that is measured ag
 SCALE_LONG_NS = 100e6   # a suspect that takes this long is not searched at a larger size
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
 SCALE_CLEAR = 1.7       # growth over two steps in a row that ends the second measurement
+SCALE_AGAIN = 2         # more measurements of a pattern that is superlinear by less than that
 
 
 def time_each(engine, flavor, paths):
@@ -834,6 +836,21 @@ def scale_document(folder, chosen, size, i):
     return path
 
 
+def measure_suspect(engine, flavor, i, sizes):
+    """The second measurement of one pattern. Among thousands of patterns, a
+    few land just above the limit on growth by chance, when one size ran
+    slow. So one that is judged superlinear, and not clearly, is measured up
+    to SCALE_AGAIN times more, and the fastest run of each size counts."""
+    data = measure_case(engine, flavor, i, sizes, SCALE_LIMIT, clear_growth)
+    for _ in range(SCALE_AGAIN):
+        slope, _ = growth.slopes([(row["bytes"], row["ns"]) for row in data if row["status"] == "ok"])
+        if data[-1]["status"] != "ok" or not growth.SUPERLINEAR < (slope or 0) <= SCALE_CLEAR:
+            break
+        again = {row["n"]: row for row in measure_case(engine, flavor, i, sizes, SCALE_LIMIT, clear_growth)}
+        data = [min(row, again.get(row["n"], row), key=lambda r: r["ns"] or math.inf) for row in data]
+    return data
+
+
 def scale_engine(engine, flavor, chosen):
     t0 = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="scale-") as d:
@@ -845,8 +862,7 @@ def scale_engine(engine, flavor, chosen):
     for i in found:
         with tempfile.TemporaryDirectory(prefix="scale-") as d:
             paths = {size: scale_document(pathlib.Path(d), chosen, size, i) for size in scale.SIZES}
-            runs[i] = measure_case(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()],
-                                   SCALE_LIMIT, clear_growth)
+            runs[i] = measure_suspect(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()])
     seconds = time.perf_counter() - t0
     print(f"{engine:18} {flavor:10} {len(found)} measured again, {seconds:.0f}s in all", flush=True)
     save("scale", engine, flavor, {"set": chosen["sha256"], "search_seconds": searched, "seconds": seconds, "runs": runs})

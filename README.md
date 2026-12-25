@@ -191,7 +191,10 @@ phase searches beside it, with patterns that nobody chose.
   pattern stops once it is judged superlinear and its growth is clear: the
   last two steps are above the limit, and above 1.7 taken together, or the
   next size could not finish in time at that growth. A blowup can count as
-  superlinear for that reason, and the report adds the two together.
+  superlinear for that reason, and the report adds the two together. Among
+  thousands of patterns a few are slowed down by chance, so one that is
+  superlinear by less than that is measured up to twice more, and the fastest
+  run of each size counts.
 - **A pattern joins the worst cases by one rule,** `candidates` in
   `tools/analyze.py`: the cost of engines of at least three families (see
   Every Short Document) grew faster than its length. Whose families they are

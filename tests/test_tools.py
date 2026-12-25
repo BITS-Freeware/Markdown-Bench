@@ -408,6 +408,22 @@ class Harness(unittest.TestCase):
             self.assertTrue(battery.clear_growth(data))
             self.assertEqual(analyze.outcome(data)["result"], "superlinear")
 
+    def test_a_verdict_just_above_the_limit_is_measured_again(self):
+        def rows(times):
+            return [{"n": i, "bytes": 4096 * 4 ** i, "ns": ms * 1e6, "status": "ok", "flavor": "gfm", "stderr": "",
+                     "out_bytes": 1, "rss_kib": 1} for i, ms in enumerate(times)]
+        once, slow, steep = (1, 4, 16, 64, 1000), (1, 9.2, 84.4, 776, 7130), (1, 16, 256)
+        for runs, count, result in (([once, (1, 4, 17, 65, 256)], 2, "ok"), ([once, once, (2, 4, 16, 64, 256)], 3, "ok"),
+                                    ([slow] * 3, 3, "superlinear"), ([steep], 1, "superlinear"),
+                                    ([(1, 4, 16, 64, 256)], 1, "ok")):
+            left = [rows(times) for times in runs]
+            saved, battery.measure_case = battery.measure_case, lambda *args, left=left: left.pop(0)
+            try:
+                data = battery.measure_suspect("fake", "gfm", 0, [])
+            finally:
+                battery.measure_case = saved
+            self.assertEqual((len(runs) - len(left), analyze.outcome(data)["result"]), (count, result))
+
     def test_the_search_drops_what_does_not_look_slow_again_at_the_next_size(self):
         """Seven patterns: linear, slow, linear but slow once at the last size
         of the search, failing, a little slow at every size, slow with renders
