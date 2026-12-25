@@ -409,9 +409,10 @@ class Harness(unittest.TestCase):
             self.assertEqual(analyze.outcome(data)["result"], "superlinear")
 
     def test_the_search_drops_what_does_not_look_slow_again_at_the_next_size(self):
-        """Six patterns: linear, slow, linear but slow once at the last size
-        of the search, failing, a little slow at every size, and slow with
-        renders too long to try a larger size."""
+        """Seven patterns: linear, slow, linear but slow once at the last size
+        of the search, failing, a little slow at every size, slow with renders
+        too long to try a larger size, and slow with one render slower yet, at
+        a size that would hide the growth after it."""
         calls = []
 
         def time_each(engine, flavor, paths):
@@ -420,16 +421,17 @@ class Harness(unittest.TestCase):
             for path, i in zip(paths, calls[-1], strict=True):
                 length = pathlib.Path(path).stat().st_size
                 ns = {0: 200 * length, 1: length ** 2 / 100, 2: 200 * length * (3 if len(calls) == 3 else 1),
-                      3: None, 4: 10 * length ** 1.4, 5: length ** 2}[i]
+                      3: None, 4: 10 * length ** 1.4, 5: length ** 2,
+                      6: 3 * length ** 1.5 * (3 if len(calls) == 2 else 1)}[i]
                 out[path] = ns
             return out
-        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcdef"]}
+        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcdefg"]}
         saved, battery.time_each = battery.time_each, time_each
         try:
-            self.assertEqual(battery.suspects("fake", "commonmark", pathlib.Path(self.dir.name), chosen), [1, 3, 4, 5])
+            self.assertEqual(battery.suspects("fake", "commonmark", pathlib.Path(self.dir.name), chosen), [1, 3, 4, 5, 6])
         finally:
             battery.time_each = saved
-        self.assertEqual(calls, [[0, 1, 2, 3, 4, 5], [0, 1, 2, 4, 5], [0, 1, 2, 4], [1, 2, 4]])
+        self.assertEqual(calls, [[0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 4, 5, 6], [0, 1, 2, 4, 6], [1, 2, 4, 6]])
 
     def test_the_scale_phase_from_the_patterns_to_the_counts(self):
         """Four engines that are slow on one word and refuse another."""

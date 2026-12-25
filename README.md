@@ -181,8 +181,8 @@ phase searches beside it, with patterns that nobody chose.
   `time` command, at 4, 16, and 64 KiB. The search is quick, so it decides
   nothing: a busy machine, a compiler that warms up, or a garbage collector
   can mislead it. A pattern whose cost grew faster than length to the power
-  1.3 up to 64 KiB is tried at 256 KiB as well, and it is a suspect if its
-  cost grew that fast again, or if a render failed or took too long at any
+  1.2 up to 64 KiB is tried at 256 KiB as well, and it is a suspect if the
+  power there is above 1.3, or if a render failed or took too long at any
   size.
 - **The suspects are measured again and judged as the worst cases are,** at
   4, 16, 64, 256, and 1,024 KiB, each size in a process of its own, with the

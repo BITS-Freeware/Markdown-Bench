@@ -727,7 +727,8 @@ def patho(argv):
 SCALE_TIMEOUT = 5       # seconds for one document of the search, all its renders
 SCALE_START = 20        # and for a harness to start and read the list
 SCALE_SAMPLES = 1       # timed renders of a document in the search, after the harness's 2 untimed ones
-SCALE_SUSPECT = 1.3     # growth from one size to the next that is looked at again
+SCALE_DOUBT = 1.2       # growth in the search that is tried at a larger size
+SCALE_SUSPECT = 1.3     # growth there, or at SCALE_LONG_NS, that is measured again
 SCALE_LONG_NS = 100e6   # a suspect that takes this long is not searched at a larger size
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
 SCALE_CLEAR = 1.7       # growth over two steps in a row that ends the second measurement
@@ -801,19 +802,27 @@ def suspects(engine, flavor, folder, chosen):
     grew too fast up to the last size they were searched at. Every pattern
     takes SEARCH_SIZES, and one that seems to grow at the last of them takes
     CHECK_SIZE too: a render that something else slowed down does not look
-    slow again there."""
-    left, found, before = list(range(len(chosen["patterns"]))), [], {}
+    slow again there. Growth is taken over the last step and over the last
+    two, whichever is more, so that one slow render at the size between them
+    does not hide it."""
+    left, found, seen = list(range(len(chosen["patterns"]))), [], {}
     for size in (*scale.SEARCH_SIZES, scale.CHECK_SIZE):
         paths = {i: scale_document(folder, chosen, size, i) for i in left}
         times = time_each(engine, flavor, [str(p) for p in paths.values()])
-        now = {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
-        failed = {i for i in left if now[i][1] is None}
-        grew = {i for i in left if i in before and i not in failed
-                and (growth.step(before[i], now[i]) or 0) > SCALE_SUSPECT}
-        gone = failed | {i for i in grew if size == scale.CHECK_SIZE or now[i][1] >= SCALE_LONG_NS}
+        gone, grew = set(), set()
+        for i, path in paths.items():
+            now = (path.stat().st_size, times[str(path)])
+            if now[1] is None:
+                gone.add(i)
+                continue
+            fastest = max((growth.step(before, now) or 0 for before in seen.get(i, [])[-2:]), default=0)
+            seen.setdefault(i, []).append(now)
+            if fastest > SCALE_DOUBT:
+                grew.add(i)
+            if fastest > SCALE_SUSPECT and (size == scale.CHECK_SIZE or now[1] >= SCALE_LONG_NS):
+                gone.add(i)
         found += gone
         left = [i for i in left if i not in gone and (size < scale.SEARCH_SIZES[-1] or i in grew)]
-        before = now
     return sorted(found)
 
 
