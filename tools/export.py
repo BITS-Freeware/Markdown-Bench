@@ -246,7 +246,7 @@ def main(argv):
               "results/scale/*.json. Every sequence of up to 3 pieces of an alphabet (tools/short.py), repeated, and "
               "every piece nested in every other (tools/scale.py). Each pattern is searched at 4, 16, and 64 KiB. One "
               "that failed, or whose cost grew faster than length to the power 1.3 between two sizes, is measured "
-              "again at 16, 64, 256, and 1,024 KiB, each size in a process of its own with 10 s for 2 untimed and 3 "
+              "again at 4, 16, 64, 256, and 1,024 KiB, each size in a process of its own with 10 s for 2 untimed and 3 "
               "timed renders. Only that second measurement is judged, as the worst cases are (see worstcase). linear: "
               "every other pattern. The patterns overlap, so a count is not a weight.")
         write("scale_patterns", [{

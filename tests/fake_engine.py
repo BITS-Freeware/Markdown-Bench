@@ -8,8 +8,9 @@ tested without building any real engine.
 
 A document that contains the word REFUSE makes it stop the way an engine
 with a nesting limit does. In time mode, one that contains HANG makes it
-stop answering, and one that contains SLOW is reported to take a time that
-grows with the square of its length. The engine name "fake-upper" renders headings in
+stop answering. The times it prints are made up, so that no test depends on
+the machine: they grow with a document's length, or with the square of it in
+one that contains SLOW. The engine name "fake-upper" renders headings in
 capitals, which gives the tests a second engine that disagrees.
 """
 import html
@@ -53,13 +54,9 @@ def main():
             text = read(path)
             if "HANG" in text:
                 time.sleep(600)
-            times = []
-            for _ in range(samples):
-                t0 = time.perf_counter_ns()
-                size = len(render(text, upper).encode())
-                times.append(f"{time.perf_counter_ns() - t0:.1f}")
-            if "SLOW" in text:
-                times = [f"{len(text) ** 2 / 100:.1f}"] * samples
+            size = len(render(text, upper).encode())
+            ns = len(text) ** 2 / 100 if "SLOW" in text else 10 * len(text) + 1
+            times = [f"{ns:.1f}"] * samples
             print(f"{path}\t{len(text.encode())}\t{','.join(times)}\t1\t{size}", flush=True)
     elif mode == "once":
         for _ in range(int(rest[1])):

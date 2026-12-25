@@ -420,7 +420,7 @@ class Harness(unittest.TestCase):
         (battery.IN / "scale" / "sets.json").write_text(json.dumps(
             {"commonmark": chosen, "gfm": {"sha256": "2", "patterns": [], "alphabets": []}}))
         saved = scale.SIZES, analyze.RES, analyze.ENGINES
-        scale.SIZES = (16 << 10, 64 << 10, 128 << 10)
+        scale.SIZES = (4 << 10, 16 << 10, 64 << 10)
         analyze.RES, analyze.ENGINES = battery.RES, battery.ENGINES
         summary = {"_meta": {}}
         try:

@@ -30,7 +30,7 @@ LONGEST = 3
 # faster than its length is measured again at SIZES, the way the worst cases
 # are, and only that second measurement counts.
 SEARCH_SIZES = (4 << 10, 16 << 10, 64 << 10)
-SIZES = (16 << 10, 64 << 10, 256 << 10, 1 << 20)
+SIZES = (4 << 10, 16 << 10, 64 << 10, 256 << 10, 1 << 20)
 
 
 def shortest_period(text):
