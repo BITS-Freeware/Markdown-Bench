@@ -435,7 +435,7 @@ class Harness(unittest.TestCase):
             for path, i in zip(paths, calls[-1], strict=True):
                 length = pathlib.Path(path).stat().st_size
                 ns = {0: 200 * length, 1: length ** 2 / 100, 2: 200 * length * (3 if len(calls) == 3 else 1),
-                      3: None, 4: 10 * length ** 1.4, 5: length ** 2,
+                      3: None, 4: 10 * length ** 1.45, 5: length ** 2,
                       6: 3 * length ** 1.5 * (3 if len(calls) == 2 else 1)}[i]
                 out[path] = ns
             return out

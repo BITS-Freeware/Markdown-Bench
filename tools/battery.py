@@ -730,8 +730,8 @@ SCALE_TIMEOUT = 5       # seconds for one document of the search, all its render
 SCALE_START = 20        # and for a harness to start and read the list
 SCALE_SAMPLES = 1       # timed renders of a document in the search, after the harness's 2 untimed ones
 SCALE_DOUBT = 1.2       # growth in the search that gets a second look
-SCALE_SUSPECT = 1.3     # growth there, or at SCALE_LONG_NS, that is measured again
-SCALE_LONG_NS = 100e6   # a suspect that takes this long gets no second look in the search
+SCALE_SUSPECT = 1.4     # growth there, or at SCALE_LONG_NS, that is measured again
+SCALE_LONG_NS = 500e6   # a suspect that takes this long gets no second look in the search
 SCALE_LIMIT = 10        # seconds for one document of the second look and of the second measurement
 SCALE_CLEAR = 1.7       # growth that can end the second measurement early
 
