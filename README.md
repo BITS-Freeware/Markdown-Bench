@@ -184,8 +184,11 @@ phase searches beside it, with patterns that nobody chose.
   size to the next, and still does when a doubtful one is timed again.
 - **Those are measured again and judged as the worst cases are,** at 4, 16,
   64, 256, and 1,024 KiB, each size in a process of its own, with the same
-  slope, the same limit on it, and the same classes. A size may take 10
-  seconds here, not 30, because there can be hundreds of patterns.
+  slope, the same limit on it, and the same classes. There can be hundreds
+  of patterns, so a size may take 10 seconds here, not 30, and a pattern
+  stops once two steps in a row grew faster than length to the power 1.7. A
+  blowup can count as superlinear for that reason, and the report adds the
+  two together.
 - **A pattern joins the worst cases by one rule,** `candidates` in
   `tools/analyze.py`: the cost of engines of at least three families (see
   Every Short Document) grew faster than its length. Whose families they are

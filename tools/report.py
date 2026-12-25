@@ -109,8 +109,9 @@ def scale_section():
         if not mine:
             continue
         out += ["", f"### {title}: Patterns by Result", ""]
-        out += table([("Engine", "engine"), ("Linear", "linear"), ("Of", "patterns"), ("Superlinear", "superlinear"),
-                      ("Blowup", "blowup"), ("Unfinished", "unfinished"), ("Refused", "refused"),
+        out += table([("Engine", "engine"), ("Linear", "linear"), ("Of", "patterns"),
+                      ("Faster than linear", lambda r: r["superlinear"] + r["blowup"]),
+                      ("Unfinished", "unfinished"), ("Refused", "refused"),
                       ("Stack overflow", "stack_overflow"), ("Crash", "crash")], mine)
         chosen = [r for r in patterns if r["flavor"] == flavor and r["qualifies"] == "yes"]
         if chosen:

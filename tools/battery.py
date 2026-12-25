@@ -676,10 +676,10 @@ def error_kind(status, err):
     return "crash"
 
 
-def measure_case(engine, flavor, case, runs, limit=PATHO_TIMEOUT):
+def measure_case(engine, flavor, case, runs, limit=PATHO_TIMEOUT, settled=lambda data: False):
     """One pattern at each of its sizes [(n, path, bytes)], each size in a
     process of its own that may take limit seconds. Stops at the first size
-    that fails."""
+    that fails, or once settled(the rows so far) says so."""
     data = []
     for n, path, size in sorted(runs):
         with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
@@ -696,7 +696,7 @@ def measure_case(engine, flavor, case, runs, limit=PATHO_TIMEOUT):
                "stderr": "" if status == "ok" else r["err"][:400] + " … " + r["err"][-300:],
                "kind": "" if status in ("ok", "timeout") else error_kind(status, r["err"])}
         data.append(row)
-        if status != "ok" or (row["rss_kib"] or 0) > PATHO_RSS_STOP_KIB:
+        if status != "ok" or (row["rss_kib"] or 0) > PATHO_RSS_STOP_KIB or settled(data):
             break  # a larger input will not do better
     return data
 
@@ -727,17 +727,17 @@ def patho(argv):
 
 SCALE_TIMEOUT = 5       # seconds for one document of the search, all its renders
 SCALE_START = 20        # and for a harness to start and read the list
+SCALE_SAMPLES = 1       # timed renders of a document in the search, after the harness's 2 untimed ones
 SCALE_LEAST_NS = 0.5e6  # a render shorter than this says nothing about growth
 SCALE_SUSPECT = 1.3     # growth from one size to the next that is looked at again
-SCALE_CLEAR = 1.7       # growth that needs no second look in the search
-SCALE_SAMPLES = 1       # timed renders of the first look, after the harness's 2 untimed ones
-SCALE_AGAIN = 2         # times that one between the two is timed again there
+SCALE_LONG_NS = 100e6   # a suspect that takes this long is not searched at a larger size
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
+SCALE_CLEAR = 1.7       # growth that ends the second measurement when two steps in a row exceed it
 
 
-def time_each(engine, flavor, paths, samples=PATHO_SAMPLES):
-    """{path: ns, or None where the engine failed}: the fastest render of
-    each document, all in as few processes as possible. A harness prints a
+def time_each(engine, flavor, paths):
+    """{path: ns, or None where the engine failed}: how long each document
+    takes, all in as few processes as possible. A harness prints a
     line for each document as it finishes it, so one that prints nothing for
     SCALE_TIMEOUT is stuck on the next document. That one, or the one a
     harness dies in, is marked, and a new process goes on after it."""
@@ -745,7 +745,7 @@ def time_each(engine, flavor, paths, samples=PATHO_SAMPLES):
     while left:
         with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
             f.write("\n".join(left) + "\n")
-        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, samples)
+        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, SCALE_SAMPLES)
         p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env,
                              start_new_session=True, cwd=str(ROOT))
         lines_out = queue.Queue()
@@ -787,63 +787,57 @@ def step(before, now):
     return math.log(now[1] / before[1]) / math.log(now[0] / before[0])
 
 
-def suspects(engine, flavor, folder, count):
+def clear_growth(data):
+    """Whether the last three sizes of a pattern settle it: all took long
+    enough to tell, and both steps between them are clear. Without this, an
+    engine that is slow on hundreds of patterns would run into the time limit
+    on each of them."""
+    last = [(row["bytes"], row["ns"]) for row in data[-3:]]
+    return len(last) == 3 and all(row["status"] == "ok" for row in data) and last[0][1] >= SCALE_LEAST_NS \
+        and all(step(a, b) > SCALE_CLEAR for a, b in itertools.pairwise(last))
+
+
+def suspects(engine, flavor, folder, chosen):
     """The search: the numbers of the patterns that failed, or whose cost
-    grew too fast from one size to the next. The sizes go up, and a pattern
-    is dropped as soon as it is one. A busy machine can only make a render
-    slower, so unless the growth is clear, a pattern that seems to grow is
-    timed again at both sizes, and the fastest render of each counts."""
-    left, found, before, last = list(range(count)), [], {}, 0
-
-    def measure(size, numbers, samples=PATHO_SAMPLES):
-        paths = {i: folder / f"{size:07d}" / f"{i:05d}.md" for i in numbers}
-        times = time_each(engine, flavor, [str(p) for p in paths.values()], samples)
-        return {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
-
-    for size in scale.SEARCH_SIZES:
-        now = measure(size, left, SCALE_SAMPLES)
-        failed = [i for i in left if now[i][1] is None]
-        steps = {i: step(before[i], now[i]) for i in left if i in before and i not in failed}
-        clear = [i for i, growth in steps.items() if growth > SCALE_CLEAR]
-        unsure = [i for i, growth in steps.items() if SCALE_SUSPECT < growth <= SCALE_CLEAR]
-        for _ in range(SCALE_AGAIN):
-            if not unsure:
-                break
-            for sizes, again in ((before, measure(last, unsure)), (now, measure(size, unsure))):
-                for i, (length, ns) in again.items():
-                    if ns is not None and ns < sizes[i][1]:
-                        sizes[i] = (length, ns)
-            unsure = [i for i in unsure if step(before[i], now[i]) > SCALE_SUSPECT]
-        gone = {*failed, *clear, *unsure}
+    grew too fast up to the last size they were searched at. Every pattern
+    takes SEARCH_SIZES, and one that seems to grow at the last of them takes
+    CHECK_SIZE too: a render that something else slowed down does not look
+    slow again there."""
+    left, found, before = list(range(len(chosen["patterns"]))), [], {}
+    for size in (*scale.SEARCH_SIZES, scale.CHECK_SIZE):
+        paths = {i: scale_document(folder, chosen, size, i) for i in left}
+        times = time_each(engine, flavor, [str(p) for p in paths.values()])
+        now = {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
+        failed = {i for i in left if now[i][1] is None}
+        grew = {i for i in left if i in before and i not in failed and step(before[i], now[i]) > SCALE_SUSPECT}
+        gone = failed | {i for i in grew if size == scale.CHECK_SIZE or now[i][1] >= SCALE_LONG_NS}
         found += gone
-        left = [i for i in left if i not in gone]
-        before, last = now, size
+        left = [i for i in left if i not in gone and (size < scale.SEARCH_SIZES[-1] or i in grew)]
+        before = now
     return sorted(found)
 
 
 def scale_document(folder, chosen, size, i):
     """Write one document of the phase and return its path."""
-    path = folder / f"{size:07d}" / f"{i:05d}.md"
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{size:07d}-{i:05d}.md"
     pattern = chosen["patterns"][i]
     path.write_bytes(scale.document((pattern["open"], pattern["close"]), size).encode("utf-8"))
     return path
 
 
-def scale_engine(engine, flavor, folder, chosen):
-    """folder holds the documents of the search. Those of the second
-    measurement are large, so each is written when its turn comes."""
+def scale_engine(engine, flavor, chosen):
     t0 = time.perf_counter()
-    found = suspects(engine, flavor, folder, len(chosen["patterns"]))
+    with tempfile.TemporaryDirectory(prefix="scale-") as d:
+        found = suspects(engine, flavor, pathlib.Path(d), chosen)
     searched = time.perf_counter() - t0
     print(f"{engine:18} {flavor:10} {len(chosen['patterns'])} patterns searched in {searched:.0f}s, "
           f"measuring {len(found)} again", flush=True)
     runs = {}
     for i in found:
-        with tempfile.TemporaryDirectory(dir=folder) as d:
+        with tempfile.TemporaryDirectory(prefix="scale-") as d:
             paths = {size: scale_document(pathlib.Path(d), chosen, size, i) for size in scale.SIZES}
             runs[i] = measure_case(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()],
-                                   SCALE_LIMIT)
+                                   SCALE_LIMIT, clear_growth)
     seconds = time.perf_counter() - t0
     print(f"{engine:18} {flavor:10} {len(found)} measured again, {seconds:.0f}s in all", flush=True)
     save("scale", engine, flavor, {"set": chosen["sha256"], "search_seconds": searched, "seconds": seconds, "runs": runs})
@@ -857,13 +851,9 @@ def scale_phase(argv):
     pairs = [(e, f) for e in engines for f in ENGINES[e]["flavors"]]
     if opts["resume"]:
         pairs = [(e, f) for e, f in pairs if not (RES / "scale" / f"{e}.{f}.json").exists()]
-    with tempfile.TemporaryDirectory(prefix="scale-") as d:
-        for flavor in {f for _, f in pairs}:
-            for size, i in itertools.product(scale.SEARCH_SIZES, range(len(sets[flavor]["patterns"]))):
-                scale_document(pathlib.Path(d) / flavor, sets[flavor], size, i)
-        # As for the worst cases, growth is a ratio within one engine.
-        with ThreadPoolExecutor(opts["jobs"]) as pool:
-            list(pool.map(lambda p: scale_engine(*p, pathlib.Path(d) / p[1], sets[p[1]]), pairs))
+    # As for the worst cases, growth is a ratio within one engine.
+    with ThreadPoolExecutor(opts["jobs"]) as pool:
+        list(pool.map(lambda p: scale_engine(*p, sets[p[1]]), pairs))
 
 
 # --------------------------------------------------------------------- memory

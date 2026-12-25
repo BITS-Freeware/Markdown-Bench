@@ -383,30 +383,43 @@ class Harness(unittest.TestCase):
         self.assertEqual([pathlib.Path(p).name for p in paths if times[p] is None], ["b.md", "d.md"])
         self.assertEqual(list(times), paths)
 
-    def test_the_search_times_a_pattern_again_before_it_suspects_it(self):
-        """Five patterns: linear, clearly slow, linear but slow once,
-        failing, and a little slow every time."""
+    def test_a_pattern_is_not_run_at_larger_sizes_once_its_growth_is_clear(self):
+        def rows(*ms):
+            return [{"bytes": 4096 * 4 ** i, "ns": m and m * 1e6, "status": "ok" if m else "timeout"} for i, m in enumerate(ms)]
+        self.assertTrue(battery.clear_growth(rows(1, 16, 256)))
+        self.assertTrue(battery.clear_growth(rows(1, 4, 64, 1024)))
+        self.assertFalse(battery.clear_growth(rows(1, 16)))
+        self.assertFalse(battery.clear_growth(rows(1, 4, 64)))       # one step only
+        self.assertFalse(battery.clear_growth(rows(0.1, 1.6, 26)))  # the first is too short to tell
+        self.assertFalse(battery.clear_growth(rows(1, 16, None)))
+        # A pattern that stops here is never judged linear.
+        for ms in ((1, 16, 256), (1, 3, 40, 500)):
+            data = [{**r, "n": r["bytes"], "flavor": "gfm", "rss_kib": 1, "out_bytes": 1} for r in rows(*ms)]
+            self.assertTrue(battery.clear_growth(data))
+            self.assertEqual(analyze.growth(data)["result"], "superlinear")
+
+    def test_the_search_drops_what_does_not_look_slow_again_at_the_next_size(self):
+        """Six patterns: linear, slow, linear but slow once at the last size
+        of the search, failing, a little slow at every size, and slow with
+        renders too long to try a larger size."""
         calls = []
 
-        def time_each(engine, flavor, paths, samples):
-            calls.append(len(paths))
+        def time_each(engine, flavor, paths):
+            calls.append([int(pathlib.Path(p).stem.split("-")[1]) for p in paths])
             out = {}
-            for path in paths:
-                length, pattern = pathlib.Path(path).stat().st_size, int(pathlib.Path(path).stem)
-                ns = length ** {1: 2, 4: 1.5}.get(pattern, 1) * 1000
-                out[path] = None if pattern == 3 else ns * 2 if pattern == 2 and len(calls) == 2 else ns
+            for path, i in zip(paths, calls[-1], strict=True):
+                length = pathlib.Path(path).stat().st_size
+                ns = {0: 200 * length, 1: length ** 2 / 100, 2: 200 * length * (3 if len(calls) == 3 else 1),
+                      3: None, 4: 10 * length ** 1.4, 5: length ** 2}[i]
+                out[path] = ns
             return out
-        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcde"]}
-        folder = pathlib.Path(self.dir.name) / "scale"
-        for size in scale.SEARCH_SIZES:
-            for i in range(5):
-                battery.scale_document(folder, chosen, size, i)
+        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcdef"]}
         saved, battery.time_each = battery.time_each, time_each
         try:
-            self.assertEqual(battery.suspects("fake", "commonmark", folder, 5), [1, 3, 4])
+            self.assertEqual(battery.suspects("fake", "commonmark", pathlib.Path(self.dir.name), chosen), [1, 3, 4, 5])
         finally:
             battery.time_each = saved
-        self.assertEqual(calls, [5, 4, 2, 2, 1, 1, 2])
+        self.assertEqual(calls, [[0, 1, 2, 3, 4, 5], [0, 1, 2, 4, 5], [0, 1, 2, 4], [1, 2, 4]])
 
     def test_the_scale_phase_from_the_patterns_to_the_counts(self):
         """Four engines that are slow on one word and refuse another."""
@@ -544,7 +557,7 @@ class Reports(unittest.TestCase):
         self.assertEqual([(r["families"], r["engines"], r["qualifies"]) for r in data["scale_patterns"]],
                          [(2, ["cmark", "other"], "no"), (1, ["other"], "yes")])
         section = text.split("## Cost Against Length")[1].split("\n## ")[0]
-        self.assertLess(section.index("| cmark | 9 |"), section.index("| other | 8 |"))
+        self.assertLess(section.index("| cmark | 9 | 10 | 1 |"), section.index("| other | 8 | 10 | 2 |"))
         self.assertIn("| `'<'`, then `'>'` | Links | 1 |", section)
         self.assertNotIn("Tabs", section)  # does not qualify, so it is in the dataset only
         self.assertNotIn("## Cost Against Length", self.run_export([])[1])

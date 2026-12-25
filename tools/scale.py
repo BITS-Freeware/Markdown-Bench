@@ -26,10 +26,11 @@ import json
 import short
 
 LONGEST = 3
-# Every pattern is searched at these sizes. One whose cost seems to grow
-# faster than its length is measured again at SIZES, the way the worst cases
-# are, and only that second measurement counts.
+# Every pattern is searched at these sizes, and at CHECK_SIZE when its cost
+# seems to grow faster than its length. One that still does is measured again
+# at SIZES, the way the worst cases are, and only that measurement counts.
 SEARCH_SIZES = (4 << 10, 16 << 10, 64 << 10)
+CHECK_SIZE = 256 << 10
 SIZES = (4 << 10, 16 << 10, 64 << 10, 256 << 10, 1 << 20)
 
 
@@ -96,7 +97,7 @@ def build(target, spec_cm, spec_gfm, fixed=()):
                                   ("gfm", spec_gfm, lambda e: e["tags"])):
         alphabets = short.alphabets(examples, key)
         found = number(alphabets)
-        digest = hashlib.sha256(json.dumps([found, SEARCH_SIZES, SIZES]).encode()).hexdigest()
+        digest = hashlib.sha256(json.dumps([found, SEARCH_SIZES, CHECK_SIZE, SIZES]).encode()).hexdigest()
         sets[flavor] = {"sha256": digest, "alphabets": alphabets, "patterns": [
             {"open": o, "close": c, "fixed": (o * 1000 + c * 1000).rstrip("\n") in known} for o, c in found]}
     (target / "sets.json").write_text(json.dumps(sets))
