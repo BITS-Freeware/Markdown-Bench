@@ -392,8 +392,10 @@ class Harness(unittest.TestCase):
         self.assertFalse(battery.clear_growth(rows(1, 4, 64)))       # one step only
         self.assertFalse(battery.clear_growth(rows(0.1, 1.6, 26)))  # the first is too short to tell
         self.assertFalse(battery.clear_growth(rows(1, 16, None)))
+        self.assertTrue(battery.clear_growth(rows(1, 8.5, 136)))    # 1.54, then 2
+        self.assertFalse(battery.clear_growth(rows(1, 8.5, 75)))    # 1.54, then 1.57
         # A pattern that stops here is never judged linear.
-        for ms in ((1, 16, 256), (1, 3, 40, 500)):
+        for ms in ((1, 16, 256), (1, 8.5, 136), (1, 3, 40, 500), (1, 3, 25.5, 400)):
             data = [{**r, "n": r["bytes"], "flavor": "gfm", "rss_kib": 1, "out_bytes": 1} for r in rows(*ms)]
             self.assertTrue(battery.clear_growth(data))
             self.assertEqual(analyze.growth(data)["result"], "superlinear")

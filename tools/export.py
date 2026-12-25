@@ -247,9 +247,9 @@ def main(argv):
               "every piece nested in every other (tools/scale.py). Each pattern is searched at 4, 16, and 64 KiB, and at "
               "256 KiB if its cost seems to grow faster than length to the power 1.3. A suspect, one that still does or "
               "that failed, is measured again at 4, 16, 64, 256, and 1,024 KiB, each size in a process of its own with "
-              "10 s for 2 untimed and 3 timed renders. A pattern stops once two steps in a row grew faster than 1.7, so "
-              "it can be superlinear here where larger sizes would have made it a blowup. Only that second measurement is "
-              "judged, as the worst cases are (see worstcase). linear: every other pattern. "
+              "10 s for 2 untimed and 3 timed renders. A pattern stops after two steps above 1.5, and above 1.7 taken "
+              "together, so it can be superlinear here where larger sizes would have made it a blowup. Only that second "
+              "measurement is judged, as the worst cases are (see worstcase). linear: every other pattern. "
               "The patterns overlap, so a count is not a weight.")
         write("scale_patterns", [{
             "flavor": f, "open": p["open"], "close": p["close"], "alphabets": p["alphabets"], "families": p["families"],

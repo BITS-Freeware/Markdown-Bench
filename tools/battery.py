@@ -732,7 +732,7 @@ SCALE_LEAST_NS = 0.5e6  # a render shorter than this says nothing about growth
 SCALE_SUSPECT = 1.3     # growth from one size to the next that is looked at again
 SCALE_LONG_NS = 100e6   # a suspect that takes this long is not searched at a larger size
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
-SCALE_CLEAR = 1.7       # growth that ends the second measurement when two steps in a row exceed it
+SCALE_CLEAR = 1.5, 1.7  # growth of each of two steps in a row, and over both, that ends the second measurement
 
 
 def time_each(engine, flavor, paths):
@@ -789,12 +789,14 @@ def step(before, now):
 
 def clear_growth(data):
     """Whether the last three sizes of a pattern settle it: all took long
-    enough to tell, and both steps between them are clear. Without this, an
+    enough to tell, both steps between them are superlinear, and the two
+    together clearly so. Without this, an
     engine that is slow on hundreds of patterns would run into the time limit
     on each of them."""
     last = [(row["bytes"], row["ns"]) for row in data[-3:]]
     return len(last) == 3 and all(row["status"] == "ok" for row in data) and last[0][1] >= SCALE_LEAST_NS \
-        and all(step(a, b) > SCALE_CLEAR for a, b in itertools.pairwise(last))
+        and all(step(a, b) > SCALE_CLEAR[0] for a, b in itertools.pairwise(last)) \
+        and step(last[0], last[2]) > SCALE_CLEAR[1]
 
 
 def suspects(engine, flavor, folder, chosen):
