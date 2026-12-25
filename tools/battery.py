@@ -16,9 +16,7 @@ conformance and short phases goes to results/raw/.
 """
 import gzip
 import hashlib
-import itertools
 import json
-import math
 import os
 import pathlib
 import queue
@@ -39,6 +37,7 @@ ENG = ROOT / "engines"
 IN = ROOT / "inputs"
 RES = ROOT / "results"
 sys.path.insert(0, str(ROOT / "tools"))
+import growth  # noqa: E402
 import scale  # noqa: E402
 from normalize import normalize_html  # noqa: E402
 
@@ -728,11 +727,10 @@ def patho(argv):
 SCALE_TIMEOUT = 5       # seconds for one document of the search, all its renders
 SCALE_START = 20        # and for a harness to start and read the list
 SCALE_SAMPLES = 1       # timed renders of a document in the search, after the harness's 2 untimed ones
-SCALE_LEAST_NS = 0.5e6  # a render shorter than this says nothing about growth
 SCALE_SUSPECT = 1.3     # growth from one size to the next that is looked at again
 SCALE_LONG_NS = 100e6   # a suspect that takes this long is not searched at a larger size
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
-SCALE_CLEAR = 1.5, 1.7  # growth of each of two steps in a row, and over both, that ends the second measurement
+SCALE_CLEAR = 1.7       # growth over two steps in a row that ends the second measurement
 
 
 def time_each(engine, flavor, paths):
@@ -779,24 +777,23 @@ def time_each(engine, flavor, paths):
     return out
 
 
-def step(before, now):
-    """How fast cost grew between two sizes of a pattern, each (bytes, ns): 1
-    is linear, and 0 says that the larger took too little time to tell."""
-    if now[1] < SCALE_LEAST_NS or now[0] <= before[0]:
-        return 0
-    return math.log(now[1] / before[1]) / math.log(now[0] / before[0])
-
-
 def clear_growth(data):
-    """Whether the last three sizes of a pattern settle it: all took long
-    enough to tell, both steps between them are superlinear, and the two
-    together clearly so. Without this, an
-    engine that is slow on hundreds of patterns would run into the time limit
-    on each of them."""
-    last = [(row["bytes"], row["ns"]) for row in data[-3:]]
-    return len(last) == 3 and all(row["status"] == "ok" for row in data) and last[0][1] >= SCALE_LEAST_NS \
-        and all(step(a, b) > SCALE_CLEAR[0] for a, b in itertools.pairwise(last)) \
-        and step(last[0], last[2]) > SCALE_CLEAR[1]
+    """Whether the sizes of a pattern so far settle that its cost grows faster
+    than its length. They must already be judged superlinear, last step
+    included. Then they settle it when the last two steps are superlinear, and
+    clearly so together, or when the next size, four times as long, could not
+    finish in time at that growth. Without this, an engine that is slow on
+    hundreds of patterns would run into the time limit on each of them."""
+    if data[-1]["status"] != "ok":
+        return False
+    points = [(row["bytes"], row["ns"]) for row in data]
+    slope, tail = growth.slopes(points)
+    if min(slope or 0, tail or 0) <= growth.SUPERLINEAR:
+        return False
+    if points[-1][1] * 4 ** growth.SUPERLINEAR * (2 + PATHO_SAMPLES) > SCALE_LIMIT * 1e9:
+        return True
+    last = [p for p in points if p[1] >= growth.LEAST_NS][-3:]
+    return len(last) == 3 and growth.step(*last[:2]) > growth.SUPERLINEAR and growth.step(last[0], last[2]) > SCALE_CLEAR
 
 
 def suspects(engine, flavor, folder, chosen):
@@ -811,7 +808,8 @@ def suspects(engine, flavor, folder, chosen):
         times = time_each(engine, flavor, [str(p) for p in paths.values()])
         now = {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
         failed = {i for i in left if now[i][1] is None}
-        grew = {i for i in left if i in before and i not in failed and step(before[i], now[i]) > SCALE_SUSPECT}
+        grew = {i for i in left if i in before and i not in failed
+                and (growth.step(before[i], now[i]) or 0) > SCALE_SUSPECT}
         gone = failed | {i for i in grew if size == scale.CHECK_SIZE or now[i][1] >= SCALE_LONG_NS}
         found += gone
         left = [i for i in left if i not in gone and (size < scale.SEARCH_SIZES[-1] or i in grew)]

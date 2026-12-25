@@ -188,9 +188,10 @@ phase searches beside it, with patterns that nobody chose.
   4, 16, 64, 256, and 1,024 KiB, each size in a process of its own, with the
   same slope, the same limit on it, and the same classes. There can be
   hundreds of them, so a size may take 10 seconds here, not 30, and a
-  pattern stops once its growth is clear: two steps in a row above 1.5, the
-  limit, and above 1.7 taken together. A blowup can count as superlinear for
-  that reason, and the report adds the two together.
+  pattern stops once it is judged superlinear and its growth is clear: the
+  last two steps are above the limit, and above 1.7 taken together, or the
+  next size could not finish in time at that growth. A blowup can count as
+  superlinear for that reason, and the report adds the two together.
 - **A pattern joins the worst cases by one rule,** `candidates` in
   `tools/analyze.py`: the cost of engines of at least three families (see
   Every Short Document) grew faster than its length. Whose families they are
@@ -218,7 +219,8 @@ phase searches beside it, with patterns that nobody chose.
   patterns for cost against length.
 - `tools/battery.py PHASE [ENGINE...]`: runs a phase; `run_all.sh` runs
   them all.
-- `tools/normalize.py`: the HTML normalizer.
+- `tools/normalize.py`: the HTML normalizer; `tools/growth.py`: the slope
+  that worst cases and cost against length are judged on.
 - `tools/analyze.py`, `tools/export.py`, and `tools/report.py`: turn the raw
   results into `results/summary.json`, the datasets in `results/export/`,
   and the tables in `results/REPORT.md`.

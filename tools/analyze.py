@@ -18,6 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
 sys.path.insert(0, str(ROOT / "tools"))
 import battery as B  # noqa: E402
+import growth  # noqa: E402
 from battery import ENGINES  # noqa: E402
 
 MIB = 1024 * 1024
@@ -29,10 +30,6 @@ FLAVORS = ("commonmark", "gfm")
 # otherwise miss the first threshold). Other builds of one engine never vote.
 VOTE_CM, VOTE_GFM = 0.99, 0.90
 REFERENCE = {"commonmark": "cmark", "gfm": "cmark-gfm"}
-# Worst cases: time is fitted against input size on a log-log scale over the
-# sizes that took at least this long; a slope above SUPERLINEAR is reported.
-FIT_MIN_NS = 0.5e6
-SUPERLINEAR = 1.5
 # Short documents: with fewer independent families of voters than this, one
 # standing alone cannot be told from an even split. Cost against length: a
 # pattern that is slow in this many families is not one engine's own affair.
@@ -305,17 +302,6 @@ def throughput(summary):
 
 # ---------------------------------------------------------------- pathological
 
-def fit_slope(points):
-    """Least-squares slope of log(time) against log(bytes)."""
-    if len(points) < 2:
-        return None
-    xs = [math.log(b) for b, _ in points]
-    ys = [math.log(t) for _, t in points]
-    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
-    den = sum((x - mx) ** 2 for x in xs)
-    return sum((x - mx) * (y - my) for x, y in zip(xs, ys, strict=True)) / den if den else None
-
-
 def classify(row, limit=B.PATHO_TIMEOUT):
     """ok; superlinear (fitted growth above n^1.5); blowup (timed out, and
     either was already growing faster than n^1.5 or would have finished well
@@ -326,30 +312,23 @@ def classify(row, limit=B.PATHO_TIMEOUT):
         status, err = row["failure"]["status"], row["failure"]["stderr"].lower()
         if status == "timeout":
             pace = row["linear_pace_ms"]
-            if (row["slope"] or 0) > SUPERLINEAR or (pace is not None and 5 * pace < 1000 * limit / 2):
+            if (row["slope"] or 0) > growth.SUPERLINEAR or (pace is not None and 5 * pace < 1000 * limit / 2):
                 return "blowup"
             return "unfinished"
         # battery.py judges the whole error text when the run fails.
         return row["failure"].get("kind") or B.error_kind(status, err)
-    if row["slope"] is not None and row["slope"] > SUPERLINEAR:
+    if row["slope"] is not None and row["slope"] > growth.SUPERLINEAR:
         return "superlinear"
     return "ok"
 
 
-def growth(runs, limit=B.PATHO_TIMEOUT):
+def outcome(runs, limit=B.PATHO_TIMEOUT):
     """What the runs of one pattern on one engine say (battery.measure_case):
     how its cost grew, the largest size it finished, and its classify()."""
     runs = sorted(runs, key=lambda r: r["n"])
     ok = [r for r in runs if r["status"] == "ok" and r["ns"]]
     bad = [r for r in runs if r["status"] != "ok"]
-    pts = [(r["bytes"], r["ns"]) for r in ok if r["ns"] >= FIT_MIN_NS]
-    slope = fit_slope(pts)
-    tail = (math.log(ok[-1]["ns"] / ok[-2]["ns"]) / math.log(ok[-1]["bytes"] / ok[-2]["bytes"])
-            if len(ok) >= 2 and ok[-1]["ns"] >= FIT_MIN_NS and ok[-1]["bytes"] != ok[-2]["bytes"] else None)
-    # A curve that bends upward shows in its last step before it shows in
-    # the fit over every size.
-    if slope is not None and tail is not None and len(pts) >= 3 and tail > slope:
-        slope = (slope + tail) / 2
+    slope, tail = growth.slopes([(r["bytes"], r["ns"]) for r in ok])
     last = ok[-1] if ok else None
     rss0 = ok[0]["rss_kib"] if ok and ok[0].get("rss_kib") else None
     row = {"flavor": runs[0]["flavor"],
@@ -377,7 +356,7 @@ def patho(summary):
         cases = {}
         for r in d:
             cases.setdefault((r["case"], r["flavor"]), []).append(r)
-        summary.setdefault(engine, {})["patho"] = {case: growth(runs) for (case, _), runs in cases.items()}
+        summary.setdefault(engine, {})["patho"] = {case: outcome(runs) for (case, _), runs in cases.items()}
 
 
 # ------------------------------------------------------- cost against length
@@ -412,7 +391,7 @@ def scale(summary):
             raise SystemExit(f"cost against length: {', '.join(stale)} ran an older set for {flavor}; run the phase again")
         slow = {}
         for engine, d in ran.items():
-            judged = {int(i): growth(runs, B.SCALE_LIMIT) for i, runs in d["runs"].items()}
+            judged = {int(i): outcome(runs, B.SCALE_LIMIT) for i, runs in d["runs"].items()}
             results = {"ok": len(chosen["patterns"]) - len(judged)}
             for i, row in judged.items():
                 results[row["result"]] = results.get(row["result"], 0) + 1

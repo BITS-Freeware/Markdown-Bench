@@ -6,6 +6,7 @@ nothing: where a tool needs an engine, tests/fake_engine.py stands in.
 import contextlib
 import doctest
 import io
+import itertools
 import json
 import pathlib
 import re
@@ -20,6 +21,7 @@ import analyze  # noqa: E402
 import battery  # noqa: E402
 import check_env  # noqa: E402
 import export  # noqa: E402
+import growth  # noqa: E402
 import normalize  # noqa: E402
 import prepare  # noqa: E402
 import report  # noqa: E402
@@ -72,9 +74,9 @@ class Consensus(unittest.TestCase):
 class WorstCases(unittest.TestCase):
     def test_slope_of_linear_and_quadratic_growth(self):
         sizes = (1000, 4000, 16000, 64000)
-        self.assertAlmostEqual(analyze.fit_slope([(n, 50 * n) for n in sizes]), 1.0)
-        self.assertAlmostEqual(analyze.fit_slope([(n, 0.5 * n * n) for n in sizes]), 2.0)
-        self.assertIsNone(analyze.fit_slope([(1000, 5)]))
+        self.assertAlmostEqual(growth.fit_slope([(n, 50 * n) for n in sizes]), 1.0)
+        self.assertAlmostEqual(growth.fit_slope([(n, 0.5 * n * n) for n in sizes]), 2.0)
+        self.assertIsNone(growth.fit_slope([(1000, 5)]))
 
     def row(self, slope=1.0, failure=None, pace=None):
         return {"slope": slope, "failure": failure, "linear_pace_ms": pace}
@@ -392,13 +394,19 @@ class Harness(unittest.TestCase):
         self.assertFalse(battery.clear_growth(rows(1, 4, 64)))       # one step only
         self.assertFalse(battery.clear_growth(rows(0.1, 1.6, 26)))  # the first is too short to tell
         self.assertFalse(battery.clear_growth(rows(1, 16, None)))
+        # 300 ms at this growth is 2.4 s or more at the next size, five times.
+        self.assertTrue(battery.clear_growth(rows(30, 300)))
+        self.assertFalse(battery.clear_growth(rows(100, 300)))
+        self.assertFalse(battery.clear_growth(rows(10, 40, 400)))   # not judged superlinear yet
+        self.assertFalse(battery.clear_growth(rows(20, 200)))
+        self.assertFalse(battery.clear_growth(rows(300)))
         self.assertTrue(battery.clear_growth(rows(1, 8.5, 136)))    # 1.54, then 2
         self.assertFalse(battery.clear_growth(rows(1, 8.5, 75)))    # 1.54, then 1.57
         # A pattern that stops here is never judged linear.
-        for ms in ((1, 16, 256), (1, 8.5, 136), (1, 3, 40, 500), (1, 3, 25.5, 400)):
+        for ms in ((1, 16, 256), (1, 8.5, 136), (1, 3, 40, 500), (1, 3, 25.5, 400), (30, 300)):
             data = [{**r, "n": r["bytes"], "flavor": "gfm", "rss_kib": 1, "out_bytes": 1} for r in rows(*ms)]
             self.assertTrue(battery.clear_growth(data))
-            self.assertEqual(analyze.growth(data)["result"], "superlinear")
+            self.assertEqual(analyze.outcome(data)["result"], "superlinear")
 
     def test_the_search_drops_what_does_not_look_slow_again_at_the_next_size(self):
         """Six patterns: linear, slow, linear but slow once at the last size
@@ -452,6 +460,7 @@ class Harness(unittest.TestCase):
         self.assertEqual((mine["patterns"], mine["measured"]), (3, 2))
         self.assertEqual(mine["results"], {"ok": 1, "superlinear": 1, "refused": 1})
         self.assertAlmostEqual(mine["rows"][1]["slope"], 2, places=2)
+        self.assertEqual([b // a for a, b in itertools.pairwise(battery.scale.SIZES)], [4] * (len(battery.scale.SIZES) - 1))
         found = summary["_meta"]["scale"]["commonmark"]["found"]
         self.assertEqual(list(found), [1])
         self.assertEqual((found[1]["families"], found[1]["alphabets"], found[1]["qualifies"]), (4, ["Words"], True))
