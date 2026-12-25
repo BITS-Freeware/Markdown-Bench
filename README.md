@@ -298,8 +298,13 @@ rendered HTML), or `results/disagreements.md` (which quotes it). The
   About two thirds of the documents are one plain paragraph.
 - **Standing alone needs the others to agree.** A fault that two unrelated
   engines share is a split, and is left out. A family is what the projects
-  say of themselves; engines can share code or ideas without saying so, and
-  the smaller a family's side of the vote, the easier it is to stand alone.
+  say of themselves; engines can share code or ideas without saying so.
+- **The family list can decide a whole column.** The more relatives an
+  engine has, the fewer voters judge it, and the easier it is to stand
+  alone. This weighs most in GFM, which has eight voters: five are in cmark's
+  family, so three judge each of its members. One link in the list,
+  micromark's to cmark-gfm, moves 160 GFM documents from the splits to the
+  ones on which a family stands apart, all in the autolink alphabet.
 - **Output only.** Only HTML rendering is compared. Source positions,
   syntax trees, streaming, and extension APIs are out of scope.
 - **The toolchain is not fully fixed.** Rust, Go, Node, Python, Ruby, Maven,

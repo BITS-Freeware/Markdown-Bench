@@ -180,8 +180,9 @@ def short(summary):
         sets = [{"name": a["name"], "examples": a["examples"], "pieces": a["pieces"], "documents": len(a["documents"])}
                 for a in chosen["alphabets"]]
         for engine in ran:
-            summary[engine][flavor]["short"] = {"failed": ran[engine]["failed"], "seconds": ran[engine]["seconds"],
-                                                "alphabets": {a["name"]: {} for a in sets}}
+            summary.setdefault(engine, {}).setdefault(flavor, {})["short"] = {
+                "failed": ran[engine]["failed"], "seconds": ran[engine]["seconds"],
+                "alphabets": {a["name"]: {} for a in sets}}
         for form in ("canonical", "strict"):
             judged = [judge({e: d[form][i] for e, d in ran.items()}, voters, family) for i in range(chosen["count"])]
             for row, alphabet in zip(sets, chosen["alphabets"], strict=True):

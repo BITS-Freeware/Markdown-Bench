@@ -105,8 +105,14 @@ RELATIVES = [
     ("flexmark-java", "commonmark-java", "a fork"),
     ("league-commonmark", "commonmark.js", "based on it"),
     ("markdown-it-py", "markdown-it", "a port"),
-    ("markdown-rs", "micromark", "a sibling project"),
+    ("micromark", "cmark-gfm", "follows how cmark and cmark-gfm work, confirmed with tests"),
+    ("markdown-rs", "micromark", "a sibling project, which follows the same two parsers"),
 ]
+# cmark and commonmark.js are not linked. Each project calls the other a
+# reference implementation of the specification, but neither says that it was
+# forked from, ported from, based on, or written to match the other. (With
+# the pinned versions, linking them would change the verdict on one short
+# document, in GFM, for two engines without a vote.)
 
 
 def families(engines=None, relatives=None):

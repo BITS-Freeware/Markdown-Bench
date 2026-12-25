@@ -307,6 +307,20 @@ class Harness(unittest.TestCase):
         self.assertIn("'# a\\n'", lines)
         self.assertNotIn("gfm", summary["_meta"]["short"])
 
+    def test_an_engine_with_short_results_and_no_conformance_is_still_counted(self):
+        ran = {e: {"failed": 0, "seconds": 1, "canonical": ["x"], "strict": ["x"]} for e in "abcd"}
+        chosen = {"count": 1, "alphabets": [{"name": "Tabs", "examples": 2, "pieces": ["\t"], "documents": [0]}]}
+        summary = {"_meta": {"voters": {"commonmark": ["a", "b", "c"], "gfm": []}}, "a": {"commonmark": {}}, "b": {}}
+        saved = analyze.load_short, battery.families
+        analyze.load_short = lambda flavor: (chosen, ran) if flavor == "commonmark" else (None, {})
+        battery.families = lambda: {e: e for e in ran}
+        try:
+            analyze.short(summary)
+        finally:
+            analyze.load_short, battery.families = saved
+        for engine in ran:
+            self.assertEqual(summary[engine]["commonmark"]["short"]["alphabets"]["Tabs"]["canonical"], {"judged": 1, "alone": 0})
+
     def test_an_engine_without_a_flavor_is_unsupported(self):
         status, _ = battery.convert("fake-upper", "gfm", "tiny")
         self.assertEqual(status, "unsupported")
