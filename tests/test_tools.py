@@ -376,12 +376,7 @@ class Harness(unittest.TestCase):
     def test_the_search_goes_on_past_a_document_that_hangs_or_fails(self):
         self.write_list("tiny", {"a.md": "a\n", "b.md": "HANG\n", "c.md": "c\n", "d.md": "REFUSE\n", "e.md": "e\n"})
         paths = battery.lines("tiny")
-        saved = battery.SCALE_START, battery.SCALE_TIMEOUT
-        battery.SCALE_START, battery.SCALE_TIMEOUT = 20, 1
-        try:
-            times = battery.time_each("fake", "commonmark", paths)
-        finally:
-            battery.SCALE_START, battery.SCALE_TIMEOUT = saved
+        times = battery.time_each("fake", "commonmark", paths, limit=1)
         self.assertEqual([pathlib.Path(p).name for p in paths if times[p] is None], ["b.md", "d.md"])
         self.assertEqual(list(times), paths)
 
@@ -427,32 +422,30 @@ class Harness(unittest.TestCase):
             self.assertEqual((analyze.outcome(data)["result"], len(data), len(left)), (result, sizes, 0), name)
             self.assertEqual(asked, [list(scale.SIZES), [*scale.SIZES, scale.FAR_SIZE]][:len(runs)], name)
 
-    def test_the_search_drops_what_does_not_look_slow_again_at_the_next_size(self):
-        """Eight patterns: linear, slow, linear but slow once at the last size
+    def test_the_search_drops_what_does_not_look_slow_a_second_time(self):
+        """Seven patterns: linear, slow, linear but slow once at the last size
         of the search, failing, a little slow at every size, slow with renders
-        too long to try a larger size, and slow with one render slower yet, at
-        a size that would hide the growth after it, and linear but for a jump
-        at the largest size."""
+        too long for a second look, and slow with one render slower yet, at a
+        size that would hide the growth after it."""
         calls = []
 
-        def time_each(engine, flavor, paths):
+        def time_each(engine, flavor, paths, *_):
             calls.append([int(pathlib.Path(p).stem.split("-")[1]) for p in paths])
             out = {}
             for path, i in zip(paths, calls[-1], strict=True):
                 length = pathlib.Path(path).stat().st_size
                 ns = {0: 200 * length, 1: length ** 2 / 100, 2: 200 * length * (3 if len(calls) == 3 else 1),
                       3: None, 4: 10 * length ** 1.4, 5: length ** 2,
-                      6: 3 * length ** 1.5 * (3 if len(calls) == 2 else 1),
-                      7: 200 * length * {3: 1.4, 4: 2.2}.get(len(calls), 1)}[i]
+                      6: 3 * length ** 1.5 * (3 if len(calls) == 2 else 1)}[i]
                 out[path] = ns
             return out
-        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcdefgh"]}
+        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcdefg"]}
         saved, battery.time_each = battery.time_each, time_each
         try:
             self.assertEqual(battery.suspects("fake", "commonmark", pathlib.Path(self.dir.name), chosen), [1, 3, 4, 5, 6])
         finally:
             battery.time_each = saved
-        self.assertEqual(calls, [[0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 4, 5, 6, 7], [0, 1, 2, 4, 6, 7], [1, 2, 4, 6, 7]])
+        self.assertEqual(calls, [[0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 4, 5, 6], [0, 1, 2, 4, 6], *[[1, 2, 4, 6]] * 2])
 
     def test_the_scale_phase_from_the_patterns_to_the_counts(self):
         """Four engines that are slow on one word and refuse another."""

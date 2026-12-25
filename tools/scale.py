@@ -26,8 +26,8 @@ import json
 import short
 
 LONGEST = 3
-# Every pattern is searched at these sizes, and at CHECK_SIZE when its cost
-# seems to grow faster than its length. One that still does is measured again
+# Every pattern is searched at these sizes, and again up to CHECK_SIZE when its
+# cost seems to grow faster than its length. If it still does, it is measured
 # at SIZES, the way the worst cases are, and only that measurement counts.
 # Each size is four times the one before, which battery.clear_growth relies on.
 SEARCH_SIZES = (4 << 10, 16 << 10, 64 << 10)

@@ -729,24 +729,24 @@ def patho(argv):
 SCALE_TIMEOUT = 5       # seconds for one document of the search, all its renders
 SCALE_START = 20        # and for a harness to start and read the list
 SCALE_SAMPLES = 1       # timed renders of a document in the search, after the harness's 2 untimed ones
-SCALE_DOUBT = 1.2       # growth in the search that is tried at a larger size
+SCALE_DOUBT = 1.2       # growth in the search that gets a second look
 SCALE_SUSPECT = 1.3     # growth there, or at SCALE_LONG_NS, that is measured again
-SCALE_LONG_NS = 100e6   # a suspect that takes this long is not searched at a larger size
-SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
+SCALE_LONG_NS = 100e6   # a suspect that takes this long gets no second look in the search
+SCALE_LIMIT = 10        # seconds for one document of the second look and of the second measurement
 SCALE_CLEAR = 1.7       # growth that can end the second measurement early
 
 
-def time_each(engine, flavor, paths):
-    """{path: ns, or None where the engine failed}: how long each document
-    takes, all in as few processes as possible. A harness prints a
+def time_each(engine, flavor, paths, samples=SCALE_SAMPLES, limit=SCALE_TIMEOUT):
+    """{path: ns, or None where the engine failed}: the fastest render of
+    each document, all in as few processes as possible. A harness prints a
     line for each document as it finishes it, so one that prints nothing for
-    SCALE_TIMEOUT is stuck on the next document. That one, or the one a
+    limit seconds is stuck on the next document. That one, or the one a
     harness dies in, is marked, and a new process goes on after it."""
     out, left = {}, list(paths)
     while left:
         with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
             f.write("\n".join(left) + "\n")
-        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, SCALE_SAMPLES)
+        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, samples)
         p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env,
                              start_new_session=True, cwd=str(ROOT))
         lines_out = queue.Queue()
@@ -757,7 +757,7 @@ def time_each(engine, flavor, paths):
             to.put(None)
         reader = threading.Thread(target=read, daemon=True)
         reader.start()
-        done, wait = 0, SCALE_START + SCALE_TIMEOUT
+        done, wait = 0, SCALE_START + limit
         while True:
             try:
                 line = lines_out.get(timeout=wait)
@@ -769,7 +769,7 @@ def time_each(engine, flavor, paths):
             parts = line.decode("utf-8", "replace").rstrip("\n").split("\t")
             if len(parts) == 5 and done < len(left) and parts[0] == left[done]:
                 out[parts[0]] = min(float(x) for x in parts[2].split(","))
-                done, wait = done + 1, SCALE_TIMEOUT
+                done, wait = done + 1, limit
         p.wait()
         reader.join()
         p.stdout.close()
@@ -795,33 +795,34 @@ def clear_growth(data):
 
 def suspects(engine, flavor, folder, chosen):
     """The search: the numbers of the patterns that failed, or whose cost
-    grew too fast up to the last size they were searched at. Every pattern
-    takes SEARCH_SIZES, and one that seems to grow at the last of them takes
-    CHECK_SIZE too: a render that something else slowed down does not look
-    slow again there. Growth is taken over the last step and over the last
-    two, whichever is more, so that one slow render at the size between them
-    does not hide it. At CHECK_SIZE the last step alone does not count: a
-    garbage collector often makes one step look slow, and seldom two."""
-    left, found, seen = list(range(len(chosen["patterns"]))), [], {}
-    for size in (*scale.SEARCH_SIZES, scale.CHECK_SIZE):
-        paths = {i: scale_document(folder, chosen, size, i) for i in left}
-        times = time_each(engine, flavor, [str(p) for p in paths.values()])
-        gone, grew = set(), set()
-        for i, path in paths.items():
-            now = (path.stat().st_size, times[str(path)])
+    seems to grow too fast. Every pattern is rendered at SEARCH_SIZES, and
+    its growth is taken over the last step and over the last two, whichever
+    is more, so that one slow render at the size between them does not hide
+    it. One that seems to grow at the last of them gets a second look, with
+    more samples, at two sizes far apart: a garbage collector or another
+    process makes single renders look slow, and seldom several of them."""
+    found, seen = [], {}
+
+    def look(size, numbers, *how):
+        paths = {i: scale_document(folder, chosen, size, i) for i in numbers}
+        times = time_each(engine, flavor, [str(p) for p in paths.values()], *how)
+        return {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
+
+    left = list(range(len(chosen["patterns"])))
+    for size in scale.SEARCH_SIZES:
+        grew = {}
+        for i, now in look(size, left).items():
             if now[1] is None:
-                gone.add(i)
+                found.append(i)
                 continue
-            earlier = seen.get(i, [])
-            earlier = earlier[:-1] if size == scale.CHECK_SIZE else earlier[-2:]
-            fastest = max((growth.step(before, now) or 0 for before in earlier), default=0)
+            grew[i] = max((growth.step(before, now) or 0 for before in seen.get(i, [])[-2:]), default=0)
             seen.setdefault(i, []).append(now)
-            if fastest > SCALE_DOUBT:
-                grew.add(i)
-            if fastest > SCALE_SUSPECT and (size == scale.CHECK_SIZE or now[1] >= SCALE_LONG_NS):
-                gone.add(i)
-        found += gone
-        left = [i for i in left if i not in gone and (size < scale.SEARCH_SIZES[-1] or i in grew)]
+            if grew[i] > SCALE_SUSPECT and now[1] >= SCALE_LONG_NS:
+                found.append(i)
+        left = [i for i in left if i not in set(found)]
+    left = [i for i in left if grew[i] > SCALE_DOUBT]
+    near, far = (look(size, left, PATHO_SAMPLES, SCALE_LIMIT) for size in (scale.SEARCH_SIZES[1], scale.CHECK_SIZE))
+    found += [i for i in left if None in (near[i][1], far[i][1]) or (growth.step(near[i], far[i]) or 0) > SCALE_SUSPECT]
     return sorted(found)
 
 
