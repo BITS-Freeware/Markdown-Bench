@@ -730,11 +730,12 @@ SCALE_START = 20        # and for a harness to start and read the list
 SCALE_LEAST_NS = 0.5e6  # a render shorter than this says nothing about growth
 SCALE_SUSPECT = 1.3     # growth from one size to the next that is looked at again
 SCALE_CLEAR = 1.7       # growth that needs no second look in the search
+SCALE_SAMPLES = 1       # timed renders of the first look, after the harness's 2 untimed ones
 SCALE_AGAIN = 2         # times that one between the two is timed again there
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
 
 
-def time_each(engine, flavor, paths):
+def time_each(engine, flavor, paths, samples=PATHO_SAMPLES):
     """{path: ns, or None where the engine failed}: the fastest render of
     each document, all in as few processes as possible. A harness prints a
     line for each document as it finishes it, so one that prints nothing for
@@ -744,7 +745,7 @@ def time_each(engine, flavor, paths):
     while left:
         with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
             f.write("\n".join(left) + "\n")
-        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, PATHO_SAMPLES)
+        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, samples)
         p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env,
                              start_new_session=True, cwd=str(ROOT))
         lines_out = queue.Queue()
@@ -794,13 +795,13 @@ def suspects(engine, flavor, folder, count):
     timed again at both sizes, and the fastest render of each counts."""
     left, found, before, last = list(range(count)), [], {}, 0
 
-    def measure(size, numbers):
+    def measure(size, numbers, samples=PATHO_SAMPLES):
         paths = {i: folder / f"{size:07d}" / f"{i:05d}.md" for i in numbers}
-        times = time_each(engine, flavor, [str(p) for p in paths.values()])
+        times = time_each(engine, flavor, [str(p) for p in paths.values()], samples)
         return {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
 
     for size in scale.SEARCH_SIZES:
-        now = measure(size, left)
+        now = measure(size, left, SCALE_SAMPLES)
         failed = [i for i in left if now[i][1] is None]
         steps = {i: step(before[i], now[i]) for i in left if i in before and i not in failed}
         clear = [i for i, growth in steps.items() if growth > SCALE_CLEAR]

@@ -388,7 +388,7 @@ class Harness(unittest.TestCase):
         failing, and a little slow every time."""
         calls = []
 
-        def time_each(engine, flavor, paths):
+        def time_each(engine, flavor, paths, samples):
             calls.append(len(paths))
             out = {}
             for path in paths:
