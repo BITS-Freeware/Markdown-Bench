@@ -800,7 +800,8 @@ def suspects(engine, flavor, folder, chosen):
     CHECK_SIZE too: a render that something else slowed down does not look
     slow again there. Growth is taken over the last step and over the last
     two, whichever is more, so that one slow render at the size between them
-    does not hide it."""
+    does not hide it. At CHECK_SIZE the last step alone does not count: a
+    garbage collector often makes one step look slow, and seldom two."""
     left, found, seen = list(range(len(chosen["patterns"]))), [], {}
     for size in (*scale.SEARCH_SIZES, scale.CHECK_SIZE):
         paths = {i: scale_document(folder, chosen, size, i) for i in left}
@@ -811,7 +812,9 @@ def suspects(engine, flavor, folder, chosen):
             if now[1] is None:
                 gone.add(i)
                 continue
-            fastest = max((growth.step(before, now) or 0 for before in seen.get(i, [])[-2:]), default=0)
+            earlier = seen.get(i, [])
+            earlier = earlier[:-1] if size == scale.CHECK_SIZE else earlier[-2:]
+            fastest = max((growth.step(before, now) or 0 for before in earlier), default=0)
             seen.setdefault(i, []).append(now)
             if fastest > SCALE_DOUBT:
                 grew.add(i)
