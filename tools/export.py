@@ -109,6 +109,28 @@ def main(argv):
           "sets: real = 800 READMEs from PyPI and npm; prose_* = book chapters in English, Chinese, Japanese, "
           "and Russian; heldout_* = READMEs and changelogs from crates.io that no setting was chosen on.")
 
+    # ----------------------------------------------------- short documents
+    if meta.get("short"):
+        write("short_documents", [{
+            "flavor": f, "alphabet": a["name"], "examples": a["examples"], "pieces": a["pieces"], "documents": a["documents"],
+            **{f"{form}_{kind}": a[form][kind] for form in ("canonical", "strict") for kind in ("agreed", "apart", "split")}}
+            for f, sets in meta["short"].items() for a in sets["alphabets"]],
+            "results/short/*.json: every document of up to 4 of the 7 commonest pieces of a specification section's "
+            "examples, and of 5 of the 5 commonest (tools/short.py), rendered by every engine and compared after "
+            "normalization. agreed: every voting engine gives the same HTML. apart: one voter, or voters of one "
+            "family (tools/battery.py, RELATIVES), depart and all the others agree. split: any other division; "
+            "these are left out of short_engines. The alphabets overlap, so the rows do not add up.")
+        write("short_engines", [{
+            "engine": name(e), "votes": "yes" if e in sets["voters"] else "no", "flavor": f, "alphabet": a["name"],
+            "documents": a["documents"],
+            **{f"{form}_{k}": get(s[e], f, "short", "alphabets", a["name"], form, k)
+               for form in ("canonical", "strict") for k in ("judged", "alone")}}
+            for f, sets in meta["short"].items() for e in engines if get(s[e], f, "short") for a in sets["alphabets"]],
+            "results/short/*.json. judged: documents on which all voters outside the engine's family agree. alone: "
+            "those of them the engine renders in another way. Standing alone is not the same as being wrong: the "
+            "voters can share a mistake, and the specification leaves some inputs open. There is no total, because "
+            "the alphabets overlap and their sizes are not weights.")
+
     # ---------------------------------------------------------- throughput
     def t(e, f, setname, key="mib_s"):
         return get(s[e], f, "timing", setname, key)

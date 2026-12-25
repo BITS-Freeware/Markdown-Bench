@@ -5,12 +5,13 @@ all speaking one protocol, so every phase treats engines alike.
   python3 tools/battery.py score [ENGINE...]         score the kept HTML again (after a normalizer change)
   python3 tools/battery.py timing [--rounds N] [--resume] [--set NAME] [--redo] [ENGINE...]
   python3 tools/battery.py patho [--jobs N] [ENGINE...]
+  python3 tools/battery.py short [--jobs N] [--resume] [ENGINE...]
   python3 tools/battery.py memory [ENGINE...]
   python3 tools/battery.py startup [ENGINE...]
   python3 tools/battery.py instructions [ENGINE...]
 
 Results go to results/<phase>/<engine>.<flavor>.json; the raw HTML of the
-conformance phase goes to results/raw/.
+conformance and short phases goes to results/raw/.
 """
 import gzip
 import hashlib
@@ -90,6 +91,43 @@ ENGINES = {
     "zmark-wasm-baseline": E(NODE, "Rust→wasm (Node)", of="zmark"),
 }
 # An entry whose harness is not built is skipped (the baseline builds are optional).
+
+# Relatives: an engine, the engine it comes from, and what its own project
+# says about that. Two forks of one engine can share a fault, and each would
+# then keep the other from standing alone, so the `short` phase judges an
+# engine by the voters outside its family (see families). Only what a project
+# says of itself counts: likeness in the results is what is being measured.
+RELATIVES = [
+    ("cmark-gfm", "cmark", "a fork"),
+    ("comrak", "cmark-gfm", "modeled on its code as closely as possible at first"),
+    ("zmark", "cmark", "written to render CommonMark byte for byte like it"),
+    ("commonmark-java", "commonmark.js", "started as a port"),
+    ("flexmark-java", "commonmark-java", "a fork"),
+    ("league-commonmark", "commonmark.js", "based on it"),
+    ("markdown-it-py", "markdown-it", "a port"),
+    ("micromark", "cmark-gfm", "follows how cmark and cmark-gfm work, confirmed with tests"),
+    ("markdown-rs", "micromark", "a sibling project, which follows the same two parsers"),
+]
+# cmark and commonmark.js are not linked. Each project calls the other a
+# reference implementation of the specification, but neither says that it was
+# forked from, ported from, based on, or written to match the other. (With
+# the pinned versions, linking them would change the verdict on one short
+# document, in GFM, for two engines without a vote.)
+
+
+def families(engines=None, relatives=None):
+    """{engine: the name of its family}. A family is every engine linked by
+    RELATIVES, and the other builds of each."""
+    engines = ENGINES if engines is None else engines
+    parent = {a: b for a, b, _ in (RELATIVES if relatives is None else relatives)}
+    out = {}
+    for engine, e in engines.items():
+        name = e["of"] or engine
+        while name in parent:
+            name = parent[name]
+        out[engine] = name
+    return out
+
 
 # How each harness sets its engine up, in words, for the report. The rule:
 # CommonMark flavor is the engine's strict CommonMark mode; GFM flavor adds
@@ -261,10 +299,14 @@ def norm_strict(text):
     return normalize_html(text.replace("\r\n", "\n").replace("\r", "\n"))
 
 
-def digest(r):
+def digest(r, form=norm):
     if isinstance(r, dict):
         return "error"
-    return hashlib.sha1(norm(r).encode("utf-8", "replace")).hexdigest()[:20]
+    return hashlib.sha1(form(r).encode("utf-8", "replace")).hexdigest()[:20]
+
+
+def digest_strict(r):
+    return digest(r, norm_strict)
 
 
 def convert(engine, flavor, listname, timeout=1800):
@@ -405,6 +447,62 @@ def score(argv):
     for engine in engines:
         for flavor in ENGINES[engine]["flavors"]:
             score_one(engine, flavor)
+            if (IN / "short" / "sets.json").exists():
+                score_short(engine, flavor, short_sets()[flavor])
+
+
+# ------------------------------------------------------------ short documents
+
+def short_sets():
+    return json.loads((IN / "short" / "sets.json").read_text())
+
+
+def convert_short(engine, flavor, chosen):
+    """Render every short document. The lists are short, so a document that
+    stops an engine costs one restart for each document left in its list."""
+    t0, outs = time.perf_counter(), []
+    for listname in chosen["lists"]:
+        status, part = convert(engine, flavor, listname)
+        if status == "unsupported":
+            return
+        outs += part
+    data = {"set": chosen["sha256"], "seconds": time.perf_counter() - t0, "outputs": outs}
+    with gzip.open(raw_path(engine, flavor, "short"), "wt", encoding="utf-8", compresslevel=5) as f:
+        json.dump(data, f)
+    print(f"{engine:18} {flavor:10} {len(outs)} short documents in {data['seconds']:.0f}s", flush=True)
+
+
+def score_short(engine, flavor, chosen):
+    """Digest the kept HTML of the short documents. Who stands alone is
+    worked out in analyze.py, once every engine has run."""
+    raw = load_raw(engine, flavor, "short")
+    if raw is None:
+        return
+    if raw["set"] != chosen["sha256"]:
+        raise SystemExit(f"{engine} {flavor}: the short documents have changed since this engine ran; "
+                         "run the short phase again")
+    outs = raw["outputs"]
+    with ProcessPoolExecutor(3) as pool:
+        data = {"set": raw["set"], "seconds": raw["seconds"], "failed": sum(isinstance(o, dict) for o in outs),
+                "canonical": list(pool.map(digest, outs, chunksize=1000)),
+                "strict": list(pool.map(digest_strict, outs, chunksize=1000))}
+    save("short", engine, flavor, data)
+
+
+def short(argv):
+    opts, engines = options(argv, jobs=3, resume=False)
+    sets = short_sets()
+    (RES / "raw").mkdir(parents=True, exist_ok=True)
+    (RES / "short").mkdir(parents=True, exist_ok=True)
+    (RES / "short" / "_sets.json").write_text(json.dumps(sets))
+    pairs = [(e, f) for e in engines for f in ENGINES[e]["flavors"]]
+    if opts["resume"]:
+        pairs = [(e, f) for e, f in pairs if not (RES / "short" / f"{e}.{f}.json").exists()]
+    # Nothing is timed for the report, so engines may share the machine.
+    with ThreadPoolExecutor(opts["jobs"]) as pool:
+        list(pool.map(lambda p: convert_short(*p, sets[p[1]]), pairs))
+    for engine, flavor in pairs:
+        score_short(engine, flavor, sets[flavor])
 
 
 # --------------------------------------------------------------------- timing
@@ -687,7 +785,7 @@ def instructions(argv):
             save("instructions", engine, flavor, data)
 
 
-PHASES = {"conformance": conformance, "score": score, "timing": timing, "patho": patho,
+PHASES = {"conformance": conformance, "score": score, "timing": timing, "patho": patho, "short": short,
           "memory": memory, "startup": startup, "instructions": instructions}
 
 if __name__ == "__main__":

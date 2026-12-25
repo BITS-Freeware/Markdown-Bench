@@ -33,7 +33,11 @@ An engine needs a way to render one document to HTML in memory, a released
 version to pin, and a harness that speaks the protocol at the top of any
 existing harness (`convert`, `time`, and `once`). Add it to `ENGINES` and
 `SETTINGS` in `tools/battery.py`, pin it in the language's lockfile, run
-`python3 tools/settings_page.py`, and add a row to `REVIEW.md`.
+`python3 tools/settings_page.py`, and add a row to `REVIEW.md`. If its own
+project says it is a fork or a port of an engine here, is based on one, or was
+written to match one, add it to `RELATIVES` in `tools/battery.py` too: relatives
+do not judge each other on the short documents. A maintainer who finds a
+relation there wrong or missing can correct it like any setting.
 
 ## Changing the Tools
 

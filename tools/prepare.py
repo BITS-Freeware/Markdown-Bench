@@ -21,6 +21,8 @@
   ladder/        self-contained READMEs, shuffled, joined to 4 KiB ... 4 MiB
   small/         tiny documents: comment-sized inputs for per-call latency
   patho/         worst-case inputs at four sizes each
+  short/         every short document over the pieces the specification's own
+                 examples use most (short.py has the rule)
 Every list file names absolute paths, one per line.
 
   python3 tools/prepare.py [--cmark PATH_TO_cmark-bench]
@@ -32,9 +34,13 @@ import random
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import short  # noqa: E402
+
 IN = ROOT / "inputs"
 FENCE = "`" * 32
 SENTINEL = "zqxsentinelqxz"
@@ -348,8 +354,11 @@ def main():
                             "flavor": "gfm" if name in gfm_only else "commonmark"}
     (patho / "meta.json").write_text(json.dumps(meta, indent=1))
     lst("patho", paths)
+
+    counts = short.build(IN / "short", cm, gfm)
     print("spec-cm", len(cm), "spec-gfm", len(gfm), "regress-cm", len(regress), "real", len(real),
-          "self-contained", len(closed), "patho cases", len(cases))
+          "self-contained", len(closed), "patho cases", len(cases),
+          "short", *(f"{flavor} {count}" for flavor, count in counts.items()))
 
 
 if __name__ == "__main__":
