@@ -178,17 +178,19 @@ phase searches beside it, with patterns that nobody chose.
   by as many of another, as in `[[[…]]]`. A sequence that is another one
   repeated or turned is the same pattern.
 - **Every engine is searched on every pattern,** through the harness's
-  `time` command, at 4, 16, and 64 KiB. The search is quick and a busy
-  machine can mislead it, so it decides nothing. It picks the patterns that
-  failed, or whose cost grew faster than length to the power 1.3 from one
-  size to the next, and still does when a doubtful one is timed again.
-- **Those are measured again and judged as the worst cases are,** at 4, 16,
-  64, 256, and 1,024 KiB, each size in a process of its own, with the same
-  slope, the same limit on it, and the same classes. There can be hundreds
-  of patterns, so a size may take 10 seconds here, not 30, and a pattern
-  stops once two steps in a row grew faster than length to the power 1.7. A
-  blowup can count as superlinear for that reason, and the report adds the
-  two together.
+  `time` command, at 4, 16, and 64 KiB. The search is quick, so it decides
+  nothing: a busy machine, a compiler that warms up, or a garbage collector
+  can mislead it. A pattern whose cost grew faster than length to the power
+  1.3 up to 64 KiB is tried at 256 KiB as well, and it is a suspect if its
+  cost grew that fast again, or if a render failed or took too long at any
+  size.
+- **The suspects are measured again and judged as the worst cases are,** at
+  4, 16, 64, 256, and 1,024 KiB, each size in a process of its own, with the
+  same slope, the same limit on it, and the same classes. There can be
+  hundreds of them, so a size may take 10 seconds here, not 30, and a
+  pattern stops once two steps in a row grew faster than length to the power
+  1.7. A blowup can count as superlinear for that reason, and the report
+  adds the two together.
 - **A pattern joins the worst cases by one rule,** `candidates` in
   `tools/analyze.py`: the cost of engines of at least three families (see
   Every Short Document) grew faster than its length. Whose families they are
