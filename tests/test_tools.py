@@ -384,7 +384,8 @@ class Harness(unittest.TestCase):
         self.assertEqual(list(times), paths)
 
     def test_the_search_times_a_pattern_again_before_it_suspects_it(self):
-        """Four patterns: linear, slow, linear but slow once, and failing."""
+        """Five patterns: linear, clearly slow, linear but slow once,
+        failing, and a little slow every time."""
         calls = []
 
         def time_each(engine, flavor, paths):
@@ -392,20 +393,20 @@ class Harness(unittest.TestCase):
             out = {}
             for path in paths:
                 length, pattern = pathlib.Path(path).stat().st_size, int(pathlib.Path(path).stem)
-                ns = length * 1000 if pattern != 1 else length ** 2
-                out[path] = None if pattern == 3 else ns * 9 if pattern == 2 and len(calls) == 2 else ns
+                ns = length ** {1: 2, 4: 1.5}.get(pattern, 1) * 1000
+                out[path] = None if pattern == 3 else ns * 2 if pattern == 2 and len(calls) == 2 else ns
             return out
-        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcd"]}
+        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcde"]}
         folder = pathlib.Path(self.dir.name) / "scale"
         for size in scale.SEARCH_SIZES:
-            for i in range(4):
+            for i in range(5):
                 battery.scale_document(folder, chosen, size, i)
         saved, battery.time_each = battery.time_each, time_each
         try:
-            self.assertEqual(battery.suspects("fake", "commonmark", folder, 4), [1, 3])
+            self.assertEqual(battery.suspects("fake", "commonmark", folder, 5), [1, 3, 4])
         finally:
             battery.time_each = saved
-        self.assertEqual(calls, [4, 3, 2, 2, 1, 1, 2])
+        self.assertEqual(calls, [5, 4, 2, 2, 1, 1, 2])
 
     def test_the_scale_phase_from_the_patterns_to_the_counts(self):
         """Four engines that are slow on one word and refuse another."""

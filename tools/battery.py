@@ -725,11 +725,12 @@ def patho(argv):
 
 # ------------------------------------------------------- cost against length
 
-SCALE_TIMEOUT = 10      # seconds for one document of the search, all its renders
+SCALE_TIMEOUT = 5       # seconds for one document of the search, all its renders
 SCALE_START = 20        # and for a harness to start and read the list
 SCALE_LEAST_NS = 0.5e6  # a render shorter than this says nothing about growth
 SCALE_SUSPECT = 1.3     # growth from one size to the next that is looked at again
-SCALE_AGAIN = 2         # times that a pattern that seems to grow is timed again in the search
+SCALE_CLEAR = 1.7       # growth that needs no second look in the search
+SCALE_AGAIN = 2         # times that one between the two is timed again there
 SCALE_LIMIT = 10        # seconds for one size of the second measurement, all its renders
 
 
@@ -777,19 +778,20 @@ def time_each(engine, flavor, paths):
     return out
 
 
-def grew(before, now):
-    """Whether cost grew faster than SCALE_SUSPECT between two sizes of a
-    pattern, each (bytes, ns)."""
-    return now[1] >= SCALE_LEAST_NS and now[0] > before[0] and \
-        math.log(now[1] / before[1]) / math.log(now[0] / before[0]) > SCALE_SUSPECT
+def step(before, now):
+    """How fast cost grew between two sizes of a pattern, each (bytes, ns): 1
+    is linear, and 0 says that the larger took too little time to tell."""
+    if now[1] < SCALE_LEAST_NS or now[0] <= before[0]:
+        return 0
+    return math.log(now[1] / before[1]) / math.log(now[0] / before[0])
 
 
 def suspects(engine, flavor, folder, count):
     """The search: the numbers of the patterns that failed, or whose cost
     grew too fast from one size to the next. The sizes go up, and a pattern
     is dropped as soon as it is one. A busy machine can only make a render
-    slower, so a pattern that seems to grow is timed again, at both sizes, and
-    the fastest render of each counts."""
+    slower, so unless the growth is clear, a pattern that seems to grow is
+    timed again at both sizes, and the fastest render of each counts."""
     left, found, before, last = list(range(count)), [], {}, 0
 
     def measure(size, numbers):
@@ -800,17 +802,20 @@ def suspects(engine, flavor, folder, count):
     for size in scale.SEARCH_SIZES:
         now = measure(size, left)
         failed = [i for i in left if now[i][1] is None]
-        fast = [i for i in left if i in before and i not in failed and grew(before[i], now[i])]
+        steps = {i: step(before[i], now[i]) for i in left if i in before and i not in failed}
+        clear = [i for i, growth in steps.items() if growth > SCALE_CLEAR]
+        unsure = [i for i, growth in steps.items() if SCALE_SUSPECT < growth <= SCALE_CLEAR]
         for _ in range(SCALE_AGAIN):
-            if not fast:
+            if not unsure:
                 break
-            for sizes, again in ((before, measure(last, fast)), (now, measure(size, fast))):
+            for sizes, again in ((before, measure(last, unsure)), (now, measure(size, unsure))):
                 for i, (length, ns) in again.items():
                     if ns is not None and ns < sizes[i][1]:
                         sizes[i] = (length, ns)
-            fast = [i for i in fast if grew(before[i], now[i])]
-        found += failed + fast
-        left = [i for i in left if i not in {*failed, *fast}]
+            unsure = [i for i in unsure if step(before[i], now[i]) > SCALE_SUSPECT]
+        gone = {*failed, *clear, *unsure}
+        found += gone
+        left = [i for i in left if i not in gone]
         before, last = now, size
     return sorted(found)
 

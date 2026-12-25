@@ -181,7 +181,7 @@ phase searches beside it, with patterns that nobody chose.
   `time` command, at 4, 16, and 64 KiB. The search is quick and a busy
   machine can mislead it, so it decides nothing. It picks the patterns that
   failed, or whose cost grew faster than length to the power 1.3 from one
-  size to the next.
+  size to the next, and still does when a doubtful one is timed again.
 - **Those are measured again and judged as the worst cases are,** at 16, 64,
   256, and 1,024 KiB, each size in a process of its own, with the same
   slope, the same limit on it, and the same classes. A size may take 10
