@@ -445,7 +445,7 @@ class Harness(unittest.TestCase):
             self.assertEqual(battery.suspects("fake", "commonmark", pathlib.Path(self.dir.name), chosen), [1, 3, 4, 5, 6])
         finally:
             battery.time_each = saved
-        self.assertEqual(calls, [[0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 4, 5, 6], [0, 1, 2, 4, 6], *[[1, 2, 4, 6]] * 2])
+        self.assertEqual(calls, [[0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 4, 5, 6], [0, 1, 2, 4, 5, 6], *[[1, 2, 4, 6]] * 2])
 
     def test_the_scale_phase_from_the_patterns_to_the_counts(self):
         """Four engines that are slow on one word and refuse another."""
