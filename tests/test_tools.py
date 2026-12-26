@@ -6,6 +6,7 @@ nothing: where a tool needs an engine, tests/fake_engine.py stands in.
 import contextlib
 import doctest
 import io
+import itertools
 import json
 import pathlib
 import re
@@ -20,9 +21,11 @@ import analyze  # noqa: E402
 import battery  # noqa: E402
 import check_env  # noqa: E402
 import export  # noqa: E402
+import growth  # noqa: E402
 import normalize  # noqa: E402
 import prepare  # noqa: E402
 import report  # noqa: E402
+import scale  # noqa: E402
 import short  # noqa: E402
 
 FAKE = [sys.executable, "-I", str(ROOT / "tests" / "fake_engine.py")]
@@ -71,15 +74,15 @@ class Consensus(unittest.TestCase):
 class WorstCases(unittest.TestCase):
     def test_slope_of_linear_and_quadratic_growth(self):
         sizes = (1000, 4000, 16000, 64000)
-        self.assertAlmostEqual(analyze.fit_slope([(n, 50 * n) for n in sizes]), 1.0)
-        self.assertAlmostEqual(analyze.fit_slope([(n, 0.5 * n * n) for n in sizes]), 2.0)
-        self.assertIsNone(analyze.fit_slope([(1000, 5)]))
+        self.assertAlmostEqual(growth.fit_slope([(n, 50 * n) for n in sizes]), 1.0)
+        self.assertAlmostEqual(growth.fit_slope([(n, 0.5 * n * n) for n in sizes]), 2.0)
+        self.assertIsNone(growth.fit_slope([(1000, 5)]))
 
     def row(self, slope=1.0, failure=None, pace=None):
         return {"slope": slope, "failure": failure, "linear_pace_ms": pace}
 
     def failure(self, status, stderr="", kind=None):
-        return {"status": status, "stderr": stderr, "kind": kind}
+        return {"status": status, "stderr": stderr, "kind": kind, "limit": battery.PATHO_TIMEOUT}
 
     def test_classes(self):
         limit_ms = 1000 * battery.PATHO_TIMEOUT
@@ -223,6 +226,79 @@ class StandingAlone(unittest.TestCase):
         self.assertLessEqual({e for child, parent, _ in battery.RELATIVES for e in (child, parent)}, set(battery.ENGINES))
 
 
+class CostAgainstLength(unittest.TestCase):
+    """The patterns of the scale phase (tools/scale.py) and what they show."""
+
+    def test_a_pattern_is_the_same_one_repeated_or_turned(self):
+        self.assertEqual(scale.shortest_period("ababab"), "ab")
+        self.assertEqual(scale.shortest_period("aba"), "aba")
+        self.assertEqual(scale.turned("ba"), scale.turned("ab"))
+        self.assertNotEqual(scale.turned("aab"), scale.turned("abb"))
+
+    def test_patterns_are_every_sequence_and_every_nesting_once(self):
+        self.assertEqual(scale.patterns(["[", "a"]),
+                         [("[", ""), ("a", ""), ("[a", ""), ("[[a", ""), ("[aa", ""), ("[", "a"), ("a", "[")])
+
+    def test_a_run_followed_by_a_run_of_the_same_character_is_one_pattern(self):
+        self.assertEqual(scale.patterns(["*", "**"]), [("*", "")])
+
+    def test_a_document_fits_its_size_and_ends_in_a_line_ending(self):
+        for pattern in (("[a", ""), ("[", "]"), ("a\n", ""), ("é", "")):
+            text = scale.document(pattern, 1000)
+            self.assertTrue(980 < len(text.encode("utf-8")) <= 1000 and text.endswith("\n"), pattern)
+        self.assertEqual(scale.document(("[", "]"), 7), "[[[]]]\n")
+        self.assertEqual(scale.document(("[", "]"), 1), "[]\n")
+
+    def test_a_pattern_of_two_alphabets_is_measured_once_and_counted_in_both(self):
+        alphabets = [{"pieces": ["a", "b"]}, {"pieces": ["b", "a"]}]
+        found = scale.number(alphabets)
+        self.assertEqual(len(found), len(set(found)))
+        self.assertEqual(sorted(alphabets[0]["patterns"]), sorted(alphabets[1]["patterns"]))
+
+    def test_patterns_of_the_fixed_list_are_marked(self):
+        examples = [{"markdown": "[a\n", "section": "Links"}, {"markdown": "[a]\n", "section": "Links"}]
+        with tempfile.TemporaryDirectory() as d:
+            counts = scale.build(pathlib.Path(d), examples, [], [lambda n: "[a" * n + "\n"])
+            sets = json.loads((pathlib.Path(d) / "sets.json").read_text())
+        chosen = sets["commonmark"]["patterns"]
+        self.assertEqual(counts, {"commonmark": len(chosen), "gfm": 0})
+        self.assertEqual([p["open"] + p["close"] for p in chosen if p["fixed"]], ["[a"])
+
+    def test_a_pattern_of_the_fixed_list_is_marked_whichever_way_it_is_turned(self):
+        """The list and an alphabet can start the same endless text at
+        different places, and the list can add a final line ending."""
+        for pieces, generate, marked in (
+                (["a["], lambda n: "[a" * n, ["a["]),
+                (["a["], lambda n: "[a" * n + "\n", ["a["]),
+                (["\na"], lambda n: "a\n" * n, ["\na"]),
+                (["\na  "], lambda n: "a  \n" * n, ["\na  "]),
+                (["a["], lambda n: "a[a[" * n, ["a["]),
+                (["[", "]"], lambda n: "[" * n + "]" * n, ["[]"]),
+                (["&", "\n"], lambda n: "&" * n, ["&"]),    # and not "&" with as many line endings after it
+                (["a["], lambda n: "x" + "[a" * n, []),
+                (["a["], lambda n: "[a", []),
+                (["[", "]"], lambda n: "]" * n + "[" * n, ["]["])):
+            saved, scale.short.alphabets = scale.short.alphabets, \
+                lambda examples, key, pieces=pieces: [{"name": "One", "pieces": pieces}] if examples else []
+            try:
+                with tempfile.TemporaryDirectory() as d:
+                    scale.build(pathlib.Path(d), [{}], [], [generate])
+                    chosen = json.loads((pathlib.Path(d) / "sets.json").read_text())["commonmark"]["patterns"]
+            finally:
+                scale.short.alphabets = saved
+            self.assertEqual([p["open"] + p["close"] for p in chosen if p["fixed"]], marked, generate(2))
+
+    def test_the_fixed_list_takes_the_first_pattern_that_is_slow_in_enough_families(self):
+        def found(**families):
+            return {int(k[1:]): {"families": n, "fixed": k in ("p5",)} for k, n in families.items()}
+        alphabets = [{"patterns": [0, 1, 2]}, {"patterns": [5, 2]}]
+        self.assertEqual(analyze.candidates(alphabets, {}), set())
+        self.assertEqual(analyze.candidates(alphabets, found(p0=2, p1=2)), set())
+        self.assertEqual(analyze.candidates(alphabets, found(p0=2, p1=3, p2=9)), {1, 2})
+        # The first one is on the list already, so the alphabet adds nothing.
+        self.assertEqual(analyze.candidates(alphabets[1:], found(p5=3, p2=9)), set())
+
+
 class Harness(unittest.TestCase):
     """The driver against the stand-in engine, in a scratch directory."""
 
@@ -321,6 +397,128 @@ class Harness(unittest.TestCase):
         for engine in ran:
             self.assertEqual(summary[engine]["commonmark"]["short"]["alphabets"]["Tabs"]["canonical"], {"judged": 1, "alone": 0})
 
+    def test_the_search_goes_on_past_a_document_that_hangs_or_fails(self):
+        self.write_list("tiny", {"a.md": "a\n", "b.md": "HANG\n", "c.md": "c\n", "d.md": "REFUSE\n", "e.md": "e\n"})
+        paths = battery.lines("tiny")
+        times = battery.time_each("fake", "commonmark", paths, limit=1)
+        self.assertEqual([pathlib.Path(p).name for p in paths if times[p] is None], ["b.md", "d.md"])
+        self.assertEqual(list(times), paths)
+
+    def rows(self, *ms, sizes=None):
+        """What measure_case returns for a pattern that takes ms at each size."""
+        sizes = sizes or [4096 * 4 ** i for i in range(len(ms))]
+        return [{"n": n, "bytes": n, "ns": t and t * 1e6, "status": "ok" if t else "timeout", "flavor": "gfm", "stderr": "",
+                 "out_bytes": 1, "rss_kib": 1} for n, t in zip(sizes, ms, strict=True)]
+
+    def test_a_pattern_is_not_run_at_larger_sizes_once_its_growth_is_clear(self):
+        # 300 ms at this growth is over 2 s at the next size, five times.
+        for ms in ((25, 300), (1, 20, 300), (1, 2, 20, 400)):
+            self.assertTrue(battery.clear_growth(self.rows(*ms)), ms)
+            # A pattern that stops here is never judged linear.
+            self.assertEqual(analyze.outcome(self.rows(*ms))["result"], "superlinear")
+        self.assertFalse(battery.clear_growth(self.rows(1, 16)))         # the next size can finish
+        self.assertFalse(battery.clear_growth(self.rows(75, 300)))       # linear
+        self.assertFalse(battery.clear_growth(self.rows(30, 300)))       # superlinear by too little
+        self.assertFalse(battery.clear_growth(self.rows(300)))
+        self.assertFalse(battery.clear_growth(self.rows(25, 300, None)))
+        # A harness that ends well without a time settles nothing.
+        silent = [{**row, "status": "ok"} for row in self.rows(1, 20, None, 6000)]
+        self.assertFalse(battery.clear_growth(silent[:3]))
+        self.assertTrue(battery.clear_growth(silent))
+
+    def test_a_close_verdict_is_measured_again_and_at_a_larger_size(self):
+        one_slow, linear = (1, 4, 16, 64, 1000), (1, 4, 17, 65, 256)
+        for name, runs, result, sizes in (
+                ("linear", [linear], "ok", 5),
+                ("slow once", [one_slow, (*linear, 1024)], "ok", 6),
+                ("one jump", [one_slow, (*one_slow, 4000)], "ok", 6),
+                ("slow", [(0.05, 0.46, 4.2, 39, 357), (0.05, 0.46, 4.2, 39, 357, 3300)], "superlinear", 6),
+                ("slow, and too slow for the last size", [(0.05, 0.46, 4.2, 39, 357), (0.05, 0.46, 4.2, 39, 357, None)],
+                 "superlinear", 5),
+                ("clear", [(25, 300)], "superlinear", 2),
+                ("timed out", [(1, 20, 240, None)], "blowup", 4),
+                ("out of time, and linear", [(15, 60, 240, None), (1000,)], "ok", 4),
+                ("out of time twice, and slow", [(15, 60, 240, None), (None,)], "blowup", 4),
+                ("out of time twice, and unclear", [(60, 240, 960, None), (None,)], "unfinished", 4)):
+            left, asked = [self.rows(*ms, sizes=[scale.SIZES[3]] if len(ms) == 1 else None) for ms in runs], []
+
+            def measure_case(engine, flavor, case, sizes, *_, left=left, asked=asked):
+                asked.append([size for size, _, _ in sizes])
+                return left.pop(0)
+            saved, battery.measure_case = battery.measure_case, measure_case
+            try:
+                data = battery.measure_suspect("fake", "gfm", 0, lambda size: pathlib.Path(__file__))
+            finally:
+                battery.measure_case = saved
+            self.assertEqual((analyze.outcome(data)["result"], len(data), len(left)), (result, sizes, 0), name)
+            second = [scale.SIZES[3]] if name.startswith("out") else [*scale.SIZES, scale.FAR_SIZE]
+            self.assertEqual(asked, [list(scale.SIZES), second][:len(runs)], name)
+
+    def test_the_search_drops_what_does_not_look_slow_a_second_time(self):
+        """Eight patterns: linear, slow, linear but slow once at the last size
+        of the search, failing, a little slow at every size, slow with renders
+        too long for a second look, slow with one render slower yet, at a size
+        that would hide the growth after it, and slow with both looks at that
+        size slowed down."""
+        calls, samples = [], []
+
+        def time_each(engine, flavor, paths, count, *_):
+            samples.append(count)
+            calls.append([int(pathlib.Path(p).stem.split("-")[1]) for p in paths])
+            out = {}
+            for path, i in zip(paths, calls[-1], strict=True):
+                length = pathlib.Path(path).stat().st_size
+                ns = {0: 200 * length, 1: length ** 2 / 100, 2: 200 * length * (3 if len(calls) == 3 else 1),
+                      3: None, 4: 10 * length ** 1.45, 5: length ** 2,
+                      6: 3 * length ** 1.5 * (3 if len(calls) == 2 else 1),
+                      7: length ** 2 / 100 * (6 if len(calls) in (2, 4) else 1)}[i]
+                out[path] = ns
+            return out
+        chosen = {"patterns": [{"open": p, "close": ""} for p in "abcdefgh"]}
+        saved, battery.time_each = battery.time_each, time_each
+        try:
+            self.assertEqual(battery.suspects("fake", "commonmark", pathlib.Path(self.dir.name), chosen),
+                             [1, 3, 4, 5, 6, 7])
+        finally:
+            battery.time_each = saved
+        self.assertEqual(calls, [[*range(8)], *[[0, 1, 2, 4, 5, 6, 7]] * 2, *[[1, 2, 4, 6, 7]] * 2])
+        # A small document is quick, so its time is easily too long, and that hides growth.
+        self.assertEqual(samples, [3, 3, 1, 3, 3])
+
+    def test_the_scale_phase_from_the_patterns_to_the_counts(self):
+        """Four engines that are slow on one word and refuse another."""
+        for name in ("fake-b", "fake-c"):
+            battery.ENGINES[name] = battery.E(FAKE, "Python")
+        pieces = ["ok", "SLOW", "REFUSE"]
+        patterns = [{"open": p, "close": "", "fixed": False} for p in pieces]
+        chosen = {"sha256": "1", "patterns": patterns, "alphabets": [
+            {"name": "Words", "examples": 2, "pieces": pieces, "patterns": [0, 1, 2]}]}
+        (battery.IN / "scale").mkdir()
+        (battery.IN / "scale" / "sets.json").write_text(json.dumps(
+            {"commonmark": chosen, "gfm": {"sha256": "2", "patterns": [], "alphabets": []}}))
+        saved = scale.SIZES, scale.FAR_SIZE, analyze.RES, analyze.ENGINES
+        scale.SIZES, scale.FAR_SIZE = (4 << 10, 16 << 10, 64 << 10), 256 << 10
+        analyze.RES, analyze.ENGINES = battery.RES, battery.ENGINES
+        summary = {"_meta": {}}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                battery.PHASES["scale"](["--jobs", "2"])
+                battery.PHASES["scale"](["--resume"])
+            analyze.scale(summary)
+            (battery.RES / "scale" / "_sets.json").write_text(json.dumps({"commonmark": {**chosen, "sha256": "0"}}))
+            with self.assertRaises(SystemExit):
+                analyze.scale({"_meta": {}})
+        finally:
+            scale.SIZES, scale.FAR_SIZE, analyze.RES, analyze.ENGINES = saved
+        mine = summary["fake"]["commonmark"]["scale"]
+        self.assertEqual((mine["patterns"], mine["measured"]), (3, 2))
+        self.assertEqual(mine["results"], {"ok": 1, "superlinear": 1, "refused": 1})
+        self.assertAlmostEqual(mine["rows"][1]["slope"], 2, places=2)
+        self.assertEqual([b // a for a, b in itertools.pairwise((*scale.SIZES, scale.FAR_SIZE))], [4] * len(scale.SIZES))
+        found = summary["_meta"]["scale"]["commonmark"]["found"]
+        self.assertEqual(list(found), [1])
+        self.assertEqual((found[1]["families"], found[1]["alphabets"], found[1]["qualifies"]), (4, ["Words"], True))
+
     def test_an_engine_without_a_flavor_is_unsupported(self):
         status, _ = battery.convert("fake-upper", "gfm", "tiny")
         self.assertEqual(status, "unsupported")
@@ -408,6 +606,26 @@ class Reports(unittest.TestCase):
         self.assertIn("not the same as being wrong", section)
         self.assertNotIn("total |", section.lower())
         self.assertNotIn("## Every Short Document", self.run_export([])[1])
+
+    def test_cost_against_length_keeps_the_battery_order(self):
+        summary = self.summary()
+        summary["_meta"]["scale"] = {"commonmark": {"patterns": 10, "families": 2, "found": {
+            "3": {"open": "[|", "close": "", "fixed": False, "engines": ["cmark", "other"], "families": 2, "alphabets": ["Links", "Tabs"]},
+            "4": {"open": "<", "close": ">", "fixed": False, "engines": ["other"], "families": 1, "alphabets": ["Links"],
+                  "qualifies": True}}}}
+        for engine, slow in (("cmark", 1), ("other", 2)):
+            summary[engine]["commonmark"]["scale"] = {
+                "patterns": 10, "measured": 4, "results": {"ok": 10 - slow, "superlinear": slow}, "seconds": 3.2}
+        data, text = self.run_export([], summary)
+        self.assertEqual([(r["engine"], r["linear"], r["superlinear"], r["crash"]) for r in data["scale_engines"]],
+                         [("cmark", 9, 1, 0), ("other", 8, 2, 0)])
+        self.assertEqual([(r["families"], r["engines"], r["qualifies"]) for r in data["scale_patterns"]],
+                         [(2, ["cmark", "other"], "no"), (1, ["other"], "yes")])
+        section = text.split("## Cost Against Length")[1].split("\n## ")[0]
+        self.assertLess(section.index("| cmark | 9 | 10 | 1 |"), section.index("| other | 8 | 10 | 2 |"))
+        self.assertIn("| `'<'`, then `'>'` | Links | 1 |", section)
+        self.assertNotIn("Tabs", section)  # does not qualify, so it is in the dataset only
+        self.assertNotIn("## Cost Against Length", self.run_export([])[1])
 
     def test_comparison_gives_before_and_after(self):
         data, _ = self.run_export(["--compare", "other-old", "other"])

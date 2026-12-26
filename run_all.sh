@@ -1,11 +1,15 @@
 #!/bin/sh
-# Runs every phase in order. Arguments name engines (default: all built).
+# Runs every phase but one, in order. Arguments name engines (default: all built).
 #
 # Only the timing phase needs the machine to itself: it runs last, one engine
 # at a time, three rounds in a different shuffled order each. Leave the
 # machine alone while it runs. The worst-case phase runs two engines side by
-# side, which is safe because it reports growth, not speed. So does the
-# short-document phase, which reports no times at all.
+# side, which is safe because it reports growth, not speed. The
+# short-document phase does too: it reports no times at all.
+#
+# The phase for cost against length is not run here, because it takes longer
+# than all the others together. Run it before or after, with the same builds:
+#   python3 -I tools/battery.py scale
 #
 # A stopped timing phase continues with:
 #   python3 -I tools/battery.py timing --resume

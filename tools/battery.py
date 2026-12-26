@@ -5,6 +5,7 @@ all speaking one protocol, so every phase treats engines alike.
   python3 tools/battery.py score [ENGINE...]         score the kept HTML again (after a normalizer change)
   python3 tools/battery.py timing [--rounds N] [--resume] [--set NAME] [--redo] [ENGINE...]
   python3 tools/battery.py patho [--jobs N] [ENGINE...]
+  python3 tools/battery.py scale [--jobs N] [--resume] [ENGINE...]
   python3 tools/battery.py short [--jobs N] [--resume] [ENGINE...]
   python3 tools/battery.py memory [ENGINE...]
   python3 tools/battery.py startup [ENGINE...]
@@ -13,11 +14,14 @@ all speaking one protocol, so every phase treats engines alike.
 Results go to results/<phase>/<engine>.<flavor>.json; the raw HTML of the
 conformance and short phases goes to results/raw/.
 """
+import functools
 import gzip
 import hashlib
 import json
+import math
 import os
 import pathlib
+import queue
 import random
 import re
 import resource
@@ -26,6 +30,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
@@ -34,6 +39,8 @@ ENG = ROOT / "engines"
 IN = ROOT / "inputs"
 RES = ROOT / "results"
 sys.path.insert(0, str(ROOT / "tools"))
+import growth  # noqa: E402
+import scale  # noqa: E402
 from normalize import normalize_html  # noqa: E402
 
 RS = [str(ENG / "rust/target/release/rsbench")]
@@ -670,28 +677,36 @@ def error_kind(status, err):
     return "crash"
 
 
+def measure_case(engine, flavor, case, runs, limit=PATHO_TIMEOUT, settled=lambda data: False):
+    """One pattern at each of its sizes [(n, path, bytes)], each size in a
+    process of its own that may take limit seconds. Stops at the first size
+    that fails, or once settled(the rows so far) says so."""
+    data = []
+    for n, path, size in sorted(runs):
+        with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
+            f.write(path + "\n")
+        r = run(engine, flavor, ["time", f.name, 0, 0, PATHO_SAMPLES], limit, rss=True)
+        os.unlink(f.name)
+        rows = parse_time(r["out"])
+        status = r["status"]
+        row = {"case": case, "flavor": flavor, "n": n, "bytes": size, "status": status, "limit": limit,
+               "ns": min(rows[0]["samples_ns"]) if rows else None,
+               "samples_ns": rows[0]["samples_ns"] if rows else None,
+               "out_bytes": rows[0]["out_bytes"] if rows else None,
+               "rss_kib": r.get("rss_kib"),
+               "stderr": "" if status == "ok" else r["err"][:400] + " … " + r["err"][-300:],
+               "kind": "" if status in ("ok", "timeout") else error_kind(status, r["err"])}
+        data.append(row)
+        if status != "ok" or (row["rss_kib"] or 0) > PATHO_RSS_STOP_KIB or settled(data):
+            break  # a larger input will not do better
+    return data
+
+
 def patho_engine(engine, cases):
     data = []
     for (case, flavor), runs in sorted(cases.items()):
-        if flavor not in ENGINES[engine]["flavors"]:
-            continue
-        for n, path, size in sorted(runs):
-            with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
-                f.write(path + "\n")
-            r = run(engine, flavor, ["time", f.name, 0, 0, PATHO_SAMPLES], PATHO_TIMEOUT, rss=True)
-            os.unlink(f.name)
-            rows = parse_time(r["out"])
-            status = r["status"]
-            row = {"case": case, "flavor": flavor, "n": n, "bytes": size, "status": status,
-                   "ns": min(rows[0]["samples_ns"]) if rows else None,
-                   "samples_ns": rows[0]["samples_ns"] if rows else None,
-                   "out_bytes": rows[0]["out_bytes"] if rows else None,
-                   "rss_kib": r.get("rss_kib"),
-                   "stderr": "" if status == "ok" else r["err"][:400] + " … " + r["err"][-300:],
-                   "kind": "" if status in ("ok", "timeout") else error_kind(status, r["err"])}
-            data.append(row)
-            if status != "ok" or (row["rss_kib"] or 0) > PATHO_RSS_STOP_KIB:
-                break  # a larger input will not do better
+        if flavor in ENGINES[engine]["flavors"]:
+            data += measure_case(engine, flavor, case, runs)
     bad = [f"{r['case']}@{r['n']}:{r['status']}" for r in data if r["status"] != "ok"]
     print(f"{engine:18} patho {len(data)} runs; not ok: {bad}", flush=True)
     save("patho", engine, "all", data)
@@ -707,6 +722,176 @@ def patho(argv):
     # the machine here (they may not in the timing phase).
     with ThreadPoolExecutor(opts["jobs"]) as pool:
         list(pool.map(lambda e: patho_engine(e, cases), engines))
+
+
+# ------------------------------------------------------- cost against length
+
+SCALE_TIMEOUT = 5       # seconds for one document of the search, all its renders
+SCALE_START = 20        # and for a harness to start and read the list
+SCALE_SAMPLES = 1       # timed renders at the last size of the search, after the harness's 2 untimed ones
+SCALE_DOUBT = 1.2       # growth in the search that gets a second look
+SCALE_SUSPECT = 1.4     # growth there, or at SCALE_LONG_NS, that is measured again
+SCALE_LONG_NS = 500e6   # a suspect that takes this long gets no second look in the search
+SCALE_LIMIT = 10        # seconds for one document of the second look and of the second measurement
+SCALE_CLEAR = 1.7       # growth that can end the second measurement early
+
+
+def time_each(engine, flavor, paths, samples=SCALE_SAMPLES, limit=SCALE_TIMEOUT):
+    """{path: ns, or None where the engine failed}: the fastest render of
+    each document, all in as few processes as possible. A harness prints a
+    line for each document as it finishes it, so one that prints nothing for
+    limit seconds is stuck on the next document. That one, or the one a
+    harness dies in, is marked, and a new process goes on after it."""
+    out, left = {}, list(paths)
+    while left:
+        with tempfile.NamedTemporaryFile("w", suffix=".lst", delete=False) as f:
+            f.write("\n".join(left) + "\n")
+        argv, env = cmd(engine, flavor, "time", f.name, 0, 0, samples)
+        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env,
+                             start_new_session=True, cwd=str(ROOT))
+        lines_out = queue.Queue()
+
+        def read(stream=p.stdout, to=lines_out):
+            for line in stream:
+                to.put(line)
+            to.put(None)
+        reader = threading.Thread(target=read, daemon=True)
+        reader.start()
+        done, wait = 0, SCALE_START + limit
+        while True:
+            try:
+                line = lines_out.get(timeout=wait)
+            except queue.Empty:
+                os.killpg(p.pid, 9)
+                break
+            if line is None:
+                break
+            parts = line.decode("utf-8", "replace").rstrip("\n").split("\t")
+            if len(parts) == 5 and done < len(left) and parts[0] == left[done]:
+                out[parts[0]] = min(float(x) for x in parts[2].split(","))
+                done, wait = done + 1, limit
+        p.wait()
+        reader.join()
+        p.stdout.close()
+        os.unlink(f.name)
+        if done < len(left):
+            out[left[done]] = None
+        left = left[done + 1:]
+    return out
+
+
+def clear_growth(data):
+    """Whether the sizes of a pattern so far settle that its cost grows faster
+    than its length: its slope and its last step are clearly superlinear, and
+    at that growth the next size, four times as long, could not finish in
+    time. Without this, an engine that is slow on hundreds of patterns would
+    run into the time limit on each of them."""
+    if data[-1]["status"] != "ok" or not data[-1]["ns"]:
+        return False
+    slope, tail = growth.slopes([(row["bytes"], row["ns"]) for row in data])
+    return min(slope or 0, tail or 0) > SCALE_CLEAR \
+        and data[-1]["ns"] * 4 ** growth.SUPERLINEAR * (2 + PATHO_SAMPLES) > SCALE_LIMIT * 1e9
+
+
+def suspects(engine, flavor, folder, chosen):
+    """The search: the numbers of the patterns that failed, or whose cost
+    seems to grow too fast. Every pattern is rendered at SEARCH_SIZES, and
+    its growth is taken over the last step and over the last two, whichever
+    is more, so that one slow render at the size between them does not hide
+    it. A small document is rendered more often, because it is quick, and a
+    time that is too long there hides the growth after it. A pattern that
+    seems to grow at the last size gets a second look, with more samples, at
+    two sizes far apart: a garbage collector or another process makes single
+    renders look slow, and seldom several of them. Its growth there is taken
+    from the last size of the search too, for the same reason."""
+    found, seen = [], {}
+
+    def look(size, numbers, *how):
+        paths = {i: scale_document(folder, chosen, size, i) for i in numbers}
+        times = time_each(engine, flavor, [str(p) for p in paths.values()], *how)
+        return {i: (path.stat().st_size, times[str(path)]) for i, path in paths.items()}
+
+    left = list(range(len(chosen["patterns"])))
+    for size in scale.SEARCH_SIZES:
+        grew = {}
+        samples = SCALE_SAMPLES if size == scale.SEARCH_SIZES[-1] else PATHO_SAMPLES
+        for i, now in look(size, left, samples).items():
+            if now[1] is None:
+                found.append(i)
+                continue
+            grew[i] = max((growth.step(before, now) or 0 for before in seen.get(i, [])[-2:]), default=0)
+            seen.setdefault(i, []).append(now)
+            if grew[i] > SCALE_SUSPECT and now[1] >= SCALE_LONG_NS:
+                found.append(i)
+        left = [i for i in left if i not in set(found)]
+    left = [i for i in left if grew[i] > SCALE_DOUBT]
+    near, far = (look(size, left, PATHO_SAMPLES, SCALE_LIMIT) for size in (scale.SEARCH_SIZES[1], scale.CHECK_SIZE))
+    found += [i for i in left if None in (near[i][1], far[i][1])
+              or max(growth.step(before, far[i]) or 0 for before in (near[i], seen[i][-1])) > SCALE_SUSPECT]
+    return sorted(found)
+
+
+def scale_document(folder, chosen, size, i):
+    """Write one document of the phase and return its path."""
+    path = folder / f"{size:07d}-{i:05d}.md"
+    pattern = chosen["patterns"][i]
+    path.write_bytes(scale.document((pattern["open"], pattern["close"]), size).encode("utf-8"))
+    return path
+
+
+def measure_suspect(engine, flavor, i, document):
+    """The second measurement of one pattern; document(size) writes one of
+    its documents and returns the path. An engine can look superlinear
+    because something else slowed it down, or because its data outgrew the
+    processor's cache between two sizes, which is one jump and not a growth.
+    So when it does, and every size finished and nothing is settled, it is
+    measured again and at FAR_SIZE too, which counts if it finishes. The
+    fastest run of each size counts. And a slow engine can run out of time
+    without any growth, so a size that timed out with no growth before it is
+    given the time the worst cases have."""
+    def measure(sizes, limit=SCALE_LIMIT):
+        paths = {size: document(size) for size in sizes}
+        return measure_case(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()],
+                            limit, clear_growth)
+
+    data = measure(scale.SIZES)
+    slope = growth.slopes([(row["bytes"], row["ns"]) for row in data if row["status"] == "ok"])[0] or 0
+    if slope <= growth.SUPERLINEAR and data[-1]["status"] == "timeout":
+        data[-1:] = measure([data[-1]["n"]], PATHO_TIMEOUT)
+    elif slope > growth.SUPERLINEAR and data[-1]["status"] == "ok" and not clear_growth(data):
+        first = {row["n"]: row for row in data}
+        data = [min(row, first.get(row["n"], row), key=lambda r: r["ns"] or math.inf)
+                for row in measure((*scale.SIZES, scale.FAR_SIZE)) if row["n"] != scale.FAR_SIZE or row["status"] == "ok"]
+    return data
+
+
+def scale_engine(engine, flavor, chosen):
+    t0 = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix="scale-") as d:
+        found = suspects(engine, flavor, pathlib.Path(d), chosen)
+    searched = time.perf_counter() - t0
+    print(f"{engine:18} {flavor:10} {len(chosen['patterns'])} patterns searched in {searched:.0f}s, "
+          f"measuring {len(found)} again", flush=True)
+    runs = {}
+    for i in found:
+        with tempfile.TemporaryDirectory(prefix="scale-") as d:
+            runs[i] = measure_suspect(engine, flavor, i, functools.partial(scale_document, pathlib.Path(d), chosen, i=i))
+    seconds = time.perf_counter() - t0
+    print(f"{engine:18} {flavor:10} {len(found)} measured again, {seconds:.0f}s in all", flush=True)
+    save("scale", engine, flavor, {"set": chosen["sha256"], "search_seconds": searched, "seconds": seconds, "runs": runs})
+
+
+def scale_phase(argv):
+    opts, engines = options(argv, jobs=3, resume=False)
+    sets = json.loads((IN / "scale" / "sets.json").read_text())
+    (RES / "scale").mkdir(parents=True, exist_ok=True)
+    (RES / "scale" / "_sets.json").write_text(json.dumps(sets))
+    pairs = [(e, f) for e in engines for f in ENGINES[e]["flavors"]]
+    if opts["resume"]:
+        pairs = [(e, f) for e, f in pairs if not (RES / "scale" / f"{e}.{f}.json").exists()]
+    # As for the worst cases, growth is a ratio within one engine.
+    with ThreadPoolExecutor(opts["jobs"]) as pool:
+        list(pool.map(lambda p: scale_engine(*p, sets[p[1]]), pairs))
 
 
 # --------------------------------------------------------------------- memory
@@ -785,7 +970,7 @@ def instructions(argv):
             save("instructions", engine, flavor, data)
 
 
-PHASES = {"conformance": conformance, "score": score, "timing": timing, "patho": patho, "short": short,
+PHASES = {"conformance": conformance, "score": score, "timing": timing, "patho": patho, "scale": scale_phase, "short": short,
           "memory": memory, "startup": startup, "instructions": instructions}
 
 if __name__ == "__main__":
