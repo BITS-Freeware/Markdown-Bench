@@ -728,7 +728,7 @@ def patho(argv):
 
 SCALE_TIMEOUT = 5       # seconds for one document of the search, all its renders
 SCALE_START = 20        # and for a harness to start and read the list
-SCALE_SAMPLES = 1       # timed renders of a document in the search, after the harness's 2 untimed ones
+SCALE_SAMPLES = 1       # timed renders at the last size of the search, after the harness's 2 untimed ones
 SCALE_DOUBT = 1.2       # growth in the search that gets a second look
 SCALE_SUSPECT = 1.4     # growth there, or at SCALE_LONG_NS, that is measured again
 SCALE_LONG_NS = 500e6   # a suspect that takes this long gets no second look in the search
@@ -798,9 +798,12 @@ def suspects(engine, flavor, folder, chosen):
     seems to grow too fast. Every pattern is rendered at SEARCH_SIZES, and
     its growth is taken over the last step and over the last two, whichever
     is more, so that one slow render at the size between them does not hide
-    it. One that seems to grow at the last of them gets a second look, with
-    more samples, at two sizes far apart: a garbage collector or another
-    process makes single renders look slow, and seldom several of them."""
+    it. A small document is rendered more often, because it is quick, and a
+    time that is too long there hides the growth after it. A pattern that
+    seems to grow at the last size gets a second look, with more samples, at
+    two sizes far apart: a garbage collector or another process makes single
+    renders look slow, and seldom several of them. Its growth there is taken
+    from the last size of the search too, for the same reason."""
     found, seen = [], {}
 
     def look(size, numbers, *how):
@@ -811,7 +814,8 @@ def suspects(engine, flavor, folder, chosen):
     left = list(range(len(chosen["patterns"])))
     for size in scale.SEARCH_SIZES:
         grew = {}
-        for i, now in look(size, left).items():
+        samples = SCALE_SAMPLES if size == scale.SEARCH_SIZES[-1] else PATHO_SAMPLES
+        for i, now in look(size, left, samples).items():
             if now[1] is None:
                 found.append(i)
                 continue
@@ -822,7 +826,8 @@ def suspects(engine, flavor, folder, chosen):
         left = [i for i in left if i not in set(found)]
     left = [i for i in left if grew[i] > SCALE_DOUBT]
     near, far = (look(size, left, PATHO_SAMPLES, SCALE_LIMIT) for size in (scale.SEARCH_SIZES[1], scale.CHECK_SIZE))
-    found += [i for i in left if None in (near[i][1], far[i][1]) or (growth.step(near[i], far[i]) or 0) > SCALE_SUSPECT]
+    found += [i for i in left if None in (near[i][1], far[i][1])
+              or max(growth.step(before, far[i]) or 0 for before in (near[i], seen[i][-1])) > SCALE_SUSPECT]
     return sorted(found)
 
 

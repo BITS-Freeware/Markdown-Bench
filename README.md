@@ -182,8 +182,8 @@ phase searches beside it, with patterns that nobody chose.
   nothing: a busy machine, a compiler that warms up, or a garbage collector
   can mislead it. A pattern whose cost grew faster than length to the power
   1.2 up to 64 KiB gets a second look, the fastest of three renders at 16
-  and at 256 KiB. It is a suspect if the power between those is above 1.4,
-  or if a render failed or took too long at any size.
+  and at 256 KiB. It is a suspect if the power from 16 or from 64 to 256 KiB
+  is above 1.4, or if a render failed or took too long at any size.
 - **The suspects are measured again and judged as the worst cases are,** at
   4, 16, 64, 256, and 1,024 KiB, each size in a process of its own, with the
   same slope, the same limit on it, and the same classes. There can be
