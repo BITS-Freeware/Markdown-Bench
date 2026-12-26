@@ -82,7 +82,7 @@ class WorstCases(unittest.TestCase):
         return {"slope": slope, "failure": failure, "linear_pace_ms": pace}
 
     def failure(self, status, stderr="", kind=None):
-        return {"status": status, "stderr": stderr, "kind": kind}
+        return {"status": status, "stderr": stderr, "kind": kind, "limit": battery.PATHO_TIMEOUT}
 
     def test_classes(self):
         limit_ms = 1000 * battery.PATHO_TIMEOUT
@@ -408,8 +408,11 @@ class Harness(unittest.TestCase):
                 ("slow, and too slow for the last size", [(0.05, 0.46, 4.2, 39, 357), (0.05, 0.46, 4.2, 39, 357, None)],
                  "superlinear", 5),
                 ("clear", [(25, 300)], "superlinear", 2),
-                ("timed out", [(1, 20, 240, None)], "blowup", 4)):
-            left, asked = [self.rows(*ms) for ms in runs], []
+                ("timed out", [(1, 20, 240, None)], "blowup", 4),
+                ("out of time, and linear", [(15, 60, 240, None), (1000,)], "ok", 4),
+                ("out of time twice, and slow", [(15, 60, 240, None), (None,)], "blowup", 4),
+                ("out of time twice, and unclear", [(60, 240, 960, None), (None,)], "unfinished", 4)):
+            left, asked = [self.rows(*ms, sizes=[scale.SIZES[3]] if len(ms) == 1 else None) for ms in runs], []
 
             def measure_case(engine, flavor, case, sizes, *_, left=left, asked=asked):
                 asked.append([size for size, _, _ in sizes])
@@ -420,7 +423,8 @@ class Harness(unittest.TestCase):
             finally:
                 battery.measure_case = saved
             self.assertEqual((analyze.outcome(data)["result"], len(data), len(left)), (result, sizes, 0), name)
-            self.assertEqual(asked, [list(scale.SIZES), [*scale.SIZES, scale.FAR_SIZE]][:len(runs)], name)
+            second = [scale.SIZES[3]] if name.startswith("out") else [*scale.SIZES, scale.FAR_SIZE]
+            self.assertEqual(asked, [list(scale.SIZES), second][:len(runs)], name)
 
     def test_the_search_drops_what_does_not_look_slow_a_second_time(self):
         """Seven patterns: linear, slow, linear but slow once at the last size

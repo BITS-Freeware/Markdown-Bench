@@ -689,7 +689,7 @@ def measure_case(engine, flavor, case, runs, limit=PATHO_TIMEOUT, settled=lambda
         os.unlink(f.name)
         rows = parse_time(r["out"])
         status = r["status"]
-        row = {"case": case, "flavor": flavor, "n": n, "bytes": size, "status": status,
+        row = {"case": case, "flavor": flavor, "n": n, "bytes": size, "status": status, "limit": limit,
                "ns": min(rows[0]["samples_ns"]) if rows else None,
                "samples_ns": rows[0]["samples_ns"] if rows else None,
                "out_bytes": rows[0]["out_bytes"] if rows else None,
@@ -841,15 +841,19 @@ def measure_suspect(engine, flavor, i, document):
     processor's cache between two sizes, which is one jump and not a growth.
     So when it does, and every size finished and nothing is settled, it is
     measured again and at FAR_SIZE too, which counts if it finishes. The
-    fastest run of each size counts."""
-    def measure(sizes):
+    fastest run of each size counts. And a slow engine can run out of time
+    without any growth, so a size that timed out with no growth before it is
+    given the time the worst cases have."""
+    def measure(sizes, limit=SCALE_LIMIT):
         paths = {size: document(size) for size in sizes}
         return measure_case(engine, flavor, i, [(size, str(p), p.stat().st_size) for size, p in paths.items()],
-                            SCALE_LIMIT, clear_growth)
+                            limit, clear_growth)
 
     data = measure(scale.SIZES)
-    slope, _ = growth.slopes([(row["bytes"], row["ns"]) for row in data if row["status"] == "ok"])
-    if (slope or 0) > growth.SUPERLINEAR and data[-1]["status"] == "ok" and not clear_growth(data):
+    slope = growth.slopes([(row["bytes"], row["ns"]) for row in data if row["status"] == "ok"])[0] or 0
+    if slope <= growth.SUPERLINEAR and data[-1]["status"] == "timeout":
+        data[-1:] = measure([data[-1]["n"]], PATHO_TIMEOUT)
+    elif slope > growth.SUPERLINEAR and data[-1]["status"] == "ok" and not clear_growth(data):
         first = {row["n"]: row for row in data}
         data = [min(row, first.get(row["n"], row), key=lambda r: r["ns"] or math.inf)
                 for row in measure((*scale.SIZES, scale.FAR_SIZE)) if row["n"] != scale.FAR_SIZE or row["status"] == "ok"]

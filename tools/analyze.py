@@ -302,17 +302,17 @@ def throughput(summary):
 
 # ---------------------------------------------------------------- pathological
 
-def classify(row, limit=B.PATHO_TIMEOUT):
+def classify(row):
     """ok; superlinear (fitted growth above n^1.5); blowup (timed out, and
     either was already growing faster than n^1.5 or would have finished well
-    inside the limit, in seconds, at the last size's pace); unfinished (timed out at a
+    inside the time limit at the last size's pace); unfinished (timed out at a
     linear pace: a slow engine, not a blowup); refused (the engine's own
     limit); stack overflow; crash."""
     if row["failure"]:
         status, err = row["failure"]["status"], row["failure"]["stderr"].lower()
         if status == "timeout":
             pace = row["linear_pace_ms"]
-            if (row["slope"] or 0) > growth.SUPERLINEAR or (pace is not None and 5 * pace < 1000 * limit / 2):
+            if (row["slope"] or 0) > growth.SUPERLINEAR or (pace is not None and 5 * pace < 1000 * row["failure"]["limit"] / 2):
                 return "blowup"
             return "unfinished"
         # battery.py judges the whole error text when the run fails.
@@ -322,7 +322,7 @@ def classify(row, limit=B.PATHO_TIMEOUT):
     return "ok"
 
 
-def outcome(runs, limit=B.PATHO_TIMEOUT):
+def outcome(runs):
     """What the runs of one pattern on one engine say (battery.measure_case):
     how its cost grew, the largest size it finished, and its classify()."""
     runs = sorted(runs, key=lambda r: r["n"])
@@ -342,9 +342,10 @@ def outcome(runs, limit=B.PATHO_TIMEOUT):
                                   if last and rss0 and last.get("rss_kib") and last is not ok[0] else None),
            "largest_ok_rss_mib": last["rss_kib"] / 1024 if last and last.get("rss_kib") else None,
            "failure": {"status": bad[0]["status"], "n": bad[0]["n"], "bytes": bad[0]["bytes"],
-                       "stderr": bad[0]["stderr"], "kind": bad[0].get("kind")} if bad else None,
+                       "stderr": bad[0]["stderr"], "kind": bad[0].get("kind"),
+                       "limit": bad[0].get("limit", B.PATHO_TIMEOUT)} if bad else None,
            "linear_pace_ms": (last["ns"] / 1e6 * bad[0]["bytes"] / last["bytes"]) if bad and last else None}
-    row["result"] = classify(row, limit)
+    row["result"] = classify(row)
     return row
 
 
@@ -391,7 +392,7 @@ def scale(summary):
             raise SystemExit(f"cost against length: {', '.join(stale)} ran an older set for {flavor}; run the phase again")
         slow = {}
         for engine, d in ran.items():
-            judged = {int(i): outcome(runs, B.SCALE_LIMIT) for i, runs in d["runs"].items()}
+            judged = {int(i): outcome(runs) for i, runs in d["runs"].items()}
             results = {"ok": len(chosen["patterns"]) - len(judged)}
             for i, row in judged.items():
                 results[row["result"]] = results.get(row["result"], 0) + 1

@@ -187,9 +187,10 @@ phase searches beside it, with patterns that nobody chose.
 - **The suspects are measured again and judged as the worst cases are,** at
   4, 16, 64, 256, and 1,024 KiB, each size in a process of its own, with the
   same slope, the same limit on it, and the same classes. There can be
-  hundreds of them, so a size may take 10 seconds here, not 30, and a
-  pattern stops once its growth is clear and the next size could not finish
-  in time. A blowup can count as superlinear for that reason, and the report
+  hundreds of them, so a size may take 10 seconds here and gets the usual 30
+  only when it ran out of time without any growth before it, and a pattern
+  stops once its growth is clear and the next size could not finish in time.
+  A blowup can count as superlinear for that reason, and the report
   adds the two together.
 - **One jump is not a growth.** Time jumps once when an engine's data
   outgrows the processor's cache, or when something else slows the machine,

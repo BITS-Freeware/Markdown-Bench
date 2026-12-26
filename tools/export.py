@@ -244,14 +244,13 @@ def main(argv):
                                  "measured_again": d["measured"], "seconds": r(d["seconds"])})
         write("scale_engines", rows,
               "results/scale/*.json. Every sequence of up to 3 pieces of an alphabet (tools/short.py), repeated, and "
-              "every piece nested in every other (tools/scale.py). Each pattern is searched at 4, 16, and 64 KiB, and at "
-              "16 and 256 KiB if its cost seems to grow faster than length to the power 1.2. A suspect, one that still "
-              "does (1.4) or that failed, is measured again at 4, 16, 64, 256, and 1,024 KiB, each size in a process of "
-              "its own with 10 s for 2 untimed and 3 timed renders. One that finished them all and seems superlinear is "
-              "measured once more, with 4 MiB added. A pattern stops once it is superlinear beyond doubt (battery.py, "
-              "clear_growth), so it can be superlinear here where larger sizes would have made it a blowup. Only that "
-              "second measurement is judged, as the worst cases are (see worstcase). linear: every other pattern. "
-              "The patterns overlap, so a count is not a weight.")
+              "every piece nested in every other (tools/scale.py). Each pattern is searched at 4, 16, and 64 KiB, and at 16 and 256 "
+              "KiB if its cost seems to grow faster than length to the power 1.2. A suspect, one that still does (1.4) or that "
+              "failed, is measured again at 4, 16, 64, 256, and 1,024 KiB, each size in a process of its own with 10 s (30 s if it "
+              "ran out of time without growth) for 2 untimed and 3 timed renders. One that finished them all and seems superlinear is "
+              "measured once more, with 4 MiB added. A pattern stops once it is superlinear beyond doubt (battery.py, clear_growth), "
+              "so it can be superlinear here where larger sizes would have made it a blowup. Only that second measurement is judged, "
+              "as the worst cases are (see worstcase). linear: every other pattern. The patterns overlap, so a count is not a weight.")
         write("scale_patterns", [{
             "flavor": f, "open": p["open"], "close": p["close"], "alphabets": p["alphabets"], "families": p["families"],
             "engines": [name(e) for e in p["engines"]], "in_worst_cases": "yes" if p["fixed"] else "no",
