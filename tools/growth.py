@@ -33,7 +33,9 @@ def slopes(points):
     """(slope, tail) of a pattern from [(bytes, ns)], smallest size first: the
     fit over every size that took long enough to tell, and the last step. A
     curve that bends upward shows in its last step before it shows in the fit
-    over every size, so the first is pulled towards the second."""
+    over every size, so the first is pulled towards the second. A
+    size without a time is left out."""
+    points = [p for p in points if p[1]]
     fitted = [p for p in points if p[1] >= LEAST_NS]
     slope = fit_slope(fitted)
     tail = step(*points[-2:]) if len(points) >= 2 else None

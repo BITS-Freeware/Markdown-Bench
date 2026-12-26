@@ -48,6 +48,16 @@ def turned(text):
     return min(text[i:] + text[:i] for i in range(len(text)))
 
 
+def repetition(text):
+    """The name of the repeated pattern that a whole text is, or None. A
+    final line ending may be part of it or come after it."""
+    for candidate in (text, text.removesuffix("\n")):
+        period = shortest_period(candidate)
+        if len(period) < len(candidate):
+            return turned(period)
+    return None
+
+
 def patterns(pieces):
     """[(open, close)] of one alphabet, shortest first; close is empty for a
     repeated pattern."""
@@ -95,7 +105,14 @@ def build(target, spec_cm, spec_gfm, fixed=()):
     worst cases as functions of n, to say which patterns are among them.
     Returns the number of patterns of each flavor."""
     target.mkdir(parents=True, exist_ok=True)
-    known = {generate(1000).rstrip("\n") for generate in fixed}
+    texts = [generate(1000) for generate in fixed]
+    repeated = {repetition(text) for text in texts}
+    nested = {text.removesuffix("\n") for text in texts}
+
+    def listed(opener, closer):
+        if closer:
+            return (opener * 1000 + closer * 1000).removesuffix("\n") in nested
+        return turned(opener) in repeated
     sets = {}
     for flavor, examples, key in (("commonmark", spec_cm, lambda e: [e["section"]]),
                                   ("gfm", spec_gfm, lambda e: e["tags"])):
@@ -103,6 +120,6 @@ def build(target, spec_cm, spec_gfm, fixed=()):
         found = number(alphabets)
         digest = hashlib.sha256(json.dumps([found, SEARCH_SIZES, CHECK_SIZE, SIZES, FAR_SIZE]).encode()).hexdigest()
         sets[flavor] = {"sha256": digest, "alphabets": alphabets, "patterns": [
-            {"open": o, "close": c, "fixed": (o * 1000 + c * 1000).rstrip("\n") in known} for o, c in found]}
+            {"open": o, "close": c, "fixed": listed(o, c)} for o, c in found]}
     (target / "sets.json").write_text(json.dumps(sets))
     return {flavor: len(s["patterns"]) for flavor, s in sets.items()}

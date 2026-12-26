@@ -264,6 +264,30 @@ class CostAgainstLength(unittest.TestCase):
         self.assertEqual(counts, {"commonmark": len(chosen), "gfm": 0})
         self.assertEqual([p["open"] + p["close"] for p in chosen if p["fixed"]], ["[a"])
 
+    def test_a_pattern_of_the_fixed_list_is_marked_whichever_way_it_is_turned(self):
+        """The list and an alphabet can start the same endless text at
+        different places, and the list can add a final line ending."""
+        for pieces, generate, marked in (
+                (["a["], lambda n: "[a" * n, ["a["]),
+                (["a["], lambda n: "[a" * n + "\n", ["a["]),
+                (["\na"], lambda n: "a\n" * n, ["\na"]),
+                (["\na  "], lambda n: "a  \n" * n, ["\na  "]),
+                (["a["], lambda n: "a[a[" * n, ["a["]),
+                (["[", "]"], lambda n: "[" * n + "]" * n, ["[]"]),
+                (["&", "\n"], lambda n: "&" * n, ["&"]),    # and not "&" with as many line endings after it
+                (["a["], lambda n: "x" + "[a" * n, []),
+                (["a["], lambda n: "[a", []),
+                (["[", "]"], lambda n: "]" * n + "[" * n, ["]["])):
+            saved, scale.short.alphabets = scale.short.alphabets, \
+                lambda examples, key, pieces=pieces: [{"name": "One", "pieces": pieces}] if examples else []
+            try:
+                with tempfile.TemporaryDirectory() as d:
+                    scale.build(pathlib.Path(d), [{}], [], [generate])
+                    chosen = json.loads((pathlib.Path(d) / "sets.json").read_text())["commonmark"]["patterns"]
+            finally:
+                scale.short.alphabets = saved
+            self.assertEqual([p["open"] + p["close"] for p in chosen if p["fixed"]], marked, generate(2))
+
     def test_the_fixed_list_takes_the_first_pattern_that_is_slow_in_enough_families(self):
         def found(**families):
             return {int(k[1:]): {"families": n, "fixed": k in ("p5",)} for k, n in families.items()}
@@ -397,6 +421,10 @@ class Harness(unittest.TestCase):
         self.assertFalse(battery.clear_growth(self.rows(30, 300)))       # superlinear by too little
         self.assertFalse(battery.clear_growth(self.rows(300)))
         self.assertFalse(battery.clear_growth(self.rows(25, 300, None)))
+        # A harness that ends well without a time settles nothing.
+        silent = [{**row, "status": "ok"} for row in self.rows(1, 20, None, 6000)]
+        self.assertFalse(battery.clear_growth(silent[:3]))
+        self.assertTrue(battery.clear_growth(silent))
 
     def test_a_close_verdict_is_measured_again_and_at_a_larger_size(self):
         one_slow, linear = (1, 4, 16, 64, 1000), (1, 4, 17, 65, 256)

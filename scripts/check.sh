@@ -2,9 +2,10 @@
 # The checks every change must pass. Continuous integration runs exactly
 # this script, so a change that passes here passes there.
 #
-# Needs python3, ruff, shellcheck, and a git checkout (the writing check
-# reads the list of tracked files). It builds no engine and fetches
-# nothing: the tests run the tools against a small engine written for them.
+# Needs python3, ruff, shellcheck, GNU time at /usr/bin/time, and a git
+# checkout (the writing check reads the list of tracked files). It builds no
+# engine and fetches nothing: the tests run the tools against a small engine
+# written for them.
 set -eu
 cd "$(dirname "$0")/.."
 echo "=== ruff"

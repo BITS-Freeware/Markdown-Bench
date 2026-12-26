@@ -786,7 +786,7 @@ def clear_growth(data):
     at that growth the next size, four times as long, could not finish in
     time. Without this, an engine that is slow on hundreds of patterns would
     run into the time limit on each of them."""
-    if data[-1]["status"] != "ok":
+    if data[-1]["status"] != "ok" or not data[-1]["ns"]:
         return False
     slope, tail = growth.slopes([(row["bytes"], row["ns"]) for row in data])
     return min(slope or 0, tail or 0) > SCALE_CLEAR \
