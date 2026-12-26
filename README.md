@@ -191,7 +191,8 @@ phase searches beside it, with patterns that nobody chose.
   only when it ran out of time without any growth before it, and a pattern
   stops once its growth is clear and the next size could not finish in time.
   A blowup can count as superlinear for that reason, and the report
-  adds the two together.
+  adds the two together. An engine that would refuse a larger size, or crash
+  on it, can count as superlinear for the same reason.
 - **One jump is not a growth.** Time jumps once when an engine's data
   outgrows the processor's cache, or when something else slows the machine,
   and among thousands of patterns some jumps land above the limit. So a
