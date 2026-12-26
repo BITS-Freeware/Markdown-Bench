@@ -223,7 +223,7 @@ phase searches beside it, with patterns that nobody chose.
   which chooses the short documents, and `tools/scale.py`, which chooses the
   patterns for cost against length.
 - `tools/battery.py PHASE [ENGINE...]`: runs a phase; `run_all.sh` runs
-  them all.
+  them all but `scale`.
 - `tools/normalize.py`: the HTML normalizer; `tools/growth.py`: the slope
   that worst cases and cost against length are judged on.
 - `tools/analyze.py`, `tools/export.py`, and `tools/report.py`: turn the raw
@@ -278,11 +278,22 @@ Other commands:
   the state it was in during the full run; compare the sentinel readings in
   `results/timing/_sentinel-redo.json` and `_sentinel.json` first.
 - `python3 tools/battery.py short --resume` goes on with a stopped `short`
-  phase, skipping the engines that have results. `scale --resume` does the
-  same for that phase.
+  phase, skipping the engines that have results.
 - `python3 tools/analyze.py --focus ENGINE` also lists every document on
   which that engine departs from the consensus, with the first difference,
   and the first short documents of each alphabet on which it stands alone.
+
+One phase is not part of `run_all.sh`, because it takes longer than all the
+others together:
+
+```sh
+python3 tools/battery.py scale          # cost against length, @@TIME@@
+python3 tools/analyze.py && python3 tools/export.py && python3 tools/report.py
+```
+
+Run it before or after the rest, on the same builds. It reports growth and
+not speed, so it runs three engines side by side, and `scale --resume` goes
+on where it stopped. Without its results, the report has no section for it.
 
 ## Measuring a Change
 
