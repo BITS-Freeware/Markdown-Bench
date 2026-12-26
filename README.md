@@ -288,7 +288,7 @@ One phase is not part of `run_all.sh`, because it takes longer than all the
 others together:
 
 ```sh
-python3 tools/battery.py scale          # cost against length, @@TIME@@
+python3 tools/battery.py scale          # cost against length, about half a day
 python3 tools/analyze.py && python3 tools/export.py && python3 tools/report.py
 ```
 
