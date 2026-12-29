@@ -21,6 +21,9 @@ of the README's rules for a better-looking result, for any engine.
   regenerated with `python3 tools/settings_page.py`.
 - Pin everything that is fetched: a lockfile entry, or an entry in
   `tools/sources.json` with a full commit and a SHA-256.
+- Encrypt, sign, and agree keys only with published protocols, through the
+  platform's or a widely used library's implementation, and ask the
+  maintainer before adding any of it.
 - Pin GitHub Actions to full commit SHAs and keep workflow permissions
   read-only.
 - Use the serial comma, American spelling, and Title Case headings in
