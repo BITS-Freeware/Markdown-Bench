@@ -71,7 +71,7 @@ RUN curl -fsSLO "https://cache.ruby-lang.org/pub/ruby/${RUBY_VERSION%.*}/ruby-${
     && cd .. && rm -r "ruby-${RUBY_VERSION}" "ruby-${RUBY_VERSION}.tar.gz"
 
 # Maven and Composer
-RUN curl -fsSLO "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
+RUN curl -fsSLO "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
     && echo "${MAVEN_SHA512}  apache-maven-${MAVEN_VERSION}-bin.tar.gz" | sha512sum -c - \
     && mkdir /opt/maven && tar -C /opt/maven --strip-components 1 -xzf "apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
     && rm "apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
